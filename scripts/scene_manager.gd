@@ -51,7 +51,10 @@ func _process(delta: float) -> void:
 
 #func change_scene(from, to_scene_name: String):
 	
-	
+func _input(event: InputEvent) -> void:
+	# Escape
+	if event.is_action_pressed("escape"):
+		$GlobalPauseUI.get_node("PauseMenu").toggle_pause()
 
 func add_to_gallery(pic):
 	photo_gallery.append(pic);

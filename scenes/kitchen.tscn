@@ -14,7 +14,6 @@
 [ext_resource type="PackedScene" uid="uid://drqdphjmpgq1q" path="res://scenes/table.tscn" id="14_ktc20"]
 [ext_resource type="PackedScene" uid="uid://cnm3sc4qdc65g" path="res://scenes/table_runner.tscn" id="15_bs8bs"]
 [ext_resource type="PackedScene" uid="uid://pajc1oonv8i8" path="res://assets/house/MODEL_house_nosprites_scaleddown.fbx" id="16_88wuv"]
-[ext_resource type="PackedScene" uid="uid://d0jdde555wqtg" path="res://global_pause_ui.tscn" id="18_87bic"]
 [ext_resource type="PackedScene" uid="uid://ci3vyhbxnsvu5" path="res://prefabs/audio_player.tscn" id="19_k1cyo"]
 [ext_resource type="PackedScene" uid="uid://bx1thsbxcrvwy" path="res://prefabs/decoratable_cake.tscn" id="20_cake"]
 [ext_resource type="PackedScene" path="res://prefabs/decoration_station.tscn" id="21_deco"]
@@ -375,8 +374,6 @@ shape = SubResource("BoxShape3D_5tc72")
 
 [node name="DiningTableSetting" parent="." unique_id=1431366031 instance=ExtResource("22_dining")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -42.428, -1.093, -31.361832)
-
-[node name="GlobalPauseUI" parent="." unique_id=539434669 instance=ExtResource("18_87bic")]
 
 [node name="AudioPlayer" parent="." unique_id=1804638682 instance=ExtResource("19_k1cyo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.23027, 0, -17.332638)

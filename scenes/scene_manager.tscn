@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bn2pcwdlyuc3q"]
 
 [ext_resource type="Script" uid="uid://dd3e3ngosl0ve" path="res://scripts/scene_manager.gd" id="1_we8k5"]
+[ext_resource type="PackedScene" uid="uid://d0jdde555wqtg" path="res://global_pause_ui.tscn" id="2_65mdo"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_we8k5"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
@@ -47,6 +48,8 @@ stretch_mode = 5
 [node name="Gallery" type="PanelContainer" parent="." unique_id=829102234]
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="GlobalPauseUI" parent="." unique_id=539434669 instance=ExtResource("2_65mdo")]
 
 [connection signal="timeout" from="Photo_cooldown" to="." method="_on_photo_cooldown_timeout"]
 [connection signal="timeout" from="CameraCooldown" to="." method="_on_camera_cooldown_timeout"]

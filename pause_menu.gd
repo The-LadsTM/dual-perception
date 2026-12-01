@@ -95,9 +95,14 @@ func _on_quit_pressed():
 
 
 # ESC KEY
-func _input(event):
-	if event.is_action_pressed("ui_cancel") and not event.is_echo():
-
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("escape"):
+		print_debug("how the ausey")
+		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		else:
+			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+			
 		if settings_instance and settings_instance.visible:
 			settings_instance.hide()
 			get_viewport().set_input_as_handled()
