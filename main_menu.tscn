@@ -4,7 +4,8 @@
 [ext_resource type="Script" uid="uid://c1ce7jjkwrieo" path="res://main_menu.gd" id="1_fu7sn"]
 [ext_resource type="FontFile" uid="uid://d4ik2hn5u6evu" path="res://fonts/JungleAdventurer.otf" id="3_jix8l"]
 [ext_resource type="FontFile" uid="uid://buo07ehoo7al3" path="res://fonts/snapshot font.ttf" id="4_jix8l"]
-[ext_resource type="Texture2D" uid="uid://umpywjpbtaqd" path="res://assets/GAMECONTROL.png" id="5_glbon"]
+[ext_resource type="Texture2D" uid="uid://k1buk83e6mr0" path="res://assets/GAMECONTROLMENU.png" id="5_glbon"]
+[ext_resource type="Texture2D" uid="uid://sf2ala4q6ue2" path="res://assets/snapshotlogo.png" id="5_nlkkf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jix8l"]
 content_margin_left = 5.0
@@ -148,8 +149,19 @@ theme_override_colors/font_outline_color = Color(0.96862745, 0.89411765, 0.79215
 theme_override_constants/outline_size = 30
 theme_override_fonts/font = ExtResource("4_jix8l")
 theme_override_font_sizes/font_size = 300
-text = "Snapshot"
 horizontal_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="Label" unique_id=1600543130]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -362.0
+offset_right = 393.0
+offset_bottom = 250.0
+grow_horizontal = 2
+texture = ExtResource("5_nlkkf")
+expand_mode = 2
 
 [node name="ControlsPopup" type="Control" parent="." unique_id=794121129]
 layout_mode = 1

@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://dbct7r1ci36yy"]
 
 [ext_resource type="Script" uid="uid://bs30wpdmxfh5w" path="res://pause_menu.gd" id="1_05uyy"]
-[ext_resource type="FontFile" uid="uid://buo07ehoo7al3" path="res://fonts/snapshot font.ttf" id="1_hdmo1"]
+[ext_resource type="FontFile" uid="uid://dc4sleyhf6twf" path="res://fonts/Professor Regular.ttf" id="2_05uyy"]
 [ext_resource type="FontFile" uid="uid://d4ik2hn5u6evu" path="res://fonts/JungleAdventurer.otf" id="2_nwcfo"]
+[ext_resource type="Texture2D" uid="uid://k1buk83e6mr0" path="res://assets/GAMECONTROLMENU.png" id="4_p81d2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_d3xb4"]
 bg_color = Color(0.96862745, 0.89411765, 0.7921569, 1)
@@ -102,7 +103,7 @@ grow_horizontal = 2
 size_flags_horizontal = 4
 size_flags_stretch_ratio = 13.15
 theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_fonts/font = ExtResource("1_hdmo1")
+theme_override_fonts/font = ExtResource("2_05uyy")
 theme_override_font_sizes/font_size = 200
 text = "Paused"
 horizontal_alignment = 1
@@ -177,3 +178,19 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_mxa3g")
 theme_override_styles/hover = SubResource("StyleBoxFlat_05uyy")
 text = "Quit
 "
+
+[node name="ControlsPopup" type="TextureRect" parent="." unique_id=1184456521]
+visible = false
+custom_minimum_size = Vector2(800, 700)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+grow_horizontal = 2
+mouse_filter = 0
+texture = ExtResource("4_p81d2")
+expand_mode = 1
+stretch_mode = 5
+
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Controls" to="." method="_on_controls_pressed"]
+[connection signal="pressed" from="CenterContainer/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
