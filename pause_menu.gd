@@ -52,6 +52,7 @@ func _on_resume_pressed():
 
 	get_tree().paused = false
 	hide()
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 
 # OPEN CONTROLS
@@ -96,27 +97,31 @@ func _on_quit_pressed():
 
 # ESC KEY
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("escape"):
+	if event.is_action_pressed("escape") and not event.is_echo():
+#		check if we're in game or in puase
 		print_debug("how the ausey")
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		else:
+			get_tree().paused = true
+			show()
+		elif Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
+			if settings_instance and settings_instance.visible:
+				settings_instance.hide()
+				get_viewport().set_input_as_handled()
+				return
+
+			if controls_popup and controls_popup.visible:
+				controls_popup.hide()
+				get_viewport().set_input_as_handled()
+				return
+
+			get_tree().paused = false
+			hide()
+
+			get_viewport().set_input_as_handled()
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 			
-		if settings_instance and settings_instance.visible:
-			settings_instance.hide()
-			get_viewport().set_input_as_handled()
-			return
-
-		if controls_popup and controls_popup.visible:
-			controls_popup.hide()
-			get_viewport().set_input_as_handled()
-			return
-
-		get_tree().paused = false
-		hide()
-
-		get_viewport().set_input_as_handled()
+		
 
 
 func _on_pause_button_pressed() -> void:
