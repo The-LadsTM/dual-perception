@@ -1,0 +1,10 @@
+label photo
+diane: I used to hate being in pictures. Always found something wrong, my hair, or my teeth…never knew what to do with my hands…
+diane: …but darn if I don’t love taking them. Much easier to press a button, make one whole story one frame at a time, out of things you wouldn’t think to remember.
+[wait time="2.0"]
+[end_timeline]
+label first_pov
+diane: Someone’s always going to say not to waste your film, but then years later…they’re glad you took the picture. (sigh)
+diane: Now, time to dust off that old camera.
+[signal arg="test"]
+[end_timeline]

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://wuwshvp6thcg"
-path="res://.godot/imported/butterStick.png-3a544f8eaa8cb57fb0e8e52d5bebfde4.ctex"
+path="res://.godot/imported/butter_Open.png-ee059e9b34b7340f1f92899d140e1554.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Sprites/butterStick.png"
-dest_files=["res://.godot/imported/butterStick.png-3a544f8eaa8cb57fb0e8e52d5bebfde4.ctex"]
+source_file="res://assets/Sprites/butter_Open.png"
+dest_files=["res://.godot/imported/butter_Open.png-ee059e9b34b7340f1f92899d140e1554.ctex"]
 
 [params]
 
