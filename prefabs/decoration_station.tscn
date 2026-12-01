@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3]
+[gd_scene load_steps=27 format=3]
 
 [ext_resource type="Script" path="res://scripts/decoration_wall.gd" id="1_wall"]
 [ext_resource type="Script" path="res://scripts/decoration_slot.gd" id="2_slot"]
@@ -46,13 +46,6 @@ albedo_color = Color(0.32, 0.24, 0.19, 1)
 [sub_resource type="BoxMesh" id="FloorMesh"]
 material = SubResource("FloorMaterial")
 size = Vector3(7, 0.08, 5)
-
-[sub_resource type="BoxMesh" id="TableMesh"]
-material = SubResource("Cardboard")
-size = Vector3(5.2, 0.12, 1.2)
-
-[sub_resource type="BoxShape3D" id="TableShape"]
-size = Vector3(5.2, 0.9, 1.2)
 
 [sub_resource type="BoxShape3D" id="WeightShape"]
 size = Vector3(0.4, 0.6, 0.5)
@@ -242,21 +235,6 @@ billboard = 1
 font_size = 24
 pixel_size = 0.0025
 outline_size = 5
-
-[node name="BoxTable" type="StaticBody3D" parent="."]
-position = Vector3(-0.5, 0.84, 1.05)
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="BoxTable"]
-mesh = SubResource("TableMesh")
-
-[node name="Pedestal" type="MeshInstance3D" parent="BoxTable"]
-position = Vector3(0, -0.42, 0)
-scale = Vector3(0.12, 6, 0.5)
-mesh = SubResource("TableMesh")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BoxTable"]
-position = Vector3(0, -0.4, 0)
-shape = SubResource("TableShape")
 
 [node name="Floor" type="MeshInstance3D" parent="."]
 position = Vector3(0, -0.04, 1.9)

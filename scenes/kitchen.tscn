@@ -203,7 +203,7 @@ transform = Transform3D(0.92249554, -0.38600776, 0, 0.38600776, 0.92249554, 0, 0
 transform = Transform3D(0.8628071, -0.50553334, 0, 0.50553334, 0.8628071, 0, 0, 0, 1, 2.0117, 0.0909, 0.14)
 
 [node name="DecorationBox" parent="DecorationStation" index="1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 1.2, 1.05)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.466677, 1.703352, 3.25)
 
 [node name="Front" parent="DecorationStation/DecorationBox" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
@@ -229,24 +229,15 @@ transform = Transform3D(0.42261824, -0.9063078, 0, 0.9063078, 0.42261824, 0, 0, 
 [node name="HoverLabel" parent="DecorationStation/DecorationBox" index="8"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
 
-[node name="BoxTable" parent="DecorationStation" index="2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.84, 1.05)
-
-[node name="Pedestal" parent="DecorationStation/BoxTable" index="1"]
-transform = Transform3D(0.5, 0, 0, 0, 6, 0, 0, 0, 0.5, 0, -0.42, 0)
-
-[node name="CollisionShape3D" parent="DecorationStation/BoxTable" index="2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.4, 0)
-
-[node name="Floor" parent="DecorationStation" index="3"]
+[node name="Floor" parent="DecorationStation" index="2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 1.9)
 visible = false
 
-[node name="StationLight" parent="DecorationStation" index="4"]
+[node name="StationLight" parent="DecorationStation" index="3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 3)
 
-[node name="BalloonWeight" parent="DecorationStation" index="5"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.9, 1.05)
+[node name="BalloonWeight" parent="DecorationStation" index="4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.783323, 1.378352, 3.7)
 
 [node name="Sprite3D" parent="DecorationStation/BalloonWeight" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.272, 0)
@@ -254,8 +245,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.272, 0)
 [node name="CollisionShape3D" parent="DecorationStation/BalloonWeight" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 
-[node name="BalloonPump" parent="DecorationStation" index="6"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.9, 1.05)
+[node name="BalloonPump" parent="DecorationStation" index="5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.833323, 1.378352, 3.09)
 
 [node name="Body" parent="DecorationStation/BalloonPump" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
