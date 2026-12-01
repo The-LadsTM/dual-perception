@@ -379,7 +379,7 @@ transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -42.428, -1.093, -31.36
 [node name="GlobalPauseUI" parent="." unique_id=539434669 instance=ExtResource("18_87bic")]
 
 [node name="AudioPlayer" parent="." unique_id=1804638682 instance=ExtResource("19_k1cyo")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25, 20, 14)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.23027, 0, -17.332638)
 
 [editable path="milkCarton"]
 [editable path="salt"]
