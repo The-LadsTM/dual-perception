@@ -138,17 +138,6 @@ func _unhandled_input(event: InputEvent) -> void:
 
 			photo.rotation.x = camera.rotation.x
 
-	# Escape
-	if event.is_action_pressed("escape"):
-		if active_wall != null:
-			exit_wall_interaction()
-
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-
-	# Capture Mouse
-	if event is InputEventMouseButton and event.pressed:
-		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-
 	# Wall Interaction
 	if event.is_action_pressed("wall_interact"):
 		handle_wall_interact()
