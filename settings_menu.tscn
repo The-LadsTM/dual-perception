@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://wobdoh5gxvaj"]
+
+[ext_resource type="Texture2D" uid="uid://bf55cnmmmg5xu" path="res://assets/settingsmenu.png" id="1_ufg0w"]
+
+[node name="SettingsMenu" type="Control" unique_id=1416946152]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=907109496]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -425.0
+offset_top = -420.0
+offset_right = 425.0
+offset_bottom = 420.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="TextureRect" parent="CenterContainer" unique_id=341130697]
+custom_minimum_size = Vector2(850, 840)
+layout_mode = 2
+texture = ExtResource("1_ufg0w")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VolumeSlider" type="HSlider" parent="CenterContainer/Background" unique_id=275528141]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 166.0
+offset_top = -72.0
+offset_right = -143.0
+offset_bottom = -56.0
+grow_horizontal = 2
+grow_vertical = 2
+step = 5.0
+value = 75.0
+
+[node name="VolumePercent" type="Label" parent="CenterContainer/Background" unique_id=1981443502]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="MuteButton" type="TextureButton" parent="CenterContainer/Background" unique_id=1115888469]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BackButton" type="Button" parent="CenterContainer/Background" unique_id=127501568]
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0

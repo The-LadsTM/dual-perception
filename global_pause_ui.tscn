@@ -20,11 +20,10 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_1pnbs"]
 
 [node name="GlobalPauseUI" type="CanvasLayer" unique_id=539434669]
-
-[node name="Pause Menu" parent="." unique_id=1194028286 instance=ExtResource("1_urh22")]
-visible = false
+layer = 10
 
 [node name="PauseButton" type="Button" parent="." unique_id=2051729292]
+process_mode = 3
 custom_minimum_size = Vector2(60, 60)
 anchors_preset = 3
 anchor_left = 1.0
@@ -35,7 +34,7 @@ offset_left = -60.0
 offset_top = -60.0
 grow_horizontal = 0
 grow_vertical = 0
-focus_mode = 0
+focus_mode = 1
 theme_override_styles/normal = SubResource("StyleBoxEmpty_q5fxl")
 theme_override_styles/pressed_mirrored = SubResource("StyleBoxEmpty_c3u5n")
 theme_override_styles/hover_mirrored = SubResource("StyleBoxEmpty_8gtpc")
@@ -49,3 +48,6 @@ icon = ExtResource("2_q5fxl")
 icon_alignment = 2
 vertical_icon_alignment = 2
 expand_icon = true
+
+[node name="PauseMenu" parent="." unique_id=1194028286 instance=ExtResource("1_urh22")]
+visible = false
