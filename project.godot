@@ -23,10 +23,16 @@ Dialogic="*uid://ds2q0uclmolvu"
 [dialogic]
 
 directories/dch_directory={
-"diane": "res://dialogic/diane.dch"
+"amber": "res://dialogic/amber.dch",
+"clay": "res://dialogic/clay.dch",
+"diane": "res://dialogic/diane.dch",
+"reggie": "res://dialogic/reggie.dch"
 }
 directories/dtl_directory={
+"bad_end": "res://dialogic/bad_end.dtl",
+"cutscene_2": "res://dialogic/cutscene_2.dtl",
 "first_pov": "res://dialogic/first_pov.dtl",
+"good_end": "res://dialogic/good_end.dtl",
 "opening": "res://dialogic/opening.dtl",
 "phone_1": "res://dialogic/phone_1.dtl"
 }

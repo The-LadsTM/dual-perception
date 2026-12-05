@@ -1,0 +1,8 @@
+label 
+clay: Diane?
+[wait time="2.0"]
+clay: We've got time.
+[signal arg="phone_ring"]
+[end_timeline]
+label amber_voicemail
+<Empty Text Event>

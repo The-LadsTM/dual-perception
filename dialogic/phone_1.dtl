@@ -1,1 +1,11 @@
-diane: Margaret's birthday is today. Oh, how I've missed her!
+label cake_1
+Diane! It’s Clay. We’re still coming over this evening. Amber’s looking forward to seeing you. And the cake, of course. See you tonight.
+diane: How lovely! I must be receiving another message from Mary soon.
+[end_timeline]
+label cake_2
+Hi, we'll ! I heard you’re baking. Remember to save me the spoon, okay? We’re all looking forward to seeing you!
+diane: <Empty Text Event>
+[end_timeline]
+label cake_3
+reggie: Hi, Diane, it’s your neighbor. If a balloon comes over the fence, would you hang on to it? It’s silver, shaped like a five. We’ve got a birthday over here, and right now the photographs suggest my husband’s turning six.
+[end_timeline]

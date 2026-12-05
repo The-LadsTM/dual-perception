@@ -88,7 +88,8 @@ func _on_quit_pressed():
 	print("QUIT PRESSED")
 
 	get_tree().paused = false
-
+	hide()
+	Dialogic.end_timeline()
 	var error = get_tree().change_scene_to_file(MAIN_MENU_PATH)
 
 	if error != OK:
