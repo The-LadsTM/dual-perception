@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dc7w83pmp6k6b"
-path.s3tc="res://.godot/imported/Joestar_Family_Portrait_circa_1946.png-285b26c290f60ba9535b35bd55bf8cc2.s3tc.ctex"
+uid="uid://pw0camabo44v"
+path.s3tc="res://.godot/imported/family.png-45990a5f77091b17857d4e55da79cd62.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/Joestar_Family_Portrait_circa_1946.png"
-dest_files=["res://.godot/imported/Joestar_Family_Portrait_circa_1946.png-285b26c290f60ba9535b35bd55bf8cc2.s3tc.ctex"]
+source_file="res://assets/Sprites/family.png"
+dest_files=["res://.godot/imported/family.png-45990a5f77091b17857d4e55da79cd62.s3tc.ctex"]
 
 [params]
 

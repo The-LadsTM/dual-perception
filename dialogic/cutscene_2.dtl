@@ -1,12 +1,13 @@
 diane: I...where did I get that many candles?
 [end_timeline]
-label 
+label family_arrives
 diane: Clay! Oh my goodness, it's good to see you again!
 clay: Amber is in the car, she's helping get some of the other stuff-
+[wait time="1.0"]
 clay: W-what happened in here?
 diane: What do you mean? We're ready for the party, no? Where's the little rascal, can't you call her over?
 clay: Little rascal?
 diane: Can't I see my darling granddaughter for her 8th birthday?
 clay: Did...did you remember to check the number of candles?
 clay: She's turning 23.
-<Empty Text Event>
+clay: I’m going to grab Amber. Stay here, we’ll come back to help out.

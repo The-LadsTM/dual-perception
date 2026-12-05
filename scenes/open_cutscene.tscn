@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://boads5db876dm"]
 
-[ext_resource type="Texture2D" uid="uid://dc7w83pmp6k6b" path="res://assets/Joestar_Family_Portrait_circa_1946.png" id="1_lv4jb"]
 [ext_resource type="Script" uid="uid://bapdtop7wg3l4" path="res://scenes/open_cutscene.gd" id="1_yafft"]
+[ext_resource type="Texture2D" uid="uid://pw0camabo44v" path="res://assets/Sprites/family.png" id="2_yafft"]
+[ext_resource type="Texture2D" uid="uid://6q0qpj5ajtl2" path="res://assets/Sprites/frameFlowers.png" id="3_tq40a"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_s4am8"]
 size = Vector3(16.490234, 11.208008, 1)
@@ -63,6 +64,10 @@ libraries/ = SubResource("AnimationLibrary_tq40a")
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=387970401]
 transform = Transform3D(0.475, 0, 0, 0, 0.475, 0, 0, 0, 0.475, 0, 0.6154213, 0.53088474)
-texture = ExtResource("1_lv4jb")
+texture = ExtResource("2_yafft")
+
+[node name="Sprite3D2" type="Sprite3D" parent="." unique_id=812528255]
+transform = Transform3D(1.865, 0, 0, 0, 1.865, 0, 0, 0, 1.865, 0, 0.6154213, 0.64753675)
+texture = ExtResource("3_tq40a")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1103784871]

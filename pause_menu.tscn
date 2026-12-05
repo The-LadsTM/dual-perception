@@ -153,6 +153,7 @@ theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_d3xb4")
 text = "Controls"
 
 [node name="Settings" type="Button" parent="CenterContainer/VBoxContainer" unique_id=1119237075]
+visible = false
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(1, 1, 1, 1)
