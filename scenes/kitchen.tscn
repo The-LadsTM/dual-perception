@@ -119,7 +119,7 @@ true_item = "bakingPowder"
 Consumable = ExtResource("5_v3ycp")
 
 [node name="oven" parent="." unique_id=273789271 instance=ExtResource("6_g3o0j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.09462, 1.155983, -15.362876)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.14494, 1.155983, -15.362876)
 objectName = "oven"
 
 [node name="RecipeTin" parent="." unique_id=765580693 instance=ExtResource("14_3fy06")]
@@ -278,7 +278,7 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 7.02
 [node name="MODEL_house_nosprites_scaleddown" parent="." unique_id=2073857932 instance=ExtResource("16_88wuv")]
 transform = Transform3D(0.39, 0, 0, 0, 0.39, 0, 0, 0, 0.39, -49.611694, -7.166543, -19.77679)
 
-[node name="HouseDecorations" parent="MODEL_house_nosprites_scaleddown" instance=ExtResource("23_house_decor")]
+[node name="HouseDecorations" parent="MODEL_house_nosprites_scaleddown" unique_id=779709118 instance=ExtResource("23_house_decor")]
 
 [node name="AreaLight3D2" type="AreaLight3D" parent="MODEL_house_nosprites_scaleddown" unique_id=968739426]
 transform = Transform3D(-1.0927848e-07, -2.5, -1.0927848e-07, 0, -1.0927848e-07, 2.5, -2.5, 1.0927848e-07, 4.7767144e-15, 52.879875, 44.849625, 17.834503)
