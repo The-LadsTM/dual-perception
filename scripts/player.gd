@@ -639,8 +639,6 @@ func _input(event: InputEvent) -> void:
 		if current_camera == null:
 			return
 
-		print_debug(current_camera.name)
-
 		if current_camera.name == camera.name:
 
 			photo.make_current()

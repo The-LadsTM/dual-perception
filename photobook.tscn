@@ -1,0 +1,95 @@
+[gd_scene format=3 uid="uid://brabw0u3ohuer"]
+
+[ext_resource type="Script" uid="uid://jbph4mcm3ork" path="res://scripts/photobook.gd" id="1_ltvwf"]
+[ext_resource type="Texture2D" uid="uid://x7e2fnw1ucfj" path="res://assets/ui/Camera UI/scrapbook_Open.png" id="1_me7jb"]
+[ext_resource type="Texture2D" uid="uid://dy78x8swoq7ec" path="res://assets/Sprites/pennon_P.png" id="3_5m4y0"]
+[ext_resource type="Texture2D" uid="uid://n0peh502jyn3" path="res://assets/Sprites/pennon_R.png" id="4_l0p3e"]
+
+[node name="photobook" type="Node2D" unique_id=41566265]
+script = ExtResource("1_ltvwf")
+
+[node name="ScrapbookOpen" type="Sprite2D" parent="." unique_id=1950900710]
+position = Vector2(580.7778, 327.5)
+scale = Vector2(0.6064815, 0.6064815)
+texture = ExtResource("1_me7jb")
+
+[node name="photo_1" type="TextureRect" parent="." unique_id=101904369]
+offset_left = 244.0
+offset_top = 100.0
+offset_right = 386.0
+offset_bottom = 241.0
+expand_mode = 4
+stretch_mode = 6
+
+[node name="photo_2" type="TextureRect" parent="." unique_id=1062390825]
+offset_left = 411.0
+offset_top = 100.0
+offset_right = 553.0
+offset_bottom = 241.0
+expand_mode = 4
+stretch_mode = 6
+
+[node name="photo_3" type="TextureRect" parent="." unique_id=1468980001]
+offset_left = 244.0
+offset_top = 323.0
+offset_right = 386.0
+offset_bottom = 464.0
+expand_mode = 4
+stretch_mode = 6
+
+[node name="photo_4" type="TextureRect" parent="." unique_id=277298765]
+offset_left = 411.0
+offset_top = 323.0
+offset_right = 553.0
+offset_bottom = 464.0
+expand_mode = 4
+stretch_mode = 6
+
+[node name="photo_5" type="TextureRect" parent="." unique_id=717069009]
+offset_left = 620.0
+offset_top = 100.0
+offset_right = 762.0
+offset_bottom = 241.0
+expand_mode = 4
+stretch_mode = 6
+
+[node name="photo_6" type="TextureRect" parent="." unique_id=905051643]
+offset_left = 787.0
+offset_top = 100.0
+offset_right = 929.0
+offset_bottom = 241.0
+expand_mode = 4
+stretch_mode = 6
+
+[node name="photo_7" type="TextureRect" parent="." unique_id=400882260]
+offset_left = 620.0
+offset_top = 323.0
+offset_right = 762.0
+offset_bottom = 464.0
+expand_mode = 4
+stretch_mode = 6
+
+[node name="photo_8" type="TextureRect" parent="." unique_id=484516101]
+offset_left = 787.0
+offset_top = 323.0
+offset_right = 929.0
+offset_bottom = 464.0
+expand_mode = 4
+stretch_mode = 6
+
+[node name="left" type="TextureButton" parent="." unique_id=1877261217]
+offset_left = 34.0
+offset_top = 261.0
+offset_right = 174.0
+offset_bottom = 457.0
+texture_normal = ExtResource("3_5m4y0")
+
+[node name="right" type="TextureButton" parent="." unique_id=414976757]
+offset_left = 995.0
+offset_top = 249.0
+offset_right = 1102.0
+offset_bottom = 356.0
+texture_normal = ExtResource("4_l0p3e")
+
+[connection signal="pressed" from="left" to="." method="_on_left_pressed"]
+[connection signal="pressed" from="right" to="." method="_on_right_pressed"]

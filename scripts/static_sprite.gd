@@ -29,7 +29,7 @@ var sprite_bottom: float
 func _ready() -> void:
 	SceneManager.change_texture.connect(changeTexture)
 	random_item = SceneManager.get_random_item(true_item);
-	print_debug(random_item)
+	#print_debug(random_item)
 
 	if random_item != true_item:
 		close_false = load("res://assets/Sprites/" + random_item + "_Closed.png")

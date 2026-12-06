@@ -99,8 +99,6 @@ func _on_quit_pressed():
 # ESC KEY
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("escape") and not event.is_echo():
-#		check if we're in game or in puase
-		print_debug("how the ausey")
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			get_tree().paused = true

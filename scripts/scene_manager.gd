@@ -38,14 +38,15 @@ signal change_texture;
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	swap_items();
-	print_debug("swapped")
+	#print_debug("swapped")
 	$PhotoContainer.visible = false;
+	print_debug(get_tree().current_scene.get_node("DecorationStation/DecorationWall"))
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	cooldown_bar.value = $CameraCooldown.time_left
+	cooldown_bar.value = 10 - $CameraCooldown.time_left
 	if photo_gallery.size() > 0:
 		photo.texture = ImageTexture.create_from_image(photo_gallery[photo_gallery.size()-1])
 
@@ -57,8 +58,10 @@ func _input(event: InputEvent) -> void:
 		$GlobalPauseUI.get_node("PauseMenu").toggle_pause()
 
 func add_to_gallery(pic):
+	
 	photo_gallery.append(pic);
 	$PhotoContainer.visible = true
+	$PhotoContainer/AnimationPlayer.play("show_photo")
 	photo_cooldown.start()
 
 
@@ -96,10 +99,18 @@ func add_to_bowl(ingredient: String):
 	print_debug(bowl_contents)
 
 func check_correct() -> bool:
+	var banners_checked = check_banners()
+	var cake_checked = check_cake()
+	return false
+	
+func check_cake() -> bool:
 	for i in recipes["Yellow Sponge Cake"]:
 		if !bowl_contents.has(i) or !(bowl_contents[i] == recipes["Yellow Sponge Cake"][i]):
 			return false
 	return true
+
+func check_table() -> bool:
+	return false
 	
 func get_recipe(title):
 	var recipe_string = ""
@@ -111,3 +122,11 @@ func get_recipe(title):
 			
 	return recipe_string
 	
+func check_banners() -> bool:
+	var phrase = ""
+	var wall = get_tree().current_scene.get_node("DecorationStation/DecorationWall")
+	for s in wall.slots:
+		if s.occupant:
+			phrase += s.occupant.item_id
+	print_debug(phrase)
+	return phrase == "HAPPYBIRTHDAY"

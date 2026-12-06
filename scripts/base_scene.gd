@@ -6,7 +6,7 @@ class_name BaseScene extends Node
 func _ready():
 	#print_debug(player)
 	if SceneManager.player:
-		print_debug(SceneManager.player)
+		#print_debug(SceneManager.player)
 		if player:
 			player.queue_free()
 		player = SceneManager.player
@@ -16,4 +16,4 @@ func _ready():
 	#position_player()
 	#var full_path = str("res://locations/", name, ".tscn")
 	#scene_manager.player_info["location"] = full_path
-	print_debug(self)
+	#print_debug(self)
