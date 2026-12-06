@@ -13,7 +13,6 @@ var slots: Array[DecorationSlot] = []
 var placed_count: int = 0
 var attached_balloons: Array[PartyBalloon] = []
 
-
 func _ready() -> void:
 	super()
 	for child in $BannerSlots.get_children():

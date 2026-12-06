@@ -2,14 +2,46 @@
 
 [ext_resource type="Script" uid="uid://dd3e3ngosl0ve" path="res://scripts/scene_manager.gd" id="1_we8k5"]
 [ext_resource type="PackedScene" uid="uid://d0jdde555wqtg" path="res://global_pause_ui.tscn" id="2_65mdo"]
+[ext_resource type="Texture2D" uid="uid://iy2vxywpi83e" path="res://assets/ui/Camera UI/polaroid_Empty.png" id="2_b81s6"]
+[ext_resource type="PackedScene" uid="uid://brabw0u3ohuer" path="res://photobook.tscn" id="4_h7lqg"]
+[ext_resource type="Texture2D" uid="uid://dy0uqliksx0jm" path="res://assets/unmute.png" id="5_q7wi7"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_we8k5"]
-bg_color = Color(0.6, 0.6, 0.6, 0)
-border_width_left = 10
-border_width_top = 10
-border_width_right = 10
-border_width_bottom = 10
-border_color = Color(1, 1, 1, 1)
+[sub_resource type="Animation" id="Animation_h7lqg"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_q7wi7"]
+resource_name = "show_photo"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:color:a")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_6k21d"]
+_data = {
+&"RESET": SubResource("Animation_h7lqg"),
+&"show_photo": SubResource("Animation_q7wi7")
+}
 
 [node name="SceneManager" type="CanvasLayer" unique_id=1583047021]
 script = ExtResource("1_we8k5")
@@ -22,34 +54,46 @@ one_shot = true
 wait_time = 10.0
 one_shot = true
 
-[node name="CameraCooldownBar" type="ProgressBar" parent="." unique_id=316223973]
-offset_left = 27.0
-offset_top = 24.0
-offset_right = 207.0
-offset_bottom = 51.0
-
-[node name="PhotoContainer" type="PanelContainer" parent="." unique_id=924945033]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 152.88892
-offset_top = 86.0
-offset_right = -152.88892
-offset_bottom = -86.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_we8k5")
+[node name="PhotoContainer" type="Sprite2D" parent="." unique_id=628551600]
+z_index = 1
+position = Vector2(578, 329)
+scale = Vector2(0.66616315, 0.66616315)
+texture = ExtResource("2_b81s6")
 
 [node name="Photo" type="TextureRect" parent="PhotoContainer" unique_id=1595032485]
-layout_mode = 2
-expand_mode = 3
-stretch_mode = 5
+z_index = -1
+offset_left = -298.72565
+offset_top = -369.2789
+offset_right = 298.72565
+offset_bottom = 231.17459
+expand_mode = 4
+stretch_mode = 6
 
-[node name="Gallery" type="PanelContainer" parent="." unique_id=829102234]
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="ColorRect" type="ColorRect" parent="PhotoContainer" unique_id=319440777]
+z_index = -1
+offset_left = -298.72565
+offset_top = -369.2789
+offset_right = 298.72565
+offset_bottom = 231.17459
+color = Color(0, 0, 0, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PhotoContainer" unique_id=1020111462]
+root_node = NodePath("../ColorRect")
+libraries/ = SubResource("AnimationLibrary_6k21d")
 
 [node name="GlobalPauseUI" parent="." unique_id=539434669 instance=ExtResource("2_65mdo")]
+
+[node name="photobook" parent="." unique_id=41566265 instance=ExtResource("4_h7lqg")]
+visible = false
+
+[node name="CameraCooldownBar" type="TextureProgressBar" parent="." unique_id=1789047097]
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.12, 0.12)
+max_value = 10.0
+step = 0.1
+fill_mode = 4
+texture_progress = ExtResource("5_q7wi7")
 
 [connection signal="timeout" from="Photo_cooldown" to="." method="_on_photo_cooldown_timeout"]
 [connection signal="timeout" from="CameraCooldown" to="." method="_on_camera_cooldown_timeout"]
