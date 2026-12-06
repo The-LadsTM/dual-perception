@@ -55,6 +55,7 @@ wait_time = 10.0
 one_shot = true
 
 [node name="PhotoContainer" type="Sprite2D" parent="." unique_id=628551600]
+visible = false
 z_index = 1
 position = Vector2(578, 329)
 scale = Vector2(0.66616315, 0.66616315)
@@ -87,6 +88,7 @@ libraries/ = SubResource("AnimationLibrary_6k21d")
 visible = false
 
 [node name="CameraCooldownBar" type="TextureProgressBar" parent="." unique_id=1789047097]
+visible = false
 offset_right = 40.0
 offset_bottom = 40.0
 scale = Vector2(0.12, 0.12)

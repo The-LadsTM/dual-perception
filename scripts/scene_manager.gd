@@ -37,10 +37,8 @@ signal change_texture;
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	swap_items();
+	start_game()
 	#print_debug("swapped")
-	$PhotoContainer.visible = false;
-	print_debug(get_tree().current_scene.get_node("DecorationStation/DecorationWall"))
 	pass # Replace with function body.
 
 
@@ -55,10 +53,11 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	# Escape
 	if event.is_action_pressed("escape"):
+		if get_tree().current_scene.name != "kitchen":
+			return
 		$GlobalPauseUI.get_node("PauseMenu").toggle_pause()
 
 func add_to_gallery(pic):
-	
 	photo_gallery.append(pic);
 	$PhotoContainer.visible = true
 	$PhotoContainer/AnimationPlayer.play("show_photo")
@@ -70,7 +69,8 @@ func _on_photo_cooldown_timeout() -> void:
 
 
 func _on_camera_cooldown_timeout() -> void:
-	player.retake = true
+	if player:
+		player.retake = true
 
 func get_random_item(true_item: String) -> String:
 	for pair in pair_dict:
@@ -130,3 +130,15 @@ func check_banners() -> bool:
 			phrase += s.occupant.item_id
 	print_debug(phrase)
 	return phrase == "HAPPYBIRTHDAY"
+
+func start_game():
+	cooldown_bar.show()
+	photo_gallery = []
+	bowl_array = [];
+	correct_array = []
+	swap_items()
+	bowl_contents = {}
+	
+func quit_game():
+	cooldown_bar.hide()
+	
