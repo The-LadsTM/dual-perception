@@ -90,6 +90,7 @@ func _on_quit_pressed():
 	get_tree().paused = false
 	hide()
 	Dialogic.end_timeline()
+	SceneManager.quit_game()
 	var error = get_tree().change_scene_to_file(MAIN_MENU_PATH)
 
 	if error != OK:
@@ -99,6 +100,8 @@ func _on_quit_pressed():
 # ESC KEY
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("escape") and not event.is_echo():
+		if get_tree().current_scene.name != "kitchen":
+			return
 		if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			get_tree().paused = true
