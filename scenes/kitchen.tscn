@@ -154,27 +154,6 @@ visible = false
 [node name="DecorationBox" parent="DecorationStation" index="1" unique_id=512406729]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.466677, 1.703352, 3.25)
 
-[node name="Front" parent="DecorationStation/DecorationBox" index="1"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
-
-[node name="Back" parent="DecorationStation/DecorationBox" index="2"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4)
-
-[node name="Left" parent="DecorationStation/DecorationBox" index="3"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0, 0)
-
-[node name="Right" parent="DecorationStation/DecorationBox" index="4"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0, 0)
-
-[node name="Base" parent="DecorationStation/DecorationBox" index="5"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
-
-[node name="LeftFlap" parent="DecorationStation/DecorationBox" index="6"]
-transform = Transform3D(0.42261824, 0.9063078, 0, -0.9063078, 0.42261824, 0, 0, 0, 1, -0.7, 0.3, 0)
-
-[node name="RightFlap" parent="DecorationStation/DecorationBox" index="7"]
-transform = Transform3D(0.42261824, -0.9063078, 0, 0.9063078, 0.42261824, 0, 0, 0, 1, 0.7, 0.3, 0)
-
 [node name="Floor" parent="DecorationStation" index="2"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 1.9)
 visible = false
