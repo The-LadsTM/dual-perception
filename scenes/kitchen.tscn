@@ -18,6 +18,7 @@
 [ext_resource type="PackedScene" uid="uid://bx1thsbxcrvwy" path="res://prefabs/decoratable_cake.tscn" id="20_cake"]
 [ext_resource type="PackedScene" uid="uid://bfictna2gwopv" path="res://prefabs/decoration_station.tscn" id="21_deco"]
 [ext_resource type="PackedScene" uid="uid://cjjclnesc5pmm" path="res://prefabs/dining_table_setting.tscn" id="22_dining"]
+[ext_resource type="PackedScene" path="res://prefabs/house_decorations.tscn" id="23_house_decor"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ymk7a"]
 
@@ -118,7 +119,7 @@ true_item = "bakingPowder"
 Consumable = ExtResource("5_v3ycp")
 
 [node name="oven" parent="." unique_id=273789271 instance=ExtResource("6_g3o0j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.179344, 1.155983, -15.362876)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.14494, 1.155983, -15.362876)
 objectName = "oven"
 
 [node name="RecipeTin" parent="." unique_id=765580693 instance=ExtResource("14_3fy06")]
@@ -153,7 +154,8 @@ visible = false
 [node name="DecorationBox" parent="DecorationStation" index="1" unique_id=512406729]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.466677, 1.703352, 3.25)
 
-[node name="Floor" parent="DecorationStation" index="2" unique_id=501030838]
+[node name="Floor" parent="DecorationStation" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 1.9)
 visible = false
 
 [node name="BalloonWeight" parent="DecorationStation" index="4" unique_id=1956682774]
@@ -170,6 +172,8 @@ transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 7.02
 
 [node name="MODEL_house_nosprites_scaleddown" parent="." unique_id=2073857932 instance=ExtResource("16_88wuv")]
 transform = Transform3D(0.39, 0, 0, 0, 0.39, 0, 0, 0, 0.39, -49.611694, -7.166543, -19.77679)
+
+[node name="HouseDecorations" parent="MODEL_house_nosprites_scaleddown" unique_id=779709118 instance=ExtResource("23_house_decor")]
 
 [node name="AreaLight3D2" type="AreaLight3D" parent="MODEL_house_nosprites_scaleddown" unique_id=968739426]
 transform = Transform3D(-1.0927848e-07, -2.5, -1.0927848e-07, 0, -1.0927848e-07, 2.5, -2.5, 1.0927848e-07, 4.7767144e-15, 52.879875, 44.849625, 17.834503)

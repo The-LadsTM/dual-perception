@@ -8,6 +8,8 @@ var placed: bool = false
 var reveal:bool = false
 var false_id: String
 var sprite: Sprite3D
+var source_box: DecorationBox
+var inventory_slot: DecorationSlot
 
 const HELD_POSITION := Vector3(-0.52, -0.3, -0.15)
 const HELD_SCALE: float = 0.75
@@ -58,6 +60,41 @@ func snap_to(slot: Marker3D) -> void:
 	reparent(slot)
 	transform = Transform3D.IDENTITY
 	placed = true
+
+
+func ray_pick_distance(ray_origin: Vector3, ray_end: Vector3, camera: Camera3D) -> float:
+	if not placed or not is_instance_valid(sprite) or not sprite.is_visible_in_tree():
+		return INF
+	var pose := sprite.global_transform
+	if sprite.billboard == BaseMaterial3D.BILLBOARD_ENABLED:
+		pose.basis = camera.global_basis.orthonormalized().scaled(sprite.global_basis.get_scale())
+	var inverse_pose := pose.affine_inverse()
+	var origin := inverse_pose * ray_origin
+	var direction := inverse_pose * ray_end - origin
+	if absf(direction.z) < 0.00001:
+		return INF
+	var fraction := -origin.z / direction.z
+	if fraction < 0.0 or fraction > 1.0:
+		return INF
+	var point := origin + direction * fraction
+	var pixel := Vector2(point.x, -point.y) / sprite.pixel_size
+	var rect := sprite.get_item_rect()
+	if not rect.has_point(pixel):
+		return INF
+	var uv := (pixel - rect.position) / rect.size
+	if sprite.flip_h:
+		uv.x = 1.0 - uv.x
+	if sprite.flip_v:
+		uv.y = 1.0 - uv.y
+	var image := sprite.texture.get_image()
+	if image.is_compressed() and image.decompress() != OK:
+		return INF
+	var x := clampi(int(uv.x * image.get_width()), 0, image.get_width() - 1)
+	var y := clampi(int(uv.y * image.get_height()), 0, image.get_height() - 1)
+	# Transparent image margins must not block decorations behind them.
+	if image.get_pixel(x, y).a < 0.1:
+		return INF
+	return ray_origin.distance_to(ray_end) * fraction
 	
 func changeTexture(args):
 	if args:

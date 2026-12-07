@@ -206,19 +206,8 @@ mesh = SubResource("BoxEnd")
 transform = Transform3D(0.42261824, -0.9063078, 0, 0.9063078, 0.42261824, 0, 0, 0, 1, 0.7, 0.3, 0)
 mesh = SubResource("BoxEnd")
 
-[node name="HoverLabel" type="Label3D" parent="DecorationBox" unique_id=1436961064]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
-visible = false
-pixel_size = 0.0025
-billboard = 1
-modulate = Color(1, 1, 1, 0)
-outline_modulate = Color(0, 0, 0, 0)
-text = "Decoration Box"
-font_size = 24
-outline_size = 5
-
-[node name="Floor" type="MeshInstance3D" parent="." unique_id=501030838]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.04, 1.9)
+[node name="Floor" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.04, 1.9)
 mesh = SubResource("FloorMesh")
 
 [node name="StationLight" type="OmniLight3D" parent="." unique_id=2040709975]

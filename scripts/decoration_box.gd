@@ -6,12 +6,10 @@ signal inventory_changed
 @export var wall_path: NodePath
 
 var banner_bag: Array[DecorationSlot] = []
+var returned_items: Dictionary[DecorationSlot, DecorationItem] = {}
 var drawn_banners: int = 0
 var wall: DecorationWall
 var _hovered: bool = false
-var _hover_tween: Tween
-
-@onready var hover_label: Label3D = $HoverLabel
 
 
 func _ready() -> void:
@@ -31,23 +29,34 @@ func draw_item() -> DecorationItem:
 		drawn_banners += 1
 	else:
 		return null
-	var item := DecorationItem.new()
-	item.setup(slot.kind, slot.item_id, slot.tint)
-	add_child(item)
+	var item: DecorationItem = returned_items.get(slot)
+	returned_items.erase(slot)
+	if item == null:
+		item = DecorationItem.new()
+		item.setup(slot.kind, slot.item_id, slot.tint)
+		item.source_box = self
+		item.inventory_slot = slot
+		add_child(item)
+	item.show()
 	inventory_changed.emit()
 	return item
 
 
+func return_item(item: DecorationItem) -> bool:
+	if not is_instance_valid(item) or item.kind != "banner" or item.placed or item.source_box != self:
+		return false
+	if not is_instance_valid(item.inventory_slot) or banner_bag.has(item.inventory_slot):
+		return false
+	banner_bag.append(item.inventory_slot)
+	banner_bag.shuffle()
+	drawn_banners -= 1
+	# Keep the exact pennant, including its current revealed/alternate artwork.
+	item.reparent(self)
+	item.hide()
+	returned_items[item.inventory_slot] = item
+	inventory_changed.emit()
+	return true
+
+
 func set_hovered(active: bool) -> void:
-	if _hovered == active:
-		return
 	_hovered = active
-	if _hover_tween != null:
-		_hover_tween.kill()
-	if active:
-		hover_label.show()
-	_hover_tween = create_tween().set_parallel(true)
-	_hover_tween.tween_property(hover_label, "modulate:a", 1.0 if active else 0.0, 0.15)
-	_hover_tween.tween_property(hover_label, "outline_modulate:a", 1.0 if active else 0.0, 0.15)
-	if not active:
-		_hover_tween.chain().tween_callback(hover_label.hide)

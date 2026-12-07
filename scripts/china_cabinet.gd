@@ -13,16 +13,10 @@ signal stock_changed
 var table: DiningTable
 var taken: Dictionary = {}
 var _hovered: bool = false
-var _hover_tween: Tween
-
-@onready var hover_label: Label3D = $HoverLabel
 
 
 func _ready() -> void:
 	table = get_node(table_path) as DiningTable
-	hover_label.hide()
-	hover_label.modulate.a = 0.0
-	hover_label.outline_modulate.a = 0.0
 
 
 func next_kind() -> String:
@@ -53,16 +47,5 @@ func take_stack() -> TableSettingStack:
 
 
 func set_hovered(active: bool) -> void:
-	if _hovered == active:
-		return
 	_hovered = active
-	if _hover_tween != null:
-		_hover_tween.kill()
-	if active:
-		hover_label.show()
-	_hover_tween = create_tween().set_parallel(true)
-	_hover_tween.tween_property(hover_label, "modulate:a", 1.0 if active else 0.0, 0.15)
-	_hover_tween.tween_property(hover_label, "outline_modulate:a", 1.0 if active else 0.0, 0.15)
-	if not active:
-		_hover_tween.chain().tween_callback(hover_label.hide)
 
