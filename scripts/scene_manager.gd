@@ -37,15 +37,14 @@ signal change_texture;
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	swap_items();
-	print_debug("swapped")
-	$PhotoContainer.visible = false;
+	start_game()
+	#print_debug("swapped")
 	pass # Replace with function body.
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	cooldown_bar.value = $CameraCooldown.time_left
+	cooldown_bar.value = 10 - $CameraCooldown.time_left
 	if photo_gallery.size() > 0:
 		photo.texture = ImageTexture.create_from_image(photo_gallery[photo_gallery.size()-1])
 
@@ -54,11 +53,14 @@ func _process(delta: float) -> void:
 func _input(event: InputEvent) -> void:
 	# Escape
 	if event.is_action_pressed("escape"):
+		if get_tree().current_scene.name != "kitchen":
+			return
 		$GlobalPauseUI.get_node("PauseMenu").toggle_pause()
 
 func add_to_gallery(pic):
 	photo_gallery.append(pic);
 	$PhotoContainer.visible = true
+	$PhotoContainer/AnimationPlayer.play("show_photo")
 	photo_cooldown.start()
 
 
@@ -67,7 +69,8 @@ func _on_photo_cooldown_timeout() -> void:
 
 
 func _on_camera_cooldown_timeout() -> void:
-	player.retake = true
+	if player:
+		player.retake = true
 
 func get_random_item(true_item: String) -> String:
 	for pair in pair_dict:
@@ -96,10 +99,18 @@ func add_to_bowl(ingredient: String):
 	print_debug(bowl_contents)
 
 func check_correct() -> bool:
+	var banners_checked = check_banners()
+	var cake_checked = check_cake()
+	return false
+	
+func check_cake() -> bool:
 	for i in recipes["Yellow Sponge Cake"]:
 		if !bowl_contents.has(i) or !(bowl_contents[i] == recipes["Yellow Sponge Cake"][i]):
 			return false
 	return true
+
+func check_table() -> bool:
+	return false
 	
 func get_recipe(title):
 	var recipe_string = ""
@@ -110,4 +121,24 @@ func get_recipe(title):
 			recipe_string = recipe_string + str(recipe[i]) + " teaspoon " + i + "\n"
 			
 	return recipe_string
+	
+func check_banners() -> bool:
+	var phrase = ""
+	var wall = get_tree().current_scene.get_node("DecorationStation/DecorationWall")
+	for s in wall.slots:
+		if s.occupant:
+			phrase += s.occupant.item_id
+	print_debug(phrase)
+	return phrase == "HAPPYBIRTHDAY"
+
+func start_game():
+	cooldown_bar.show()
+	photo_gallery = []
+	bowl_array = [];
+	correct_array = []
+	swap_items()
+	bowl_contents = {}
+	
+func quit_game():
+	cooldown_bar.hide()
 	

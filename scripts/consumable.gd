@@ -22,10 +22,10 @@ func pick_up(hand_socket: Marker3D) -> void:
 	var height: float = sprite.get_aabb().size.y * absf(sprite.scale.y)
 	scale = Vector3.ONE * (0.42 / maxf(height, 0.001))
 	held_position = position
-	var material := ShaderMaterial.new()
-	material.shader = OUTLINE_SHADER
-	material.set_shader_parameter("sprite_texture", sprite.sprite_frames.get_frame_texture(sprite.animation, 0))
-	sprite.material_override = material
+	#var material := ShaderMaterial.new()
+	#material.shader = OUTLINE_SHADER
+	#material.set_shader_parameter("sprite_texture", sprite.sprite_frames.get_frame_texture(sprite.animation, 0))
+	#sprite.material_override = material
 
 
 func update_pour_pose(mixer: ToolSprite, delta: float) -> void:
@@ -54,9 +54,14 @@ func update_use_pose(cake: DecoratableCake, delta: float) -> void:
 
 func add_to_bowl(target: ToolSprite) -> void:
 	pouring = true
-	var material := sprite.material_override as ShaderMaterial
+	sprite.animation = item + "_put" if !item.contains("cakePan") else item
+	print_debug(sprite.animation)
+	var material := ShaderMaterial.new()
+	material.shader = OUTLINE_SHADER
+	material.set_shader_parameter("sprite_texture", sprite.sprite_frames.get_frame_texture(sprite.animation, 0))
+	sprite.material_override = material
 	var tween := create_tween()
-	var is_flour_or_sugar_scoop := item == "scoop" and (ingredient == "flour" or ingredient == "sugar")
+	var is_flour_or_sugar_scoop := item == "scoop"
 	var tilt := deg_to_rad(25.0 if is_flour_or_sugar_scoop else 115.0)
 	tween.tween_method(func(angle: float): material.set_shader_parameter("pour_angle", angle), 0.0, tilt, 0.18)
 	tween.tween_interval(0.2)

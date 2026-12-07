@@ -22,6 +22,7 @@ func setup_balloon(number: int) -> void:
 	var color_name: String = VARIANT_COLORS[variant]
 	sprite.texture = load("res://assets/Sprites/balloon_deflated%s.png" % color_name)
 	sprite.pixel_size = 0.0028
+	sprite.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 	sprite.position.y = sprite.texture.get_height() * sprite.pixel_size * 0.5
 
 

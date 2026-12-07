@@ -1,14 +1,13 @@
-[gd_scene load_steps=27 format=3]
+[gd_scene format=3 uid="uid://bfictna2gwopv"]
 
-[ext_resource type="Script" path="res://scripts/decoration_wall.gd" id="1_wall"]
-[ext_resource type="Script" path="res://scripts/decoration_slot.gd" id="2_slot"]
-[ext_resource type="Script" path="res://scripts/decoration_box.gd" id="3_box"]
-[ext_resource type="Texture2D" path="res://assets/Sprites/bannerString_Happy.png" id="4_happy"]
-[ext_resource type="Texture2D" path="res://assets/Sprites/bannerString_Birthday.png" id="5_birthday"]
-
-[ext_resource type="Script" path="res://scripts/balloon_supply.gd" id="6_supply"]
-[ext_resource type="Script" path="res://scripts/balloon_pump.gd" id="7_pump"]
-[ext_resource type="Texture2D" path="res://assets/Sprites/balloonWeight.png" id="8_weight"]
+[ext_resource type="Script" uid="uid://copgx3bq5p7cx" path="res://scripts/decoration_wall.gd" id="1_wall"]
+[ext_resource type="Script" uid="uid://tv8aficslghf" path="res://scripts/decoration_slot.gd" id="2_slot"]
+[ext_resource type="Script" uid="uid://lmwaqvnrtnke" path="res://scripts/decoration_box.gd" id="3_box"]
+[ext_resource type="Texture2D" uid="uid://bcp1aaasinux3" path="res://assets/Sprites/bannerString_Happy.png" id="4_happy"]
+[ext_resource type="Texture2D" uid="uid://bpinylv743l4" path="res://assets/Sprites/bannerString_Birthday.png" id="5_birthday"]
+[ext_resource type="Script" uid="uid://cmgjqa5r33s34" path="res://scripts/balloon_supply.gd" id="6_supply"]
+[ext_resource type="Script" uid="uid://bbv1o3dmrqe8u" path="res://scripts/balloon_pump.gd" id="7_pump"]
+[ext_resource type="Texture2D" uid="uid://crscolhb1s6kk" path="res://assets/Sprites/balloonWeight.png" id="8_weight"]
 
 [sub_resource type="StandardMaterial3D" id="WallMaterial"]
 albedo_color = Color(0.64, 0.71, 0.65, 1)
@@ -21,9 +20,11 @@ size = Vector3(6, 4.6, 0.2)
 [sub_resource type="BoxShape3D" id="WallShape"]
 size = Vector3(6, 4.6, 0.2)
 
+[sub_resource type="BoxShape3D" id="BoxShape"]
+size = Vector3(1.2, 0.7, 0.9)
+
 [sub_resource type="StandardMaterial3D" id="Cardboard"]
 albedo_color = Color(0.54, 0.34, 0.19, 1)
-roughness = 1.0
 
 [sub_resource type="BoxMesh" id="BoxSide"]
 material = SubResource("Cardboard")
@@ -36,9 +37,6 @@ size = Vector3(0.05, 0.6, 0.8)
 [sub_resource type="BoxMesh" id="BoxBase"]
 material = SubResource("Cardboard")
 size = Vector3(1.1, 0.05, 0.8)
-
-[sub_resource type="BoxShape3D" id="BoxShape"]
-size = Vector3(1.2, 0.7, 0.9)
 
 [sub_resource type="StandardMaterial3D" id="FloorMaterial"]
 albedo_color = Color(0.32, 0.24, 0.19, 1)
@@ -55,15 +53,15 @@ albedo_color = Color(0.23, 0.31, 0.32, 1)
 metallic = 0.35
 roughness = 0.5
 
-[sub_resource type="StandardMaterial3D" id="PumpRubber"]
-albedo_color = Color(0.12, 0.12, 0.1, 1)
-roughness = 0.9
-
 [sub_resource type="CylinderMesh" id="PumpBody"]
 material = SubResource("PumpMetal")
 top_radius = 0.1
 bottom_radius = 0.12
 height = 0.8
+
+[sub_resource type="StandardMaterial3D" id="PumpRubber"]
+albedo_color = Color(0.12, 0.12, 0.1, 1)
+roughness = 0.9
 
 [sub_resource type="BoxMesh" id="PumpBase"]
 material = SubResource("PumpRubber")
@@ -82,202 +80,183 @@ height = 0.4
 [sub_resource type="BoxShape3D" id="PumpShape"]
 size = Vector3(0.85, 1.2, 0.65)
 
-[node name="DecorationStation" type="Node3D"]
+[node name="DecorationStation" type="Node3D" unique_id=1153077142]
 
-[node name="DecorationWall" type="StaticBody3D" parent="."]
-position = Vector3(0, 2.3, 0)
+[node name="DecorationWall" type="StaticBody3D" parent="." unique_id=1962903211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.3, 0)
 script = ExtResource("1_wall")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="DecorationWall"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DecorationWall" unique_id=61030574]
 mesh = SubResource("WallMesh")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DecorationWall"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DecorationWall" unique_id=100424849]
 shape = SubResource("WallShape")
 
-[node name="PlayerLockPoint" type="Marker3D" parent="DecorationWall"]
-position = Vector3(0, -0.8, 3.2)
+[node name="PlayerLockPoint" type="Marker3D" parent="DecorationWall" unique_id=1580149040]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.8, 3.2)
 
-[node name="HappyString" type="Sprite3D" parent="DecorationWall"]
-position = Vector3(0, 1.24, 0.16)
+[node name="HappyString" type="Sprite3D" parent="DecorationWall" unique_id=1417433584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.24, 0.16)
 pixel_size = 0.0035
 texture = ExtResource("4_happy")
 
-[node name="BirthdayString" type="Sprite3D" parent="DecorationWall"]
-position = Vector3(0, 0.24, 0.16)
+[node name="BirthdayString" type="Sprite3D" parent="DecorationWall" unique_id=197588636]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0.16)
 pixel_size = 0.0035
 texture = ExtResource("5_birthday")
 
-[node name="BannerSlots" type="Node3D" parent="DecorationWall"]
+[node name="BannerSlots" type="Node3D" parent="DecorationWall" unique_id=1004101890]
 
-[node name="Happy_01_H" type="Marker3D" parent="DecorationWall/BannerSlots"]
-position = Vector3(-1.2247, 0.9760, 0.14)
-rotation = Vector3(0, 0, -0.4858)
+[node name="Happy_01_H" type="Marker3D" parent="DecorationWall/BannerSlots" unique_id=1658364099]
+transform = Transform3D(0.8843017, 0.46691594, 0, -0.46691594, 0.8843017, 0, 0, 0, 1, -1.2247, 0.976, 0.14)
 script = ExtResource("2_slot")
-item_id = "H"
 
-[node name="Happy_02_A" type="Marker3D" parent="DecorationWall/BannerSlots"]
-position = Vector3(-0.6191, 0.7365, 0.14)
-rotation = Vector3(0, 0, -0.2581)
+[node name="Happy_02_A" type="Marker3D" parent="DecorationWall/BannerSlots" unique_id=150727640]
+transform = Transform3D(0.9668767, 0.25524396, 0, -0.25524396, 0.9668767, 0, 0, 0, 1, -0.6191, 0.7365, 0.14)
 script = ExtResource("2_slot")
 item_id = "A"
 
-[node name="Happy_03_P" type="Marker3D" parent="DecorationWall/BannerSlots"]
-position = Vector3(0.0000, 0.6550, 0.14)
-rotation = Vector3(0, 0, 0.0000)
+[node name="Happy_03_P" type="Marker3D" parent="DecorationWall/BannerSlots" unique_id=5668462]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.655, 0.14)
 script = ExtResource("2_slot")
 item_id = "P"
 
-[node name="Happy_04_P" type="Marker3D" parent="DecorationWall/BannerSlots"]
-position = Vector3(0.6191, 0.7365, 0.14)
-rotation = Vector3(0, 0, 0.2581)
+[node name="Happy_04_P" type="Marker3D" parent="DecorationWall/BannerSlots" unique_id=25609881]
+transform = Transform3D(0.9668767, -0.25524396, 0, 0.25524396, 0.9668767, 0, 0, 0, 1, 0.6191, 0.7365, 0.14)
 script = ExtResource("2_slot")
 item_id = "P"
 
-[node name="Happy_05_Y" type="Marker3D" parent="DecorationWall/BannerSlots"]
-position = Vector3(1.2247, 0.9760, 0.14)
-rotation = Vector3(0, 0, 0.4858)
+[node name="Happy_05_Y" type="Marker3D" parent="DecorationWall/BannerSlots" unique_id=1114754520]
+transform = Transform3D(0.8843017, -0.46691594, 0, 0.46691594, 0.8843017, 0, 0, 0, 1, 1.2247, 0.976, 0.14)
 script = ExtResource("2_slot")
 item_id = "Y"
 
-[node name="Birthday_01_B" type="Marker3D" parent="DecorationWall/BannerSlots"]
-position = Vector3(-2.0117, 0.0909, 0.14)
-rotation = Vector3(0, 0, -0.5300)
+[node name="Birthday_01_B" type="Marker3D" parent="DecorationWall/BannerSlots" unique_id=72010808]
+transform = Transform3D(0.8628071, 0.50553334, 0, -0.50553334, 0.8628071, 0, 0, 0, 1, -2.0117, 0.0909, 0.14)
 script = ExtResource("2_slot")
 item_id = "B"
 
-[node name="Birthday_02_I" type="Marker3D" parent="DecorationWall/BannerSlots"]
-position = Vector3(-1.4447, -0.1937, 0.14)
-rotation = Vector3(0, 0, -0.3963)
+[node name="Birthday_02_I" type="Marker3D" parent="DecorationWall/BannerSlots" unique_id=155842572]
+transform = Transform3D(0.92249554, 0.38600776, 0, -0.38600776, 0.92249554, 0, 0, 0, 1, -1.4447, -0.1937, 0.14)
 script = ExtResource("2_slot")
 item_id = "I"
 
-[node name="Birthday_03_R" type="Marker3D" parent="DecorationWall/BannerSlots"]
-position = Vector3(-0.8705, -0.3859, 0.14)
-rotation = Vector3(0, 0, -0.2460)
+[node name="Birthday_03_R" type="Marker3D" parent="DecorationWall/BannerSlots" unique_id=1483989266]
+transform = Transform3D(0.9698943, 0.24352635, 0, -0.24352635, 0.9698943, 0, 0, 0, 1, -0.8705, -0.3859, 0.14)
 script = ExtResource("2_slot")
 item_id = "R"
 
-[node name="Birthday_04_T" type="Marker3D" parent="DecorationWall/BannerSlots"]
-position = Vector3(-0.2909, -0.4828, 0.14)
-rotation = Vector3(0, 0, -0.0835)
+[node name="Birthday_04_T" type="Marker3D" parent="DecorationWall/BannerSlots" unique_id=1296004545]
+transform = Transform3D(0.9965159, 0.083403, 0, -0.083403, 0.9965159, 0, 0, 0, 1, -0.2909, -0.4828, 0.14)
 script = ExtResource("2_slot")
 item_id = "T"
 
-[node name="Birthday_05_H" type="Marker3D" parent="DecorationWall/BannerSlots"]
-position = Vector3(0.2909, -0.4828, 0.14)
-rotation = Vector3(0, 0, 0.0835)
+[node name="Birthday_05_H" type="Marker3D" parent="DecorationWall/BannerSlots" unique_id=1996556289]
+transform = Transform3D(0.9965159, -0.083403, 0, 0.083403, 0.9965159, 0, 0, 0, 1, 0.2909, -0.4828, 0.14)
 script = ExtResource("2_slot")
-item_id = "H"
 
-[node name="Birthday_06_D" type="Marker3D" parent="DecorationWall/BannerSlots"]
-position = Vector3(0.8705, -0.3859, 0.14)
-rotation = Vector3(0, 0, 0.2460)
+[node name="Birthday_06_D" type="Marker3D" parent="DecorationWall/BannerSlots" unique_id=760174808]
+transform = Transform3D(0.9698943, -0.24352635, 0, 0.24352635, 0.9698943, 0, 0, 0, 1, 0.8705, -0.3859, 0.14)
 script = ExtResource("2_slot")
 item_id = "D"
 
-[node name="Birthday_07_A" type="Marker3D" parent="DecorationWall/BannerSlots"]
-position = Vector3(1.4447, -0.1937, 0.14)
-rotation = Vector3(0, 0, 0.3963)
+[node name="Birthday_07_A" type="Marker3D" parent="DecorationWall/BannerSlots" unique_id=586219471]
+transform = Transform3D(0.92249554, -0.38600776, 0, 0.38600776, 0.92249554, 0, 0, 0, 1, 1.4447, -0.1937, 0.14)
 script = ExtResource("2_slot")
 item_id = "A"
 
-[node name="Birthday_08_Y" type="Marker3D" parent="DecorationWall/BannerSlots"]
-position = Vector3(2.0117, 0.0909, 0.14)
-rotation = Vector3(0, 0, 0.5300)
+[node name="Birthday_08_Y" type="Marker3D" parent="DecorationWall/BannerSlots" unique_id=1515851280]
+transform = Transform3D(0.8628071, -0.50553334, 0, 0.50553334, 0.8628071, 0, 0, 0, 1, 2.0117, 0.0909, 0.14)
 script = ExtResource("2_slot")
 item_id = "Y"
 
-[node name="DecorationBox" type="StaticBody3D" parent="."]
-position = Vector3(-1.9, 1.2, 1.05)
+[node name="DecorationBox" type="StaticBody3D" parent="." unique_id=512406729]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9, 1.2, 1.05)
 script = ExtResource("3_box")
 wall_path = NodePath("../DecorationWall")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="DecorationBox"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DecorationBox" unique_id=204322569]
 shape = SubResource("BoxShape")
 
-[node name="Front" type="MeshInstance3D" parent="DecorationBox"]
-position = Vector3(0, 0, 0.4)
+[node name="Front" type="MeshInstance3D" parent="DecorationBox" unique_id=110222127]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.4)
 mesh = SubResource("BoxSide")
 
-[node name="Back" type="MeshInstance3D" parent="DecorationBox"]
-position = Vector3(0, 0, -0.4)
+[node name="Back" type="MeshInstance3D" parent="DecorationBox" unique_id=1899187548]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.4)
 mesh = SubResource("BoxSide")
 
-[node name="Left" type="MeshInstance3D" parent="DecorationBox"]
-position = Vector3(-0.55, 0, 0)
+[node name="Left" type="MeshInstance3D" parent="DecorationBox" unique_id=332219971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0, 0)
 mesh = SubResource("BoxEnd")
 
-[node name="Right" type="MeshInstance3D" parent="DecorationBox"]
-position = Vector3(0.55, 0, 0)
+[node name="Right" type="MeshInstance3D" parent="DecorationBox" unique_id=2123581195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0, 0)
 mesh = SubResource("BoxEnd")
 
-[node name="Base" type="MeshInstance3D" parent="DecorationBox"]
-position = Vector3(0, -0.3, 0)
+[node name="Base" type="MeshInstance3D" parent="DecorationBox" unique_id=1107872881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
 mesh = SubResource("BoxBase")
 
-[node name="LeftFlap" type="MeshInstance3D" parent="DecorationBox"]
-position = Vector3(-0.7, 0.3, 0)
-rotation_degrees = Vector3(0, 0, -65)
+[node name="LeftFlap" type="MeshInstance3D" parent="DecorationBox" unique_id=47925780]
+transform = Transform3D(0.42261824, 0.9063078, 0, -0.9063078, 0.42261824, 0, 0, 0, 1, -0.7, 0.3, 0)
 mesh = SubResource("BoxEnd")
 
-[node name="RightFlap" type="MeshInstance3D" parent="DecorationBox"]
-position = Vector3(0.7, 0.3, 0)
-rotation_degrees = Vector3(0, 0, 65)
+[node name="RightFlap" type="MeshInstance3D" parent="DecorationBox" unique_id=282110605]
+transform = Transform3D(0.42261824, -0.9063078, 0, 0.9063078, 0.42261824, 0, 0, 0, 1, 0.7, 0.3, 0)
 mesh = SubResource("BoxEnd")
 
 [node name="Floor" type="MeshInstance3D" parent="."]
 position = Vector3(0, -0.04, 1.9)
 mesh = SubResource("FloorMesh")
 
-[node name="StationLight" type="OmniLight3D" parent="."]
-position = Vector3(0, 4, 3)
-omni_range = 9.0
+[node name="StationLight" type="OmniLight3D" parent="." unique_id=2040709975]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 3)
 light_energy = 2.0
+omni_range = 9.0
 
-[node name="BalloonWeight" type="StaticBody3D" parent="."]
-position = Vector3(-0.45, 0.9, 1.05)
+[node name="BalloonWeight" type="StaticBody3D" parent="." unique_id=1956682774]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.9, 1.05)
 script = ExtResource("6_supply")
 box_path = NodePath("../DecorationBox")
 
-[node name="Sprite3D" type="Sprite3D" parent="BalloonWeight"]
-position = Vector3(0, 0.272, 0)
-texture = ExtResource("8_weight")
+[node name="Sprite3D" type="Sprite3D" parent="BalloonWeight" unique_id=228144155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.272, 0)
 pixel_size = 0.004
 billboard = 1
+texture = ExtResource("8_weight")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BalloonWeight"]
-position = Vector3(0, 0.3, 0)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BalloonWeight" unique_id=1179887242]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
 shape = SubResource("WeightShape")
 
-[node name="BalloonPump" type="StaticBody3D" parent="."]
-position = Vector3(1.1, 0.9, 1.05)
+[node name="BalloonPump" type="StaticBody3D" parent="." unique_id=950670695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1, 0.9, 1.05)
 script = ExtResource("7_pump")
 
-[node name="Body" type="MeshInstance3D" parent="BalloonPump"]
-position = Vector3(0, 0.44, 0)
+[node name="Body" type="MeshInstance3D" parent="BalloonPump" unique_id=654824997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
 mesh = SubResource("PumpBody")
 
-[node name="Base" type="MeshInstance3D" parent="BalloonPump"]
-position = Vector3(0, 0.04, 0)
+[node name="Base" type="MeshInstance3D" parent="BalloonPump" unique_id=1218701661]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
 mesh = SubResource("PumpBase")
 
-[node name="Handle" type="MeshInstance3D" parent="BalloonPump"]
-position = Vector3(0, 0.88, 0)
+[node name="Handle" type="MeshInstance3D" parent="BalloonPump" unique_id=1166779200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
 mesh = SubResource("PumpHandle")
 
-[node name="NozzlePipe" type="MeshInstance3D" parent="BalloonPump"]
-position = Vector3(0.2, 0.6, 0.15)
-rotation_degrees = Vector3(0, 0, -90)
+[node name="NozzlePipe" type="MeshInstance3D" parent="BalloonPump" unique_id=59954371]
+transform = Transform3D(-4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 0, 0, 1, 0.2, 0.6, 0.15)
 mesh = SubResource("PumpNozzle")
 
-[node name="NozzleTip" type="MeshInstance3D" parent="BalloonPump"]
-position = Vector3(0.4, 0.65, 0.15)
-scale = Vector3(1, 0.25, 1)
+[node name="NozzleTip" type="MeshInstance3D" parent="BalloonPump" unique_id=1341382408]
+transform = Transform3D(1, 0, 0, 0, 0.25, 0, 0, 0, 1, 0.4, 0.65, 0.15)
 mesh = SubResource("PumpNozzle")
 
-[node name="Nozzle" type="Marker3D" parent="BalloonPump"]
-position = Vector3(0.4, 0.7, 0.15)
+[node name="Nozzle" type="Marker3D" parent="BalloonPump" unique_id=845513830]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0.7, 0.15)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="BalloonPump"]
-position = Vector3(0.1, 0.55, 0.05)
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BalloonPump" unique_id=1900858308]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0.55, 0.05)
 shape = SubResource("PumpShape")
