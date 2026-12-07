@@ -49,13 +49,3 @@ table_path = NodePath("../DiningTable")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="ChinaCabinet" unique_id=894087264]
 shape = SubResource("BoxShape3D_cabinet")
-
-[node name="HoverLabel" type="Label3D" parent="ChinaCabinet" unique_id=1159387270]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0.8)
-visible = false
-pixel_size = 0.004
-billboard = 1
-modulate = Color(1, 1, 1, 0)
-outline_modulate = Color(0, 0, 0, 0)
-text = "China Cabinet"
-outline_size = 6

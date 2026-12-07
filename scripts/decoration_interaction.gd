@@ -85,6 +85,12 @@ func handle_input(event: InputEvent) -> bool:
 	if not event.is_action_pressed("interact"):
 		return false
 	if is_instance_valid(held_item):
+		player.interaction_raycast.force_raycast_update()
+		var return_box := player.interaction_raycast.get_collider() as DecorationBox
+		if return_box != null and return_box.return_item(held_item):
+			held_item = null
+			target_slot = null
+			return true
 		if held_item is PartyBalloon:
 			player.interaction_raycast.force_raycast_update()
 			var pump := player.interaction_raycast.get_collider() as BalloonPump
@@ -96,6 +102,8 @@ func handle_input(event: InputEvent) -> bool:
 			try_place()
 		return true
 	player.interaction_raycast.force_raycast_update()
+	if _hands_empty() and _take_wall_item():
+		return true
 	var supply := player.interaction_raycast.get_collider() as BalloonSupply
 	if supply != null:
 		if _hands_empty():
@@ -141,6 +149,35 @@ func handle_input(event: InputEvent) -> bool:
 
 func _hands_empty() -> bool:
 	return not is_instance_valid(held_item) and not player.table_setting_interaction.is_holding() and not is_instance_valid(player.held_reusable_item) and not is_instance_valid(player.held_consumable) and not is_instance_valid(player.held_tool) and not is_instance_valid(player.pickup_controller.holding)
+
+
+func _take_wall_item() -> bool:
+	var ray := player.interaction_raycast
+	var ray_end := ray.to_global(ray.target_position)
+	var nearest: DecorationItem
+	var nearest_wall: DecorationWall
+	var nearest_distance := INF
+	for wall: DecorationWall in get_tree().get_nodes_in_group("decoration_walls"):
+		var item := wall.find_item_under_ray(ray.global_position, ray_end, player.camera)
+		if item == null:
+			continue
+		var distance := item.ray_pick_distance(ray.global_position, ray_end, player.camera)
+		# Keep normal interaction reach and do not pick through furniture or walls.
+		if ray.is_colliding() and ray.get_collider() != wall and distance > ray.global_position.distance_to(ray.get_collision_point()) + 0.01:
+			continue
+		if distance < nearest_distance:
+			nearest = item
+			nearest_wall = wall
+			nearest_distance = distance
+	if nearest == null:
+		return false
+	held_item = nearest_wall.take_item(nearest)
+	if held_item == null:
+		return false
+	held_wall = nearest_wall
+	target_slot = null
+	held_item.hold(player.hand_socket)
+	return true
 
 
 func try_place() -> bool:

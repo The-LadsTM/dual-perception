@@ -1,6 +1,7 @@
 extends Node
 
 var failures: int = 0
+var view_normal := Vector3.BACK
 
 @onready var root: Window = get_tree().root
 
@@ -19,21 +20,53 @@ func click(player: Node3D, pressed: bool) -> void:
 	player._unhandled_input(event)
 
 func aim(player: Node3D, point: Vector3) -> void:
-	player.camera.global_position = point + Vector3(0, 1.0, 2)
+	player.camera.global_position = point + Vector3.UP + view_normal * 2.0
 	player.camera.look_at(point)
 	player.interaction_raycast.force_raycast_update()
 
+
+func aim_item(player: Node3D, item: DecorationItem) -> void:
+	aim(player, item.sprite.global_position)
+	var pose := item.sprite.global_transform
+	if item.sprite.billboard == BaseMaterial3D.BILLBOARD_ENABLED:
+		pose.basis = player.camera.global_basis.orthonormalized().scaled(item.sprite.global_basis.get_scale())
+	var image := item.sprite.texture.get_image()
+	if image.is_compressed():
+		image.decompress()
+	for y_fraction in [0.25, 0.35, 0.45, 0.55, 0.15, 0.65]:
+		for x_fraction in [0.5, 0.4, 0.6]:
+			var pixel := Vector2(int(image.get_width() * x_fraction), int(image.get_height() * y_fraction))
+			if image.get_pixelv(pixel).a < 0.5:
+				continue
+			var point := item.sprite.get_item_rect().position + pixel
+			aim(player, pose * (Vector3(point.x, -point.y, 0) * item.sprite.pixel_size))
+			return
+	check(false, "Decoration has a visible pixel to click")
+
+
 func run() -> void:
-	var kitchen := load("res://scenes/kitchen.tscn").instantiate() as Node3D
+	# Keep real player dispatch and station assets without unrelated house
+	# furniture, dialogue, or ingredient randomization obscuring the test ray.
+	var kitchen := Node3D.new()
+	var player := load("res://scenes/player.tscn").instantiate() as Player
+	player.name = "Player"
+	player.position = Vector3(0, 1.65, 6)
+	player.set_physics_process(false)
+	kitchen.add_child(player)
+	var station := load("res://prefabs/decoration_station.tscn").instantiate() as Node3D
+	kitchen.add_child(station)
+	var milk := load("res://prefabs/reusable_item.tscn").instantiate() as ReusableItem
+	milk.name = "milkCarton"
+	milk.true_item = "milkCarton"
+	milk.position = Vector3(20, 2, 0)
+	kitchen.add_child(milk)
 	root.add_child(kitchen)
 	get_tree().current_scene = kitchen
 	await get_tree().physics_frame
 	await get_tree().physics_frame
-	var player := kitchen.get_node("Player") as Node3D
 	player.set_physics_process(false)
 	var interaction: Node = player.get_node("DecorationInteraction")
 	interaction.set_physics_process(false)
-	var station := kitchen.get_node("DecorationStation") as Node3D
 	var wall := station.get_node("DecorationWall") as DecorationWall
 	var box := station.get_node("DecorationBox") as DecorationBox
 	player.enter_wall_interaction(wall)
@@ -49,7 +82,6 @@ func run() -> void:
 	check(supply.variants.size() == 10, "Weight supplies ten balloons")
 	check(player.get_node_or_null("DecorationInteraction/HUD") == null, "No reticle or instructional HUD")
 	check(wall.get_node_or_null("Instructions") == null, "No wall instructions")
-	check(not box.hover_label.visible and box.hover_label.text == "Decoration Box", "Only the box name appears on hover")
 	var tape_sizes: Array[Vector3] = []
 	for slot in wall.slots:
 		if slot.kind == "banner":
@@ -68,7 +100,7 @@ func run() -> void:
 		aim(player, box.global_position)
 		check(player.interaction_raycast.get_collider() == box, "Box is reachable by the player's ray")
 		interaction._physics_process(0.016)
-		check(box._hovered, "Looking at box shows its name")
+		check(box._hovered, "Looking at box tracks hover")
 		click(player, true)
 		click(player, false)
 		var item: DecorationItem = interaction.held_item
@@ -87,8 +119,9 @@ func run() -> void:
 		check(target != null, "Every draw can use an empty marker of its category")
 		if index == 0:
 			check(target.item_id != item.item_id, "A banner may use a different letter's marker")
+		aim(player, supply.global_position + Vector3.UP * 0.3)
 		click(player, true)
-		check(interaction.held_item == item, "Do not draw over a held piece")
+		check(interaction.held_item == item, "Held banner blocks a balloon draw")
 		aim(player, wall.to_global(Vector3(0, -1.5, 0.1)))
 		click(player, true)
 		check(interaction.held_item == item and not item.placed, "Banner cannot attach away from its markers")
@@ -96,7 +129,7 @@ func run() -> void:
 		var before: Vector3 = item.global_position
 		var floating_position: Vector3 = target.global_position + target.global_basis.z * DecorationItem.HOVER_DISTANCE
 		interaction._physics_process(0.016)
-		check(not box._hovered, "Looking away removes the box name")
+		check(not box._hovered, "Looking away clears box hover")
 		check(interaction.target_slot == target, "Empty category marker attracts the held decoration")
 		check(item.global_position.distance_to(floating_position) < before.distance_to(floating_position), "Hover lerps toward the marker")
 		check(not item.global_position.is_equal_approx(floating_position), "First hover frame does not teleport")
@@ -124,6 +157,7 @@ func run() -> void:
 		if index == 0:
 			var count_before: int = wall.placed_count
 			interaction.held_wall = null
+			aim_item(player, item)
 			click(player, true)
 			check(interaction.held_item == item and not item.placed, "Empty-handed click takes the placed banner")
 			check(item.get_parent() == player.hand_socket, "Removed banner returns to the player's hand")
@@ -152,7 +186,7 @@ func run() -> void:
 	check(wall.placed_count == 13 + initial_balloon_count and completed_count[0] == 0, "Banners alone do not finish balloon stage")
 	var first: DecorationSlot = wall.slots[0]
 	var original: DecorationItem = first.occupant
-	aim(player, first.global_position)
+	aim_item(player, original)
 	player.held_reusable_item = kitchen.get_node("milkCarton")
 	click(player, true)
 	check(first.occupant == original and interaction.held_item == null, "Holding a kitchen item prevents banner pickup")
@@ -168,8 +202,59 @@ func run() -> void:
 	click(player, true)
 	check(wall.placed_count == 13 + initial_balloon_count and completed_count[0] == 0, "Reattachment restores banner count")
 	check(box.draw_item() == null, "Rearranging banners cannot create more inventory")
+	# Even after the final banner, return the same letter to the empty box,
+	# redraw it, and attach it again without generating extra inventory.
+	aim_item(player, first.occupant)
+	var returned := first.occupant
+	var returned_letter := returned.item_id
+	returned.changeTexture(true)
+	var returned_texture := returned.sprite.texture
+	click(player, true)
+	check(interaction.held_item == returned and wall.placed_count == 12 + initial_balloon_count, "All banners placed still permits pickup")
+	aim(player, box.global_position)
+	click(player, true)
+	check(interaction.held_item == null and box.banner_bag.size() == 1 and box.drawn_banners == 12, "Clicking box returns held banner to inventory")
+	check(not returned.visible and returned.get_parent() == box, "Returned banner is stored out of view in the box")
+	check(not box.return_item(returned), "Returning the same banner twice is rejected")
+	click(player, false)
+	click(player, true)
+	check(interaction.held_item == returned and returned.item_id == returned_letter and returned.sprite.texture == returned_texture and returned.visible, "Redraw returns the same banner and preserves its revealed artwork")
+	check(box.banner_bag.is_empty() and box.drawn_banners == 13, "Redraw preserves finite banner inventory")
+	aim(player, first.global_position)
+	click(player, true)
+	check(first.occupant != null and wall.placed_count == 13 + initial_balloon_count, "Returned banner can be attached again")
 	await test_balloons(player, interaction, station, wall, supply, 1, 10)
 	check(wall.placed_count == 23 and completed_count[0] == 1, "All thirteen banners and ten balloons finish the arrangement once")
+	var balloon := wall.attached_balloons[0]
+	var variant := balloon.variant
+	var old_position := balloon.global_position
+	aim_item(player, balloon)
+	click(player, true)
+	check(interaction.held_item == balloon and not balloon.placed and balloon.state == PartyBalloon.State.INFLATED, "Completed arrangement allows balloon pickup")
+	check(wall.attached_balloons.size() == 9 and wall.placed_count == 22, "Balloon pickup removes its old placement")
+	check(balloon.sprite.texture == balloon.hand_texture() and is_equal_approx(balloon.sprite.position.y, 0.34), "Picked balloon restores hand art and body offset")
+	check(balloon.variant == variant and balloon.sprite.billboard == BaseMaterial3D.BILLBOARD_ENABLED, "Picked balloon retains its color and faces player")
+	aim(player, box.global_position)
+	click(player, true)
+	check(interaction.held_item == balloon and box.banner_bag.is_empty(), "Balloon cannot enter banner inventory")
+	var new_point := wall.to_global(Vector3(2.5, -0.9, 0.1))
+	aim(player, new_point)
+	interaction._physics_process(0.016)
+	click(player, false)
+	check(interaction.held_item == balloon, "Release after balloon pickup does not reattach")
+	click(player, true)
+	check(interaction.held_item == null and balloon.state == PartyBalloon.State.ATTACHED, "Picked balloon can attach at another wall point")
+	check(balloon.global_position.distance_to(old_position) > 0.1 and wall.attached_balloons.size() == 10 and wall.placed_count == 23, "Moving balloon changes position without duplicating inventory")
+	check(balloon.sprite.texture.resource_path.ends_with("balloon_%d.png" % variant), "Reattached balloon restores matching string art")
+	check(completed_count[0] == 2, "Repositioning after completion restores completed arrangement")
+	# Use a lower-row banner whose artwork is not covered by a balloon.
+	var completed_banner := wall.slots[8].occupant
+	aim_item(player, completed_banner)
+	click(player, true)
+	check(interaction.held_item == completed_banner and wall.placed_count == 22, "Banners stay editable after all banners and balloons are complete")
+	aim(player, box.global_position)
+	click(player, true)
+	check(interaction.held_item == null and box.banner_bag.size() == 1, "Completed arrangement's banner can return to box")
 	var rotated := load("res://prefabs/decoration_station.tscn").instantiate() as Node3D
 	root.add_child(rotated)
 	rotated.position = Vector3(-20, 3, 12)
@@ -181,10 +266,63 @@ func run() -> void:
 		if slot.accepts(extra):
 			check(rotated_wall.try_place(extra, slot.global_position), "Rotated station supports snapping")
 			break
+	await test_actual_kitchen()
 	print("Decoration flow: %s (%d failures)" % ["PASS" if failures == 0 else "FAIL", failures])
 	kitchen.free()
 	rotated.free()
 	get_tree().quit(1 if failures else 0)
+
+
+func test_actual_kitchen() -> void:
+	# Verify the moved/rotated station and coffee-table box with house colliders.
+	# Disable only the opening dialogue, which is unrelated to decoration input.
+	SceneManager.pair_dict["eggCarton_butter"] = false
+	var kitchen := load("res://scenes/kitchen.tscn").instantiate() as Node3D
+	kitchen.set_script(null)
+	var player := kitchen.get_node("Player") as Player
+	player.set_physics_process(false)
+	root.add_child(kitchen)
+	var interaction := player.get_node("DecorationInteraction")
+	interaction.set_physics_process(false)
+	var wall := kitchen.get_node("DecorationStation/DecorationWall") as DecorationWall
+	var box := kitchen.get_node("DecorationStation/DecorationBox") as DecorationBox
+	var supply := kitchen.get_node("DecorationStation/BalloonWeight") as BalloonSupply
+	view_normal = wall.global_basis.z.normalized()
+	await get_tree().physics_frame
+	await get_tree().physics_frame
+	for slot in wall.slots:
+		check(wall.try_place(box.draw_item(), slot.global_position), "Populate actual house banner wall")
+	var balloons: Array[PartyBalloon] = []
+	for index in 10:
+		var balloon := supply.draw_balloon()
+		balloon.inflate()
+		balloons.append(balloon)
+	await get_tree().create_timer(0.55).timeout
+	for index in 10:
+		check(wall.try_place_balloon(balloons[index], wall.to_global(Vector3(-2.4 + index * 0.48, -1.7, 0.1))), "Populate actual house balloons")
+	check(wall.placed_count == 23, "Actual house arrangement is complete")
+	var banner := wall.slots[0].occupant
+	aim_item(player, banner)
+	click(player, true)
+	check(interaction.held_item == banner and wall.placed_count == 22, "Pick banner after completion in actual rotated house")
+	aim(player, box.global_position)
+	check(player.interaction_raycast.get_collider() == box, "Coffee-table box is reachable")
+	click(player, true)
+	check(interaction.held_item == null and box.banner_bag.size() == 1, "Return banner to coffee-table box")
+	click(player, true)
+	check(interaction.held_item == banner, "Redraw stored banner in actual kitchen")
+	aim(player, wall.slots[0].global_position)
+	click(player, true)
+	check(interaction.held_item == null and wall.placed_count == 23, "Reattach banner in actual kitchen")
+	var balloon := balloons[5]
+	aim_item(player, balloon)
+	click(player, true)
+	check(interaction.held_item == balloon and wall.placed_count == 22, "Pick balloon in actual rotated house")
+	aim(player, wall.to_global(Vector3(2.7, 1.0, 0.1)))
+	click(player, true)
+	check(interaction.held_item == null and balloon.state == PartyBalloon.State.ATTACHED and wall.placed_count == 23, "Reattach balloon at another actual wall position")
+	kitchen.free()
+	view_normal = Vector3.BACK
 
 
 func test_balloons(player: Node3D, interaction: Node, station: Node3D, wall: DecorationWall, supply: BalloonSupply, start_index: int, end_index: int) -> void:

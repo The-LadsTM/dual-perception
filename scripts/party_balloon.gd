@@ -64,3 +64,10 @@ func attach_to_wall(wall: Node3D, pose: Transform3D) -> void:
 	# Preserve the balloon body's top and size while revealing its hanging string.
 	sprite.texture = load("res://assets/Sprites/balloon_%d.png" % variant)
 	sprite.position.y = 0.68 - sprite.texture.get_height() * sprite.pixel_size * 0.5
+
+
+func detach_from_wall() -> void:
+	placed = false
+	state = State.INFLATED
+	sprite.texture = hand_texture()
+	sprite.position.y = 0.34

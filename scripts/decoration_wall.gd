@@ -16,6 +16,7 @@ var attached_balloons: Array[PartyBalloon] = []
 
 func _ready() -> void:
 	super()
+	add_to_group("decoration_walls")
 	for child in $BannerSlots.get_children():
 		if child is DecorationSlot:
 			slots.append(child)
@@ -86,8 +87,44 @@ func take_banner_at(hit_position: Vector3) -> DecorationItem:
 			nearest_distance = distance
 	if nearest == null:
 		return null
-	var item := nearest.take_banner()
-	if item != null:
-		placed_count -= 1
-		decoration_removed.emit(item)
+	return take_item(nearest.occupant)
+
+
+func find_item_under_ray(ray_origin: Vector3, ray_end: Vector3, camera: Camera3D) -> DecorationItem:
+	# Balloons render above banners, so their visible pixels get first choice.
+	var nearest: DecorationItem
+	var nearest_distance := INF
+	for balloon in attached_balloons:
+		var distance := balloon.ray_pick_distance(ray_origin, ray_end, camera)
+		if distance < nearest_distance:
+			nearest = balloon
+			nearest_distance = distance
+	if nearest != null:
+		return nearest
+	for slot in slots:
+		if not is_instance_valid(slot.occupant):
+			continue
+		var distance := slot.occupant.ray_pick_distance(ray_origin, ray_end, camera)
+		if distance < nearest_distance:
+			nearest = slot.occupant
+			nearest_distance = distance
+	return nearest
+
+
+func take_item(item: DecorationItem) -> DecorationItem:
+	if not is_instance_valid(item) or not item.placed:
+		return null
+	if item is PartyBalloon:
+		var balloon := item as PartyBalloon
+		if not attached_balloons.has(balloon) or balloon.state != PartyBalloon.State.ATTACHED:
+			return null
+		attached_balloons.erase(balloon)
+		balloon.detach_from_wall()
+	else:
+		var slot := item.get_parent() as DecorationSlot
+		if not slots.has(slot) or slot.occupant != item:
+			return null
+		slot.take_banner()
+	placed_count -= 1
+	decoration_removed.emit(item)
 	return item

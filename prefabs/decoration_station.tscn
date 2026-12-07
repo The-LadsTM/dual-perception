@@ -225,17 +225,6 @@ position = Vector3(0.7, 0.3, 0)
 rotation_degrees = Vector3(0, 0, 65)
 mesh = SubResource("BoxEnd")
 
-[node name="HoverLabel" type="Label3D" parent="DecorationBox"]
-visible = false
-text = "Decoration Box"
-modulate = Color(1, 1, 1, 0)
-outline_modulate = Color(0, 0, 0, 0)
-position = Vector3(0, 0.8, 0)
-billboard = 1
-font_size = 24
-pixel_size = 0.0025
-outline_size = 5
-
 [node name="Floor" type="MeshInstance3D" parent="."]
 position = Vector3(0, -0.04, 1.9)
 mesh = SubResource("FloorMesh")

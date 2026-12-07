@@ -67,7 +67,7 @@ func run() -> void:
 		aim(player, cabinet.global_position, cabinet_view)
 		check(player.interaction_raycast.get_collider() == cabinet, "Cabinet is reachable by the player's ray")
 		interaction._physics_process(1.0 / 60.0)
-		check(cabinet._hovered, "Looking at the cabinet shows its name")
+		check(cabinet._hovered, "Looking at the cabinet tracks hover")
 		check(player._get_interaction_reticle_target() == cabinet, "Reticle opens its hand over the cabinet")
 		click(player)
 		var stack: TableSettingStack = interaction.held_stack
