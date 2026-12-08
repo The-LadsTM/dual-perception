@@ -29,6 +29,9 @@
 [ext_resource type="Texture2D" uid="uid://cwg7mkaawqhfu" path="res://assets/Sprites/Sprites/curtainBlue_Long.png" id="24_8vv5g"]
 [ext_resource type="Texture2D" uid="uid://doe68o3ckne4a" path="res://assets/Sprites/Sprites/curtainBlue_Short.png" id="25_psp1i"]
 [ext_resource type="Texture2D" uid="uid://j3k7k80hh6xh" path="res://assets/house/MODEL_house_nointeractables_scaleddown_27.png" id="26_lxurs"]
+[ext_resource type="Texture2D" uid="uid://c2xkbcgmkqahe" path="res://assets/Sprites/Sprites/ceilingLamp_top.png" id="30_lxurs"]
+[ext_resource type="Texture2D" uid="uid://ch4qavhpre08s" path="res://assets/Sprites/Sprites/ceilingLamp_String2.png" id="31_7vcjq"]
+[ext_resource type="Texture2D" uid="uid://b2hi78ttwpw88" path="res://assets/Sprites/standingLamp_On.png" id="32_7vcjq"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ymk7a"]
 
@@ -679,6 +682,9 @@ transform = Transform3D(-1.8968069e-05, 0, -306.55612, 0, 345.7813, 0, 433.93884
 [node name="Plane_049" parent="MODEL_house_nointeractables_scaleddown" index="102" unique_id=1264799726]
 transform = Transform3D(-1.8968069e-05, 0, -306.55612, 0, 345.7813, 0, 433.93884, 0, -1.3399994e-05, 58.29545, 22.25321, -9.159834)
 
+[node name="Plane_060" parent="MODEL_house_nointeractables_scaleddown" index="113" unique_id=1575067004]
+transform = Transform3D(-536.9149, 0, -2.6799988e-05, 0, 345.7813, 0, 4.6938592e-05, 0, -306.55612, -15.070595, 22.254555, -1.7116356)
+
 [node name="Plane_061" parent="MODEL_house_nointeractables_scaleddown" index="114" unique_id=1815478320]
 transform = Transform3D(-433.93884, 0, -2.6799988e-05, 0, 345.7813, 0, 3.7936137e-05, 0, -306.55612, 1.0173988, 22.25321, -1.7138586)
 
@@ -687,6 +693,57 @@ transform = Transform3D(6.030867e-13, -1.323813e-05, -306.55612, -315.63892, -1.
 
 [node name="Plane_065" parent="MODEL_house_nointeractables_scaleddown" index="118" unique_id=1692535433]
 transform = Transform3D(-1.3797014e-05, 286.73886, 0, -315.6389, -1.2533754e-05, 0, 0, 0, 306.55612, 38.27085, 30.797373, -19.814281)
+
+[node name="Plane_067" parent="MODEL_house_nointeractables_scaleddown" index="120" unique_id=743140578]
+visible = false
+
+[node name="Plane_068" parent="MODEL_house_nointeractables_scaleddown" index="121" unique_id=1252512427]
+visible = false
+
+[node name="Plane_069" parent="MODEL_house_nointeractables_scaleddown" index="122" unique_id=925782548]
+visible = false
+sorting_offset = 0.355
+
+[node name="Plane_071" parent="MODEL_house_nointeractables_scaleddown" index="124" unique_id=383329207]
+transform = Transform3D(0, -3.4988655e-06, 98.674545, -62.94769, 0, -2.9407306e-06, 1.8759873e-06, -117.40244, 0, 32.281925, 23.626232, -10.700564)
+
+[node name="Plane_075" parent="MODEL_house_nointeractables_scaleddown" index="128" unique_id=1632887534]
+transform = Transform3D(-1.7792587e-05, 99.43221, -109.33215, -600.9989, -6.4172787e-06, 2.3846994e-13, -1.932777e-05, 108.01145, 100.647995, 56.490967, 25.04472, -18.131187)
+visible = false
+
+[node name="Plane_076" parent="MODEL_house_nointeractables_scaleddown" index="129" unique_id=1238135832]
+transform = Transform3D(5.5579966e-13, -8.045544e-06, -186.31113, -290.8902, -8.045544e-06, 0, -1.2715214e-05, 184.0606, -8.143918e-06, 58.101017, 21.959522, -7.4783497)
+
+[node name="Plane_077" parent="MODEL_house_nointeractables_scaleddown" index="130" unique_id=1981008591]
+transform = Transform3D(6.030867e-13, -1.323813e-05, -306.55612, -315.63892, -1.323813e-05, 0, -1.37970155e-05, 302.85312, -1.3399994e-05, 58.101013, 31.19851, 9.133331)
+
+[node name="Plane_078" parent="MODEL_house_nointeractables_scaleddown" index="131" unique_id=762869127]
+transform = Transform3D(6.030867e-13, -1.323813e-05, -306.55612, -315.63892, -1.323813e-05, 0, -1.37970155e-05, 302.85312, -1.3399994e-05, 58.101017, 31.198511, 15.414569)
+
+[node name="Plane_082" parent="MODEL_house_nointeractables_scaleddown" index="135" unique_id=1960443996]
+transform = Transform3D(6.7454923e-13, -9.764518e-06, -226.1175, -353.04044, -9.764518e-06, 0, -1.5431888e-05, 223.38612, -9.883909e-06, 58.22262, 27.779165, -7.4783497)
+
+[node name="Plane_084" parent="MODEL_house_nointeractables_scaleddown" index="137" unique_id=592339628]
+visible = false
+
+[node name="Plane_090" parent="MODEL_house_nointeractables_scaleddown" index="143" unique_id=1681855595]
+transform = Transform3D(2.627049e-05, -146.81021, -1.2991487e-05, -600.9988, -6.417278e-06, 0, -2.2966392e-12, 1.2834556e-05, -148.60529, -0.30036962, 25.04472, -2.4550314)
+visible = false
+
+[node name="Plane_091" parent="MODEL_house_nointeractables_scaleddown" index="144" unique_id=1310826062]
+visible = false
+
+[node name="Plane_093" parent="MODEL_house_nointeractables_scaleddown" index="146" unique_id=1403962293]
+transform = Transform3D(1.6477814e-05, -302.8531, 2.6799988e-05, -376.96844, -1.3238129e-05, 0, 1.4405363e-12, -2.6476258e-05, -306.55612, 50.71209, 31.198511, 21.551487)
+
+[node name="Plane_094" parent="MODEL_house_nointeractables_scaleddown" index="147" unique_id=1084332035]
+transform = Transform3D(5.2359087e-06, -73.29356, -8.515831e-06, -119.78363, -3.203763e-06, 0, -4.577377e-13, 6.407526e-06, -97.40975, 43.07843, 31.53938, 20.092731)
+
+[node name="sky_002" parent="MODEL_house_nointeractables_scaleddown" index="153" unique_id=120767127]
+transform = Transform3D(8.291205e-13, -2.7623388e-05, -306.5561, -433.93878, -2.7623388e-05, 0, -1.8968067e-05, 631.94946, -1.3399992e-05, 58.20555, 30.288845, 12.282701)
+
+[node name="sky_003" parent="MODEL_house_nointeractables_scaleddown" index="154" unique_id=2072846742]
+transform = Transform3D(-1.75791e-05, 294.54266, 0, -402.1629, -1.2874869e-05, 0, 0, 0, 256.09653, 38.186302, 30.216936, -19.971436)
 
 [node name="Sprite3D4" type="Sprite3D" parent="MODEL_house_nointeractables_scaleddown" unique_id=2114595564]
 transform = Transform3D(-1.3113417e-08, 0.3, 0, -0.3, -1.3113417e-08, 0, 0, 0, 0.3, 34.239235, 30.570263, -19.793884)
@@ -714,52 +771,6 @@ texture = ExtResource("25_psp1i")
 transform = Transform3D(6.030864e-13, -1.2533752e-05, -306.55612, -315.6388, -1.2533752e-05, 5.4210105e-20, -1.379701e-05, 286.73883, -1.3399994e-05, 57.94261, 30.79737, -12.958504)
 visible = false
 mesh = SubResource("ArrayMesh_3vgru")
-
-[node name="Plane_067" parent="MODEL_house_nointeractables_scaleddown" index="125" unique_id=743140578]
-visible = false
-
-[node name="Plane_068" parent="MODEL_house_nointeractables_scaleddown" index="126" unique_id=1252512427]
-visible = false
-
-[node name="Plane_069" parent="MODEL_house_nointeractables_scaleddown" index="127" unique_id=925782548]
-visible = false
-sorting_offset = 0.355
-
-[node name="Plane_071" parent="MODEL_house_nointeractables_scaleddown" index="129" unique_id=383329207]
-transform = Transform3D(0, -3.4988655e-06, 98.674545, -62.94769, 0, -2.9407306e-06, 1.8759873e-06, -117.40244, 0, 32.281925, 23.626232, -10.700564)
-
-[node name="Plane_075" parent="MODEL_house_nointeractables_scaleddown" index="133" unique_id=1632887534]
-transform = Transform3D(-1.7792587e-05, 99.43221, -109.33215, -600.9989, -6.4172787e-06, 2.3846994e-13, -1.932777e-05, 108.01145, 100.647995, 56.490967, 25.04472, -18.131187)
-
-[node name="Plane_076" parent="MODEL_house_nointeractables_scaleddown" index="134" unique_id=1238135832]
-transform = Transform3D(5.5579966e-13, -8.045544e-06, -186.31113, -290.8902, -8.045544e-06, 0, -1.2715214e-05, 184.0606, -8.143918e-06, 58.101017, 21.959522, -7.4783497)
-
-[node name="Plane_077" parent="MODEL_house_nointeractables_scaleddown" index="135" unique_id=1981008591]
-transform = Transform3D(6.030867e-13, -1.323813e-05, -306.55612, -315.63892, -1.323813e-05, 0, -1.37970155e-05, 302.85312, -1.3399994e-05, 58.101013, 31.19851, 9.133331)
-
-[node name="Plane_078" parent="MODEL_house_nointeractables_scaleddown" index="136" unique_id=762869127]
-transform = Transform3D(6.030867e-13, -1.323813e-05, -306.55612, -315.63892, -1.323813e-05, 0, -1.37970155e-05, 302.85312, -1.3399994e-05, 58.101017, 31.198511, 15.414569)
-
-[node name="Plane_082" parent="MODEL_house_nointeractables_scaleddown" index="140" unique_id=1960443996]
-transform = Transform3D(6.7454923e-13, -9.764518e-06, -226.1175, -353.04044, -9.764518e-06, 0, -1.5431888e-05, 223.38612, -9.883909e-06, 58.22262, 27.779165, -7.4783497)
-
-[node name="Plane_090" parent="MODEL_house_nointeractables_scaleddown" index="148" unique_id=1681855595]
-transform = Transform3D(2.627049e-05, -146.81021, -1.2991487e-05, -600.9988, -6.417278e-06, 0, -2.2966392e-12, 1.2834556e-05, -148.60529, -0.30036962, 25.04472, -2.4550314)
-
-[node name="Plane_091" parent="MODEL_house_nointeractables_scaleddown" index="149" unique_id=1310826062]
-visible = false
-
-[node name="Plane_093" parent="MODEL_house_nointeractables_scaleddown" index="151" unique_id=1403962293]
-transform = Transform3D(1.6477814e-05, -302.8531, 2.6799988e-05, -376.96844, -1.3238129e-05, 0, 1.4405363e-12, -2.6476258e-05, -306.55612, 50.71209, 31.198511, 21.551487)
-
-[node name="Plane_094" parent="MODEL_house_nointeractables_scaleddown" index="152" unique_id=1084332035]
-transform = Transform3D(5.2359087e-06, -73.29356, -8.515831e-06, -119.78363, -3.203763e-06, 0, -4.577377e-13, 6.407526e-06, -97.40975, 43.07843, 31.53938, 20.092731)
-
-[node name="sky_002" parent="MODEL_house_nointeractables_scaleddown" index="158" unique_id=120767127]
-transform = Transform3D(8.291205e-13, -2.7623388e-05, -306.5561, -433.93878, -2.7623388e-05, 0, -1.8968067e-05, 631.94946, -1.3399992e-05, 58.20555, 30.288845, 12.282701)
-
-[node name="sky_003" parent="MODEL_house_nointeractables_scaleddown" index="159" unique_id=2072846742]
-transform = Transform3D(-1.75791e-05, 294.54266, 0, -402.1629, -1.2874869e-05, 0, 0, 0, 256.09653, 38.186302, 30.216936, -19.971436)
 
 [node name="Sprite3D" type="Sprite3D" parent="MODEL_house_nointeractables_scaleddown" unique_id=805622866]
 transform = Transform3D(4.0225597e-08, -0.26631176, 0.20722356, -0.33743677, -4.022559e-08, 2.0112795e-08, 0, -0.20722356, -0.26631176, 41.72252, 23.691715, 2.4642715)
@@ -801,19 +812,18 @@ area_size = Vector2(17.261177, 8.358864)
 
 [node name="AreaLight3D3" type="AreaLight3D" parent="MODEL_house_nointeractables_scaleddown" unique_id=1956063806]
 transform = Transform3D(-1.1208049e-07, -2.5641026, -1.1208049e-07, 0, -1.1208049e-07, 2.5641026, -2.5641026, 1.1208049e-07, 4.899194e-15, 51.48835, 45.389256, -9.680111)
+visible = false
 light_color = Color(0.902592, 0.8391525, 0.6399092, 1)
 light_energy = 16.0
 light_size = 1.0
 area_range = 20.0
 area_size = Vector2(17.261177, 8.358864)
 
-[node name="AreaLight3D4" type="AreaLight3D" parent="MODEL_house_nointeractables_scaleddown" unique_id=503642308]
-transform = Transform3D(-1.1208049e-07, -2.5641026, -1.1208049e-07, 0, -1.1208049e-07, 2.5641026, -2.5641026, 1.1208049e-07, 4.899194e-15, -2.1200638, 45.389256, -9.680111)
-light_color = Color(0.902592, 0.8391525, 0.6399092, 1)
-light_energy = 16.0
+[node name="lmap" type="OmniLight3D" parent="MODEL_house_nointeractables_scaleddown" unique_id=499671275]
+transform = Transform3D(-1.1208049e-07, -2.5641026, -1.1208049e-07, 0, -1.1208049e-07, 2.5641026, -2.5641026, 1.1208049e-07, 4.899194e-15, -9.935173, 29.607666, -16.532455)
+light_color = Color(0.9411765, 0.8235294, 0.60784316, 1)
+light_energy = 2.421
 light_size = 1.0
-area_range = 20.0
-area_size = Vector2(17.261177, 8.358864)
 
 [node name="AreaLight3D5" type="AreaLight3D" parent="MODEL_house_nointeractables_scaleddown" unique_id=373124303]
 transform = Transform3D(-1.1208049e-07, -2.5641026, -1.1208049e-07, 0, -1.1208049e-07, 2.5641026, -2.5641026, 1.1208049e-07, 4.899194e-15, 17.623161, 45.389256, -9.680111)
@@ -832,12 +842,12 @@ area_range = 20.0
 area_size = Vector2(17.261177, 8.358864)
 
 [node name="AreaLight3D7" type="AreaLight3D" parent="MODEL_house_nointeractables_scaleddown" unique_id=1773072151]
-transform = Transform3D(-1.12080485e-07, 2.5641026, -1.12080485e-07, 0, -1.12080485e-07, -2.5641026, -2.5641026, -1.12080485e-07, 4.8991937e-15, 39.532715, 26.50613, 10.451893)
+transform = Transform3D(-1.12080485e-07, 2.5641026, -1.12080485e-07, 0, -1.12080485e-07, -2.5641026, -2.5641026, -1.12080485e-07, 4.8991937e-15, 35.67546, 26.506128, 10.451893)
 light_color = Color(0.902592, 0.8391525, 0.6399092, 1)
-light_energy = 16.0
+light_energy = 11.025
 light_size = 1.0
 area_range = 20.0
-area_size = Vector2(17.261177, 8.358864)
+area_size = Vector2(11.646507, 8.358864)
 
 [node name="walls" type="StaticBody3D" parent="MODEL_house_nointeractables_scaleddown" unique_id=1377411406]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3915253, 0.5396328, 1.9697685)
@@ -887,6 +897,17 @@ transform = Transform3D(0.76923084, 0, 0, 0, -3.3624147e-08, 0.76923084, 0, -0.7
 offset = Vector2(0, 89.285)
 texture = ExtResource("21_f125y")
 
+[node name="Sprite3D7" type="Sprite3D" parent="MODEL_house_nointeractables_scaleddown" unique_id=1645183017]
+transform = Transform3D(0.76923066, 0, 0, 0, 0.76923066, -4.5547613e-15, 0, 4.5547613e-15, 0.76923066, 47.316536, 33.573593, 5.295429)
+billboard = 2
+texture = ExtResource("31_7vcjq")
+
+[node name="ceilinglamp" type="Sprite3D" parent="MODEL_house_nointeractables_scaleddown" unique_id=1263555626]
+transform = Transform3D(0.76923066, 0, 0, 0, -3.362414e-08, 0.76923066, 0, -0.76923066, -3.362414e-08, 47.955223, 35.4093, 6.3193245)
+sorting_offset = 0.68
+billboard = 1
+texture = ExtResource("30_lxurs")
+
 [node name="AnimationPlayer" type="AnimationPlayer" parent="MODEL_house_nointeractables_scaleddown" unique_id=282882119]
 root_node = NodePath("../..")
 libraries/ = SubResource("AnimationLibrary_k0mf2")
@@ -910,6 +931,24 @@ transform = Transform3D(-1, -2.0021856e-08, -1.416486e-07, 3.0280976e-08, 0.9380
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="banners" unique_id=171041540]
 libraries/ = SubResource("AnimationLibrary_lxurs")
+
+[node name="lmap" type="Sprite3D" parent="." unique_id=1404397976]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, -27.276943, 2.3274066, -27.316633)
+billboard = 2
+texture = ExtResource("32_7vcjq")
+
+[node name="AreaLight3D8" type="OmniLight3D" parent="lmap" unique_id=652084353]
+transform = Transform3D(-1.7484557e-07, -4, -1.7484557e-07, 0, -1.7484557e-07, 4, -4, 1.7484557e-07, 7.6427436e-15, 0, 6.74384, 0)
+light_color = Color(0.9411765, 0.8235294, 0.60784316, 1)
+light_energy = 1.211
+light_indirect_energy = 9.263
+light_volumetric_fog_energy = 8.26
+light_size = 1.0
+
+[node name="lmap2" type="Sprite3D" parent="." unique_id=2070484953]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, -52.867867, 2.3274066, -27.316633)
+billboard = 2
+texture = ExtResource("32_7vcjq")
 
 [connection signal="animation_finished" from="cutscene_player" to="." method="_on_cutscene_player_animation_finished"]
 [connection signal="animation_finished" from="dining/dining_anim" to="." method="_on_dining_anim_animation_finished"]
