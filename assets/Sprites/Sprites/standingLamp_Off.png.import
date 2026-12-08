@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cf6j60lmxmde5"
 path.s3tc="res://.godot/imported/standingLamp_Off.png-c8d6d84b8efa8c4e4981d34239ad92e2.s3tc.ctex"
+path.etc2="res://.godot/imported/standingLamp_Off.png-c8d6d84b8efa8c4e4981d34239ad92e2.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/Sprites/Sprites/standingLamp_Off.png"
-dest_files=["res://.godot/imported/standingLamp_Off.png-c8d6d84b8efa8c4e4981d34239ad92e2.s3tc.ctex"]
+dest_files=["res://.godot/imported/standingLamp_Off.png-c8d6d84b8efa8c4e4981d34239ad92e2.s3tc.ctex", "res://.godot/imported/standingLamp_Off.png-c8d6d84b8efa8c4e4981d34239ad92e2.etc2.ctex"]
 
 [params]
 

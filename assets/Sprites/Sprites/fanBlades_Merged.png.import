@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://gwdgepyb431o"
 path.s3tc="res://.godot/imported/fanBlades_Merged.png-dd4aafbc1cada51057cef58de69a778c.s3tc.ctex"
+path.etc2="res://.godot/imported/fanBlades_Merged.png-dd4aafbc1cada51057cef58de69a778c.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/Sprites/Sprites/fanBlades_Merged.png"
-dest_files=["res://.godot/imported/fanBlades_Merged.png-dd4aafbc1cada51057cef58de69a778c.s3tc.ctex"]
+dest_files=["res://.godot/imported/fanBlades_Merged.png-dd4aafbc1cada51057cef58de69a778c.s3tc.ctex", "res://.godot/imported/fanBlades_Merged.png-dd4aafbc1cada51057cef58de69a778c.etc2.ctex"]
 
 [params]
 

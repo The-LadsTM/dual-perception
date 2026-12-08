@@ -111,4 +111,4 @@ func change_animation():
 
 
 func displayed_letter() -> String:
-	return item_id if reveal else false_id
+	return item_id
