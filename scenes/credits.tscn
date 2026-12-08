@@ -1,3 +1,31 @@
 [gd_scene format=3 uid="uid://ckvb1rd4kk6mu"]
 
+[ext_resource type="Script" uid="uid://b1wooikn5syr1" path="res://scenes/credits.gd" id="1_0bpdh"]
+
 [node name="credits" type="Node2D" unique_id=476600966]
+script = ExtResource("1_0bpdh")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1072681584]
+offset_left = 184.0
+offset_top = 90.0
+offset_right = 797.0
+offset_bottom = 457.0
+text = "Created for Project Studio 6650
+
+Haley Elise
+Arnav Bhattacharjee
+Jenae C Cason
+Audrey Chung
+Adeline Chapin Diem
+Rye Harrison
+Rolando Tate
+Yiyang Wang
+
+"
+
+[node name="Button" type="Button" parent="." unique_id=379801717]
+offset_right = 8.0
+offset_bottom = 8.0
+text = "Exit Game"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

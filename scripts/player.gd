@@ -661,6 +661,7 @@ func _on_take_photo_timeout() -> void:
 		SceneManager.change_texture.emit(false)
 	else:
 		SceneManager.reveal_final.emit()
+		print_debug("reveal_final")
 
 
 func get_pour_target() -> ToolSprite:
