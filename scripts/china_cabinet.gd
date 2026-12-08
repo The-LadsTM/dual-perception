@@ -48,4 +48,3 @@ func take_stack() -> TableSettingStack:
 
 func set_hovered(active: bool) -> void:
 	_hovered = active
-

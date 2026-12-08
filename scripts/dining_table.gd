@@ -8,6 +8,10 @@ signal item_placed(slot: TableSettingSlot, item: TableSettingItem)
 signal kind_completed(kind: String)
 signal completed
 
+const KIND_ORDER: Array[String] = [
+	"charger", "plate", "napkin", "fork", "knife", "spoon", "glass", "placecardStand", "placecard",
+]
+
 # How close (on the tabletop) the ray must pass to where the held item would go
 # for it to float there.
 @export_range(0.1, 1.5, 0.01) var snap_radius: float = 0.4
@@ -62,3 +66,10 @@ func count_placed(kind: String) -> int:
 		if slot.has_kind(kind):
 			count += 1
 	return count
+	
+func check_completion() -> bool:
+	for k in KIND_ORDER:
+		if !is_kind_complete(k):
+			return false
+	return true
+		

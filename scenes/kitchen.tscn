@@ -13,10 +13,11 @@
 [ext_resource type="PackedScene" uid="uid://bj8rg12djfgw5" path="res://prefabs/recipe_tin.tscn" id="14_3fy06"]
 [ext_resource type="PackedScene" uid="uid://drqdphjmpgq1q" path="res://scenes/table.tscn" id="14_ktc20"]
 [ext_resource type="PackedScene" uid="uid://cnm3sc4qdc65g" path="res://scenes/table_runner.tscn" id="15_bs8bs"]
-[ext_resource type="PackedScene" uid="uid://pajc1oonv8i8" path="res://assets/house/MODEL_house_nosprites_scaleddown.fbx" id="16_88wuv"]
+[ext_resource type="PackedScene" uid="uid://bo2sn2dookuml" path="res://assets/house/MODEL_house_nointeractables_scaleddown.fbx" id="19_e7cmp"]
 [ext_resource type="PackedScene" uid="uid://ci3vyhbxnsvu5" path="res://prefabs/audio_player.tscn" id="19_k1cyo"]
 [ext_resource type="PackedScene" uid="uid://bx1thsbxcrvwy" path="res://prefabs/decoratable_cake.tscn" id="20_cake"]
 [ext_resource type="PackedScene" uid="uid://bfictna2gwopv" path="res://prefabs/decoration_station.tscn" id="21_deco"]
+[ext_resource type="Texture2D" uid="uid://gwdgepyb431o" path="res://assets/Sprites/Sprites/fanBlades_Merged.png" id="21_f125y"]
 [ext_resource type="PackedScene" uid="uid://cjjclnesc5pmm" path="res://prefabs/dining_table_setting.tscn" id="22_dining"]
 [ext_resource type="PackedScene" path="res://prefabs/house_decorations.tscn" id="23_house_decor"]
 
@@ -48,6 +49,187 @@ size = Vector3(6.115837, 7.469326, 12.415932)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5tc72"]
 size = Vector3(6.917756, 2.7865753, 2.8302002)
+
+[sub_resource type="Animation" id="Animation_n55t6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MODEL_house_nointeractables_scaleddown/Fan:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-1.5707964, 0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_e7cmp"]
+resource_name = "cutscene_2"
+
+[sub_resource type="Animation" id="Animation_fr5pv"]
+resource_name = "fan"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MODEL_house_nointeractables_scaleddown/Fan:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-1.5707964, 0, 0), Vector3(-1.5707964, 6.265732, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_k0mf2"]
+_data = {
+&"RESET": SubResource("Animation_n55t6"),
+&"cutscene_2": SubResource("Animation_e7cmp"),
+&"fan": SubResource("Animation_fr5pv")
+}
+
+[sub_resource type="Animation" id="Animation_k0mf2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../kitchen:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-44.792057, 3.1119728, -18.203423)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../kitchen:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0, 1.5828664, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_3fy06"]
+resource_name = "check_scrapbook"
+
+[sub_resource type="Animation" id="Animation_f125y"]
+resource_name = "hover_on_job"
+length = 3.8333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("../../kitchen:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 3.69),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-44.491985, 4.0029445, -18.203423), Vector3(-42.798855, 4.0029445, -15.992706)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("../../kitchen:rotation")
+tracks/1/interp = 2
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.69),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(-0.27810177, 1.5833488, -0.003446192), Vector3(-0.27750736, 3.0072024, -0.0034906585)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_e7cmp"]
+_data = {
+&"RESET": SubResource("Animation_k0mf2"),
+&"check_scrapbook": SubResource("Animation_3fy06"),
+&"hover_on_job": SubResource("Animation_f125y")
+}
+
+[sub_resource type="Animation" id="Animation_1gswy"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-37.445896, 4.0029445, -25.16239)]
+}
+
+[sub_resource type="Animation" id="Animation_ls4fu"]
+resource_name = "default"
+length = 2.6666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2.42),
+"transitions": PackedFloat32Array(1, 0.29730183),
+"update": 0,
+"values": [Vector3(-37.445896, 4.0029445, -25.16239), Vector3(-34.797062, 4.0029445, -25.16239)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_j1h31"]
+_data = {
+&"RESET": SubResource("Animation_1gswy"),
+&"default": SubResource("Animation_ls4fu")
+}
+
+[sub_resource type="Animation" id="Animation_mbcyj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.35370317, -3.1415925, 3.227917e-08)]
+}
+
+[sub_resource type="Animation" id="Animation_psp1i"]
+resource_name = "default"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector3(0.35370317, -3.1415925, 3.227917e-08), Vector3(-0.6252422, -3.1415925, -1.222713e-07)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_lxurs"]
+_data = {
+&"RESET": SubResource("Animation_mbcyj"),
+&"default": SubResource("Animation_psp1i")
+}
 
 [node name="kitchen" type="Node3D" unique_id=1141478606]
 script = ExtResource("1_2b6py")
@@ -146,7 +328,7 @@ true_item = "eggCarton"
 Consumable = ExtResource("5_v3ycp")
 
 [node name="DecorationStation" parent="." unique_id=2117163665 instance=ExtResource("21_deco")]
-transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -34.316677, 0.05, -12.9)
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -34.316677, 0.05, -13.102804)
 
 [node name="MeshInstance3D" parent="DecorationStation/DecorationWall" parent_id_path=PackedInt32Array(2117163665, 1962903211) index="0" unique_id=61030574]
 visible = false
@@ -170,106 +352,139 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.395641, 0.05, 0.9443207)
 [node name="tableRunner" parent="." unique_id=1895262275 instance=ExtResource("15_bs8bs")]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 7.024474, 0.73838717, 0.36856127)
 
-[node name="MODEL_house_nosprites_scaleddown" parent="." unique_id=2073857932 instance=ExtResource("16_88wuv")]
-transform = Transform3D(0.39, 0, 0, 0, 0.39, 0, 0, 0, 0.39, -49.611694, -7.166543, -19.77679)
-
-[node name="HouseDecorations" parent="MODEL_house_nosprites_scaleddown" unique_id=779709118 instance=ExtResource("23_house_decor")]
-
-[node name="AreaLight3D2" type="AreaLight3D" parent="MODEL_house_nosprites_scaleddown" unique_id=968739426]
-transform = Transform3D(-1.0927848e-07, -2.5, -1.0927848e-07, 0, -1.0927848e-07, 2.5, -2.5, 1.0927848e-07, 4.7767144e-15, 52.879875, 44.849625, 17.834503)
-light_color = Color(0.902592, 0.8391525, 0.6399092, 1)
-light_energy = 16.0
-light_size = 1.0
-area_range = 20.0
-area_size = Vector2(17.261177, 8.358864)
-
-[node name="AreaLight3D3" type="AreaLight3D" parent="MODEL_house_nosprites_scaleddown" unique_id=1956063806]
-transform = Transform3D(-1.0927848e-07, -2.5, -1.0927848e-07, 0, -1.0927848e-07, 2.5, -2.5, 1.0927848e-07, 4.7767144e-15, 52.879875, 44.849625, -11.649883)
-light_color = Color(0.902592, 0.8391525, 0.6399092, 1)
-light_energy = 16.0
-light_size = 1.0
-area_range = 20.0
-area_size = Vector2(17.261177, 8.358864)
-
-[node name="AreaLight3D4" type="AreaLight3D" parent="MODEL_house_nosprites_scaleddown" unique_id=503642308]
-transform = Transform3D(-1.0927848e-07, -2.5, -1.0927848e-07, 0, -1.0927848e-07, 2.5, -2.5, 1.0927848e-07, 4.7767144e-15, -0.7285385, 44.849625, -11.649883)
-light_color = Color(0.902592, 0.8391525, 0.6399092, 1)
-light_energy = 16.0
-light_size = 1.0
-area_range = 20.0
-area_size = Vector2(17.261177, 8.358864)
-
-[node name="AreaLight3D5" type="AreaLight3D" parent="MODEL_house_nosprites_scaleddown" unique_id=373124303]
-transform = Transform3D(-1.0927848e-07, -2.5, -1.0927848e-07, 0, -1.0927848e-07, 2.5, -2.5, 1.0927848e-07, 4.7767144e-15, 19.014679, 44.849625, -11.649883)
-light_color = Color(0.902592, 0.8391525, 0.6399092, 1)
-light_energy = 16.0
-light_size = 1.0
-area_range = 20.0
-area_size = Vector2(17.261177, 8.358864)
-
-[node name="AreaLight3D6" type="AreaLight3D" parent="MODEL_house_nosprites_scaleddown" unique_id=1212524019]
-transform = Transform3D(-1.0927848e-07, -2.5, -1.0927848e-07, 0, -1.0927848e-07, 2.5, -2.5, 1.0927848e-07, 4.7767144e-15, 14.806931, 44.849625, 8.482128)
-light_color = Color(0.902592, 0.8391525, 0.6399092, 1)
-light_energy = 16.0
-light_size = 1.0
-area_range = 20.0
-area_size = Vector2(17.261177, 8.358864)
-
-[node name="AreaLight3D7" type="AreaLight3D" parent="MODEL_house_nosprites_scaleddown" unique_id=1773072151]
-transform = Transform3D(-4.371139e-08, 1, -4.371139e-08, 0, -4.371139e-08, -1, -1, -4.371139e-08, 1.9106855e-15, 40.92424, 25.9665, 8.482128)
-light_color = Color(0.902592, 0.8391525, 0.6399092, 1)
-light_energy = 16.0
-light_size = 1.0
-area_range = 20.0
-area_size = Vector2(17.261177, 8.358864)
-
-[node name="walls" type="StaticBody3D" parent="MODEL_house_nosprites_scaleddown" unique_id=1377411406]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="MODEL_house_nosprites_scaleddown/walls" unique_id=358214279]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.057564, 21.354937, 4.732624)
-shape = SubResource("BoxShape3D_yvwbm")
-
-[node name="CollisionShape3D2" type="CollisionShape3D" parent="MODEL_house_nosprites_scaleddown/walls" unique_id=1810945252]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.421379, 26.409771, -11.317265)
-shape = SubResource("BoxShape3D_s4am8")
-
-[node name="CollisionShape3D3" type="CollisionShape3D" parent="MODEL_house_nosprites_scaleddown/walls" unique_id=1248259180]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.544556, 27.701565, -22.467258)
-shape = SubResource("BoxShape3D_xiv4r")
-
-[node name="CollisionShape3D5" type="CollisionShape3D" parent="MODEL_house_nosprites_scaleddown/walls" unique_id=1934994135]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.544556, 27.701565, 20.271528)
-shape = SubResource("BoxShape3D_xiv4r")
-
-[node name="CollisionShape3D4" type="CollisionShape3D" parent="MODEL_house_nosprites_scaleddown/walls" unique_id=783267532]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.28495, 24.94302, -3.6737976)
-shape = SubResource("BoxShape3D_pouq5")
-
-[node name="CollisionShape3D6" type="CollisionShape3D" parent="MODEL_house_nosprites_scaleddown/walls" unique_id=363808360]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.839478, 18.209316, 16.256935)
-shape = SubResource("BoxShape3D_1ure3")
-
-[node name="phone table2" type="CollisionShape3D" parent="MODEL_house_nosprites_scaleddown/walls" unique_id=528110949]
-transform = Transform3D(0.7660443, 0, 0.6427875, 0, 1, 0, -0.6427875, 0, 0.7660443, 25.912048, 20.46836, 14.811298)
-shape = SubResource("BoxShape3D_uoe4c")
-
-[node name="couch collider" type="CollisionShape3D" parent="MODEL_house_nosprites_scaleddown/walls" unique_id=1558143272]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.86181, 21.90287, 0.81897736)
-shape = SubResource("BoxShape3D_d42ie")
-
-[node name="2couch2collide" type="CollisionShape3D" parent="MODEL_house_nosprites_scaleddown/walls" unique_id=760217580]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.666634, 22.027958, 10.56609)
-shape = SubResource("BoxShape3D_wvxf7")
-
-[node name="coffee table" type="CollisionShape3D" parent="MODEL_house_nosprites_scaleddown/walls" unique_id=971765621]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.439262, 20.677048, 9.041508)
-shape = SubResource("BoxShape3D_5tc72")
-
 [node name="DiningTableSetting" parent="." unique_id=1431366031 instance=ExtResource("22_dining")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, -42.428, -1.093, -31.361832)
 
 [node name="AudioPlayer" parent="." unique_id=1804638682 instance=ExtResource("19_k1cyo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.23027, 0, -17.332638)
+
+[node name="MODEL_house_nointeractables_scaleddown" parent="." unique_id=1082390665 instance=ExtResource("19_e7cmp")]
+transform = Transform3D(0.39, 0, 0, 0, 0.39, 0, 0, 0, 0.39, -49.069, -7.377, -20.545)
+
+[node name="HouseDecorations" parent="MODEL_house_nointeractables_scaleddown" unique_id=779709118 instance=ExtResource("23_house_decor")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3915253, 0.5396328, 1.9697685)
+
+[node name="AreaLight3D2" type="AreaLight3D" parent="MODEL_house_nointeractables_scaleddown" unique_id=968739426]
+transform = Transform3D(-1.1208049e-07, -2.5641026, -1.1208049e-07, 0, -1.1208049e-07, 2.5641026, -2.5641026, 1.1208049e-07, 4.899194e-15, 51.48835, 45.389256, 19.804272)
+light_color = Color(0.902592, 0.8391525, 0.6399092, 1)
+light_energy = 16.0
+light_size = 1.0
+area_range = 20.0
+area_size = Vector2(17.261177, 8.358864)
+
+[node name="AreaLight3D3" type="AreaLight3D" parent="MODEL_house_nointeractables_scaleddown" unique_id=1956063806]
+transform = Transform3D(-1.1208049e-07, -2.5641026, -1.1208049e-07, 0, -1.1208049e-07, 2.5641026, -2.5641026, 1.1208049e-07, 4.899194e-15, 51.48835, 45.389256, -9.680111)
+light_color = Color(0.902592, 0.8391525, 0.6399092, 1)
+light_energy = 16.0
+light_size = 1.0
+area_range = 20.0
+area_size = Vector2(17.261177, 8.358864)
+
+[node name="AreaLight3D4" type="AreaLight3D" parent="MODEL_house_nointeractables_scaleddown" unique_id=503642308]
+transform = Transform3D(-1.1208049e-07, -2.5641026, -1.1208049e-07, 0, -1.1208049e-07, 2.5641026, -2.5641026, 1.1208049e-07, 4.899194e-15, -2.1200638, 45.389256, -9.680111)
+light_color = Color(0.902592, 0.8391525, 0.6399092, 1)
+light_energy = 16.0
+light_size = 1.0
+area_range = 20.0
+area_size = Vector2(17.261177, 8.358864)
+
+[node name="AreaLight3D5" type="AreaLight3D" parent="MODEL_house_nointeractables_scaleddown" unique_id=373124303]
+transform = Transform3D(-1.1208049e-07, -2.5641026, -1.1208049e-07, 0, -1.1208049e-07, 2.5641026, -2.5641026, 1.1208049e-07, 4.899194e-15, 17.623161, 45.389256, -9.680111)
+light_color = Color(0.902592, 0.8391525, 0.6399092, 1)
+light_energy = 16.0
+light_size = 1.0
+area_range = 20.0
+area_size = Vector2(17.261177, 8.358864)
+
+[node name="AreaLight3D6" type="AreaLight3D" parent="MODEL_house_nointeractables_scaleddown" unique_id=1212524019]
+transform = Transform3D(-1.1208049e-07, -2.5641026, -1.1208049e-07, 0, -1.1208049e-07, 2.5641026, -2.5641026, 1.1208049e-07, 4.899194e-15, 13.415413, 45.389256, 10.451893)
+light_color = Color(0.902592, 0.8391525, 0.6399092, 1)
+light_energy = 16.0
+light_size = 1.0
+area_range = 20.0
+area_size = Vector2(17.261177, 8.358864)
+
+[node name="AreaLight3D7" type="AreaLight3D" parent="MODEL_house_nointeractables_scaleddown" unique_id=1773072151]
+transform = Transform3D(-1.12080485e-07, 2.5641026, -1.12080485e-07, 0, -1.12080485e-07, -2.5641026, -2.5641026, -1.12080485e-07, 4.8991937e-15, 39.532715, 26.50613, 10.451893)
+light_color = Color(0.902592, 0.8391525, 0.6399092, 1)
+light_energy = 16.0
+light_size = 1.0
+area_range = 20.0
+area_size = Vector2(17.261177, 8.358864)
+
+[node name="walls" type="StaticBody3D" parent="MODEL_house_nointeractables_scaleddown" unique_id=1377411406]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3915253, 0.5396328, 1.9697685)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MODEL_house_nointeractables_scaleddown/walls" unique_id=358214279]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.057564, 21.354937, 4.732624)
+shape = SubResource("BoxShape3D_yvwbm")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="MODEL_house_nointeractables_scaleddown/walls" unique_id=1810945252]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.421379, 26.409771, -11.317265)
+shape = SubResource("BoxShape3D_s4am8")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="MODEL_house_nointeractables_scaleddown/walls" unique_id=1248259180]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.544556, 27.701565, -22.467258)
+shape = SubResource("BoxShape3D_xiv4r")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="MODEL_house_nointeractables_scaleddown/walls" unique_id=1934994135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.544556, 27.701565, 20.271528)
+shape = SubResource("BoxShape3D_xiv4r")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="MODEL_house_nointeractables_scaleddown/walls" unique_id=783267532]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 60.28495, 24.94302, -3.6737976)
+shape = SubResource("BoxShape3D_pouq5")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="MODEL_house_nointeractables_scaleddown/walls" unique_id=363808360]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.839478, 18.209316, 16.256935)
+shape = SubResource("BoxShape3D_1ure3")
+
+[node name="phone table2" type="CollisionShape3D" parent="MODEL_house_nointeractables_scaleddown/walls" unique_id=528110949]
+transform = Transform3D(0.7660443, 0, 0.6427875, 0, 1, 0, -0.6427875, 0, 0.7660443, 25.912048, 20.46836, 14.811298)
+shape = SubResource("BoxShape3D_uoe4c")
+
+[node name="couch collider" type="CollisionShape3D" parent="MODEL_house_nointeractables_scaleddown/walls" unique_id=1558143272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.86181, 21.90287, 0.81897736)
+shape = SubResource("BoxShape3D_d42ie")
+
+[node name="2couch2collide" type="CollisionShape3D" parent="MODEL_house_nointeractables_scaleddown/walls" unique_id=760217580]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54.666634, 22.027958, 10.56609)
+shape = SubResource("BoxShape3D_wvxf7")
+
+[node name="coffee table" type="CollisionShape3D" parent="MODEL_house_nointeractables_scaleddown/walls" unique_id=971765621]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 39.439262, 20.677048, 9.041508)
+shape = SubResource("BoxShape3D_5tc72")
+
+[node name="Fan" type="Sprite3D" parent="MODEL_house_nointeractables_scaleddown" unique_id=1857780144]
+transform = Transform3D(0.76923084, 0, 0, 0, -3.3624147e-08, 0.76923084, 0, -0.76923084, -3.3624147e-08, 47.955223, 36.33996, 6.3193245)
+offset = Vector2(0, 89.285)
+texture = ExtResource("21_f125y")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="MODEL_house_nointeractables_scaleddown" unique_id=282882119]
+root_node = NodePath("../..")
+libraries/ = SubResource("AnimationLibrary_k0mf2")
+autoplay = &"fan"
+
+[node name="cutscene_player" type="AnimationPlayer" parent="." unique_id=1935093063]
+root_node = NodePath("../MODEL_house_nointeractables_scaleddown/AnimationPlayer")
+libraries/ = SubResource("AnimationLibrary_e7cmp")
+
+[node name="kitchen" type="Camera3D" parent="." unique_id=901764331]
+transform = Transform3D(-0.01206981, 0, 0.99992716, 0, 1, 0, -0.99992716, 0, -0.01206981, -44.792057, 3.1119728, -18.203423)
+
+[node name="dining" type="Camera3D" parent="." unique_id=1828793765]
+transform = Transform3D(-0.024543364, 0.5404578, -0.84101313, -0.038109895, 0.8401492, 0.5410148, 0.9989721, 0.045329243, -2.3300321e-05, -37.445896, 4.0029445, -25.16239)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="dining" unique_id=741195854]
+libraries/ = SubResource("AnimationLibrary_j1h31")
+
+[node name="banners" type="Camera3D" parent="." unique_id=460690154]
+transform = Transform3D(-1, -2.002186e-08, -1.4164861e-07, 3.0280976e-08, 0.9380964, -0.34637406, 1.3981513e-07, -0.34637406, -0.9380964, -34.061996, 4.0029445, -15.445337)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="banners" unique_id=171041540]
+libraries/ = SubResource("AnimationLibrary_lxurs")
+
+[connection signal="animation_finished" from="cutscene_player" to="." method="_on_cutscene_player_animation_finished"]
 
 [editable path="milkCarton"]
 [editable path="salt"]

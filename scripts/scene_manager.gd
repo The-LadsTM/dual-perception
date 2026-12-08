@@ -7,6 +7,7 @@ var photo_gallery = []
 @onready var cooldown_bar = $CameraCooldownBar
 var bowl_array = [];
 var correct_array = []
+var dining_table_set = false
 
 var bowl_contents: Dictionary[String, int] = {}
 var recipes: Dictionary[String, Dictionary] = { "Yellow Sponge Cake":
@@ -98,19 +99,23 @@ func add_to_bowl(ingredient: String):
 		bowl_contents.set(ingredient, 1)
 	print_debug(bowl_contents)
 
-func check_correct() -> bool:
+func check_correct():
 	var banners_checked = check_banners()
 	var cake_checked = check_cake()
-	return false
+	var table_checked = check_table()
+	if banners_checked and cake_checked and table_checked:
+		trigger_cutscene_2();
 	
 func check_cake() -> bool:
 	for i in recipes["Yellow Sponge Cake"]:
 		if !bowl_contents.has(i) or !(bowl_contents[i] == recipes["Yellow Sponge Cake"][i]):
 			return false
+	#TODO: check if the cake was baked, if not return false
 	return true
-
-func check_table() -> bool:
-	return false
+	
+func check_table():
+	var dining_table = get_tree().current_scene.get_node("DiningTableSetting/DiningTable")
+	return dining_table.check_completion()
 	
 func get_recipe(title):
 	var recipe_string = ""
@@ -130,6 +135,15 @@ func check_banners() -> bool:
 			phrase += s.occupant.item_id
 	print_debug(phrase)
 	return phrase == "HAPPYBIRTHDAY"
+	
+func check_banners_progress() -> bool:
+	var phrase = ""
+	var wall = get_tree().current_scene.get_node("DecorationStation/DecorationWall")
+	for s in wall.slots:
+		if s.occupant:
+			phrase += s.occupant.item_id
+	print_debug(phrase)
+	return phrase != ""
 
 func start_game():
 	cooldown_bar.show()
@@ -142,3 +156,8 @@ func start_game():
 func quit_game():
 	cooldown_bar.hide()
 	
+func check_progress():
+	return check_banners_progress()
+	
+func trigger_cutscene_2():
+	get_tree().current_scene.play_cutscene_2()
