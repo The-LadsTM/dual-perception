@@ -156,6 +156,18 @@ func run() -> void:
 	wall.try_place(second, wall.slots[1].global_position)
 	check(SceneManager.check_banners(), "Rearranging banners can restore success")
 
+	# Decoration is unfinished until every balloon is inflated and on this wall.
+	check(not wall.is_fully_decorated(), "All banners alone cannot finish decoration")
+	var supply := station.get_node("BalloonWeight") as BalloonSupply
+	var front: float = (wall.get_node("CollisionShape3D").shape as BoxShape3D).size.z * 0.5
+	for index in wall.balloon_target_count:
+		var balloon := supply.draw_balloon()
+		balloon.inflate()
+		await get_tree().create_timer(0.5).timeout
+		check(not wall.is_fully_decorated(), "A balloon that is not attached cannot finish decoration")
+		check(wall.try_place_balloon(balloon, wall.to_global(Vector3(-1.8 + index * 0.35, -1, front))), "Attach balloon %d to the wall" % (index + 1))
+		check(wall.is_fully_decorated() == (index == wall.balloon_target_count - 1), "Decoration requires all ten attached balloons (got %d)" % (index + 1))
+
 	check(table.slots.size() == 4 and table.get_node_or_null("PlaceSettings/SeatHead") == null, "Door-side fifth place setting is removed")
 	check(TableSettingItem.variants_for("placecard").size() == 4 and not "Mary" in TableSettingItem.variants_for("placecard"), "Only the four required guests are dealt")
 	var guests := {"SeatNorthWest": "Amber", "SeatNorthEast": "Clay", "SeatSouthWest": "Diane", "SeatSouthEast": "Lindsey"}
@@ -193,8 +205,95 @@ func run() -> void:
 		check(not SceneManager.check_table(), "Missing %s at any seat fails" % kind)
 		table.slots[0].layers[kind] = item
 	check(SceneManager.evaluate_tasks() == {"cake": true, "banners": true, "table": true}, "Three task results are all true only when every rule passes")
-	check(SceneManager.check_correct() and cutscene_calls == 0, "All three successes only print results without triggering a cutscene")
-	check(SceneManager.check_correct() and cutscene_calls == 0, "Repeated checks remain console-only")
+	check(SceneManager.check_correct() and cutscene_calls == 1, "Successful tasks trigger the completion cutscene once")
+	check(SceneManager.check_correct() and cutscene_calls == 1, "Repeated checks do not replay the cutscene")
 	check(SceneManager.print_task_results(false) == {"cake": true, "banners": true, "table": true}, "Automatic debug check reports independent task states")
+	# All three activities are physically finished; vary only correctness.
+	var first_banner: DecorationItem = wall.slots[0].occupant
+	var first_card: TableSettingItem = table.slots[0].layers["placecard"]
+	var guest := first_card.variant
+	var letter := first_banner.item_id
+	for mask in 8:
+		SceneManager.start_game()
+		cutscene_calls = 0
+		cake.baked = true
+		cake.recipe_contents = recipe.duplicate() if mask & 1 else wrong.duplicate()
+		first_banner.placed = true
+		first_banner.reveal = true
+		first_banner.item_id = letter if mask & 2 else "A"
+		first_banner.change_animation()
+		first_card.variant = guest if mask & 4 else "Wrong guest"
+		var expected := int(bool(mask & 1)) + int(bool(mask & 2)) + int(bool(mask & 4)) >= 2
+		check(SceneManager.all_tasks_finished(), "Incorrect work still counts as finished (combination %d)" % mask)
+		SceneManager._process(0.5)
+		check(cutscene_calls == (1 if expected else 0), "All finished tasks need at least two successes (combination %d)" % mask)
+		check(SceneManager.check_correct() == expected, "Scrapbook uses the same finished-and-successful rule (combination %d)" % mask)
+		SceneManager._process(0.5)
+		SceneManager.check_correct()
+		check(cutscene_calls == (1 if expected else 0), "Polling never duplicates the cutscene (combination %d)" % mask)
+
+	# Two correct tasks may not bypass an unfinished third activity.
+	cake.recipe_contents = recipe.duplicate()
+	first_banner.item_id = letter
+	first_banner.change_animation()
+	first_card.variant = guest
+	for unfinished in ["cake", "banners", "table"]:
+		SceneManager.start_game()
+		cutscene_calls = 0
+		if unfinished == "cake":
+			cake.ribbon_piped = false
+		elif unfinished == "banners":
+			first_banner.placed = false
+		else:
+			table.slots[0].layers.erase("placecard")
+		SceneManager._process(0.5)
+		check(not SceneManager.all_tasks_finished() and not SceneManager.check_correct() and cutscene_calls == 0, "Two successes wait for unfinished %s" % unfinished)
+		cake.ribbon_piped = true
+		first_banner.placed = true
+		table.slots[0].layers["placecard"] = first_card
+		SceneManager._process(0.5)
+		check(cutscene_calls == 1, "Finishing %s releases the cutscene" % unfinished)
+
+	# Reproduce the reported case: even three correct tasks cannot submit while
+	# one of the ten balloons is back in the player's hand.
+	SceneManager.start_game()
+	cutscene_calls = 0
+	var held_balloon := wall.take_item(wall.attached_balloons[0]) as PartyBalloon
+	var hand := Marker3D.new()
+	add_child(hand)
+	held_balloon.hold(hand)
+	SceneManager._process(0.5)
+	check(not SceneManager.all_tasks_finished() and not SceneManager.check_correct() and cutscene_calls == 0, "Nine attached balloons and one held balloon block the ending")
+	check(wall.try_place_balloon(held_balloon, wall.to_global(Vector3(0, -1, front))), "Return the held balloon to the wall")
+	SceneManager._process(0.5)
+	check(cutscene_calls == 1, "Reattaching the tenth balloon releases the ending")
+	hand.queue_free()
+
+	# A new round resets the latch. Active dialogue delays, rather than loses,
+	# an eligible transition; pure evaluation/reporting still have no side effects.
+	SceneManager.start_game()
+	cutscene_calls = 0
+	cake.baked = true
+	first_banner.placed = true
+	first_card.variant = "Wrong guest"
+	SceneManager.evaluate_tasks()
+	SceneManager.print_task_results(false)
+	check(cutscene_calls == 0, "Reading or printing individual task results never starts story playback")
+	Dialogic.start("opening", "first_pov")
+	await get_tree().process_frame
+	SceneManager._process(0.5)
+	check(cutscene_calls == 0, "An active timeline is not interrupted by task completion")
+	Dialogic.end_timeline()
+	for frame in 180:
+		if Dialogic.current_timeline == null:
+			break
+		await get_tree().physics_frame
+	check(Dialogic.current_timeline == null, "The opening timeline and its closing transition finish")
+	SceneManager._process(0.5)
+	check(cutscene_calls == 1 and SceneManager.good_end, "Two successes enter the successful cutscene after dialogue ends")
+	SceneManager.ending_reached = true
+	SceneManager._process(0.5)
+	check(cutscene_calls == 1, "The final-photo stage cannot restart the completion cutscene")
+
 	print("Minigame conditions: %s (%d failures)" % ["PASS" if failures == 0 else "FAIL", failures])
 	get_tree().quit(1 if failures else 0)

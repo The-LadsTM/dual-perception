@@ -18,7 +18,7 @@ func _process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("test"):
-		play_cutscene_2()
+		SceneManager.check_correct()
 
 func on_dialogic_event(arg: String):
 	if arg =="test":

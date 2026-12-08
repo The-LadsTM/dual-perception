@@ -284,10 +284,13 @@ func try_interact_tool() -> bool:
 			else:
 				if target.objectName == "oven":
 					target.add_to_bowl()
+					target.start_oven(held_consumable.recipe_contents)
 					held_consumable.move_to_oven(target)
-					target.start_oven()
+					held_consumable = null
 					
 				else:
+					if target.objectName == "cakePan" and held_consumable.item.begins_with("mixer"):
+						target.recipe_contents = held_consumable.recipe_contents.duplicate()
 					target.add_to_bowl()
 					target.pour_ingredient(held_consumable.ingredient)
 					held_consumable.add_to_bowl(target)

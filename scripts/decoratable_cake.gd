@@ -64,6 +64,12 @@ func decorate(bag: String, contents: Dictionary = {}) -> void:
 			top_frosted = false
 			ribbon_piped = false
 	_update_animation()
+	# Report the cake immediately, including a precise recipe/frosting failure.
+	# Individual task reporting does not submit or start the ending.
+	if OS.is_debug_build():
+		var scene := get_tree().current_scene
+		if scene != null and scene.get_node_or_null("DecorationCake") == self:
+			SceneManager.print_task_results(false)
 
 
 func get_decoration_position() -> Vector3:

@@ -81,12 +81,18 @@ func count_placed(kind: String) -> int:
 			count += 1
 	return count
 	
-func check_completion() -> bool:
+func is_fully_set() -> bool:
 	if slots.size() != 4:
 		return false
 	for k in KIND_ORDER:
 		if !is_kind_complete(k):
 			return false
+	return true
+
+
+func check_completion() -> bool:
+	if not is_fully_set():
+		return false
 	for slot in slots:
 		var card: TableSettingItem = slot.layers["placecard"]
 		if slot.expected_guest.is_empty() or card.variant != slot.expected_guest:

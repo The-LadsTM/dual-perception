@@ -27,6 +27,7 @@ var full: int = 0
 var close: bool = true
 var baked: bool = false
 var baking_contents: Dictionary = {}
+var recipe_contents: Dictionary = {}
 var on: bool = false
 
 @onready var sprite: AnimatedSprite3D = $AnimatedSprite3D
@@ -186,6 +187,7 @@ func get_bowl():
 	var bowl_child = bowl.instantiate()
 	add_child(bowl_child)
 	if objectName == "mixer":
+		bowl_child.recipe_contents = SceneManager.bowl_contents.duplicate()
 		if full > HALF:
 			bowl_child.item = "mixerBowl_Full"
 			bowl_child.sprite.animation = "mixerBowl_Full"
@@ -195,6 +197,7 @@ func get_bowl():
 		print_debug(sprite.animation)
 		return bowl_child
 	elif objectName == "cakePan":
+		bowl_child.recipe_contents = recipe_contents.duplicate()
 		if full > 0:
 			bowl_child.item = "cakePan_Full"
 			bowl_child.sprite.animation = "cakePan_Full"
@@ -228,9 +231,15 @@ func return_bowl():
 	
 func empty():
 	full = 0
+	recipe_contents.clear()
+	if objectName == "mixer":
+		# The transferred batter is a separate batch; further additions belong
+		# only to the newly empty mixer.
+		SceneManager.bowl_contents.clear()
+		SceneManager.bowl_array.clear()
 
-func start_oven():
-	baking_contents = SceneManager.bowl_contents.duplicate()
+func start_oven(contents: Variant = null):
+	baking_contents = (SceneManager.bowl_contents if contents == null else contents).duplicate()
 	baked = false
 	timer.start()
 	on = true;
@@ -246,7 +255,7 @@ func _on_timer_timeout() -> void:
 		_hide_countdown()
 	on = false
 	baked = true
-	print_debug(SceneManager.bowl_array)
+	print_debug("Baked recipe: ", baking_contents)
 	
 	#play audio of oven ding
 	pass # Replace with function body.

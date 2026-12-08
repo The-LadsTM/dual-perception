@@ -12,7 +12,10 @@ var ending_reached:= false
 var good_end := true
 var task_results: Dictionary[String, bool] = {}
 var _last_debug_results: Dictionary[String, bool] = {}
-var _task_debug_time_left: float = 0.0
+var _last_cake_diagnostic: String = ""
+var _task_check_time_left: float = 0.0
+var _completion_cutscene_started: bool = false
+const REQUIRED_TASK_SUCCESSES: int = 2
 
 var bowl_contents: Dictionary[String, int] = {}
 const RECIPE_INGREDIENT_TEXT: Dictionary = {
@@ -65,13 +68,14 @@ func _process(delta: float) -> void:
 	cooldown_bar.value = 10 - $CameraCooldown.time_left
 	if photo_gallery.size() > 0:
 		photo.texture = ImageTexture.create_from_image(photo_gallery[photo_gallery.size()-1])
-	if OS.is_debug_build():
-		_task_debug_time_left -= delta
-		if _task_debug_time_left <= 0.0:
-			_task_debug_time_left = 0.5
-			var scene := get_tree().current_scene
-			if scene != null and scene.has_node("DecorationCake") and scene.has_node("DecorationStation/DecorationWall") and scene.has_node("DiningTableSetting/DiningTable"):
-				print_task_results(false)
+	# Story completion must also run in exported builds; logging stays debug-only.
+	_task_check_time_left -= delta
+	if _task_check_time_left <= 0.0:
+		_task_check_time_left = 0.5
+		var scene := get_tree().current_scene
+		if scene != null and scene.has_node("DecorationCake") and scene.has_node("DecorationStation/DecorationWall") and scene.has_node("DiningTableSetting/DiningTable"):
+			var results := print_task_results(false) if OS.is_debug_build() else evaluate_tasks()
+			trigger_cutscene_2(results)
 
 #func change_scene(from, to_scene_name: String):
 	
@@ -135,17 +139,71 @@ func evaluate_tasks() -> Dictionary[String, bool]:
 
 func check_correct() -> bool:
 	var results := print_task_results()
-	return results["cake"] and results["banners"] and results["table"]
+	trigger_cutscene_2(results)
+	return all_tasks_finished() and has_required_successes(results)
+
+
+func evaluate_task_completion() -> Dictionary[String, bool]:
+	var scene := get_tree().current_scene
+	if scene == null:
+		return {"cake": false, "banners": false, "table": false}
+	var cake := scene.get_node_or_null("DecorationCake") as DecoratableCake
+	var wall := scene.get_node_or_null("DecorationStation/DecorationWall") as DecorationWall
+	var table := scene.get_node_or_null("DiningTableSetting/DiningTable") as DiningTable
+	return {
+		"cake": cake != null and cake.is_complete(),
+		"banners": wall != null and wall.is_fully_decorated(),
+		"table": table != null and table.is_fully_set(),
+	}
+
+
+func all_tasks_finished() -> bool:
+	var finished := evaluate_task_completion()
+	return finished["cake"] and finished["banners"] and finished["table"]
+
+
+func has_required_successes(results: Dictionary) -> bool:
+	var successes := 0
+	for task in ["cake", "banners", "table"]:
+		if results.get(task, false):
+			successes += 1
+	return successes >= REQUIRED_TASK_SUCCESSES
 
 
 func print_task_results(force: bool = true) -> Dictionary[String, bool]:
 	var results := evaluate_tasks()
 	var labels := {"cake": "Cake", "banners": "Banner", "table": "Table Setting"}
+	var cake_diagnostic := "; ".join(cake_failure_reasons()) if not results["cake"] else ""
 	for task in results:
-		if force or not _last_debug_results.has(task) or _last_debug_results[task] != results[task]:
-			print("[Minigame] %s: %s" % [labels[task], "SUCCESS" if results[task] else "FAIL"])
+		if force or not _last_debug_results.has(task) or _last_debug_results[task] != results[task] or (task == "cake" and cake_diagnostic != _last_cake_diagnostic):
+			var detail := " (%s)" % cake_diagnostic if task == "cake" and not cake_diagnostic.is_empty() else ""
+			print("[Minigame] %s: %s%s" % [labels[task], "SUCCESS" if results[task] else "FAIL", detail])
 	_last_debug_results.assign(results)
+	_last_cake_diagnostic = cake_diagnostic
 	return results
+
+
+func cake_failure_reasons() -> PackedStringArray:
+	var scene := get_tree().current_scene
+	var cake := scene.get_node_or_null("DecorationCake") as DecoratableCake if scene != null else null
+	if cake == null or not cake.baked:
+		return PackedStringArray(["Baked cake has not been placed on the cake plate"])
+	var reasons := PackedStringArray()
+	if not cake.frosted:
+		reasons.append("White frosting is missing")
+	if not cake.top_frosted:
+		reasons.append("Pink frosting is missing")
+	if not cake.ribbon_piped:
+		reasons.append("Red piping is missing")
+	var recipe: Dictionary = recipes["Yellow Sponge Cake"]
+	for ingredient in recipe:
+		var actual: int = cake.recipe_contents.get(ingredient, 0)
+		if actual != recipe[ingredient]:
+			reasons.append("%s: expected %d, got %d" % [RECIPE_INGREDIENT_TEXT[ingredient][1], recipe[ingredient], actual])
+	for ingredient in cake.recipe_contents:
+		if not recipe.has(ingredient):
+			reasons.append("Unexpected ingredient: %s x%d" % [ingredient, cake.recipe_contents[ingredient]])
+	return reasons
 
 
 func recipe_matches(contents: Dictionary) -> bool:
@@ -213,7 +271,11 @@ func start_game():
 	task_results.clear()
 	dining_table_set = false
 	_last_debug_results.clear()
-	_task_debug_time_left = 0.0
+	_last_cake_diagnostic = ""
+	_task_check_time_left = 0.0
+	_completion_cutscene_started = false
+	ending_reached = false
+	good_end = true
 	
 func quit_game():
 	cooldown_bar.hide()
@@ -221,8 +283,26 @@ func quit_game():
 func check_progress():
 	return check_banners_progress()
 	
-func trigger_cutscene_2():
-	get_tree().current_scene.play_cutscene_2()
+func trigger_cutscene_2(results: Dictionary = {}) -> bool:
+	if _completion_cutscene_started or ending_reached:
+		return false
+	if not all_tasks_finished():
+		return false
+	if not has_required_successes(evaluate_tasks() if results.is_empty() else results):
+		return false
+	var scene := get_tree().current_scene
+	if scene == null or not scene.has_method("play_cutscene_2"):
+		return false
+	# Do not replace another timeline or interrupt a card close-up.
+	if Dialogic.current_timeline != null or (is_instance_valid(player) and player.is_card_view_open()):
+		return false
+	_completion_cutscene_started = true
+	good_end = true
+	$photobook.hide()
+	if is_instance_valid(player) and player.active_wall != null:
+		player.exit_wall_interaction()
+	scene.play_cutscene_2()
+	return true
 
 func on_dialogic_event(arg: String):
 	if arg == "cutscene_2":

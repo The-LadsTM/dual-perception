@@ -76,13 +76,34 @@ func try_place_balloon(balloon: PartyBalloon, hit_position: Vector3) -> bool:
 	return true
 
 
-func check_completion() -> bool:
-	var phrase := ""
+func is_fully_decorated() -> bool:
+	if not _all_banners_placed():
+		return false
+	var balloon_count := 0
+	for balloon in attached_balloons:
+		if is_instance_valid(balloon) and balloon.placed and balloon.state == PartyBalloon.State.ATTACHED and balloon.get_parent() == self:
+			balloon_count += 1
+	return balloon_count >= balloon_target_count
+
+
+func _all_banners_placed() -> bool:
+	var banner_count := 0
 	for slot in slots:
 		if slot.kind != "banner":
 			continue
 		if not is_instance_valid(slot.occupant) or not slot.occupant.placed or slot.occupant.kind != "banner":
 			return false
+		banner_count += 1
+	return banner_count == 13
+
+
+func check_completion() -> bool:
+	if not _all_banners_placed():
+		return false
+	var phrase := ""
+	for slot in slots:
+		if slot.kind != "banner":
+			continue
 		# Judge the letters the player can read, never a pennant's source marker
 		# or its hidden identity. Duplicate letters are interchangeable.
 		phrase += slot.occupant.displayed_letter()
