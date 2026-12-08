@@ -1,6 +1,6 @@
 extends Node
 
-# Integration test for the dining-table setting task: seven cabinet trips, five of each piece.
+# Integration test for the dining-table setting task: six cabinet trips, bundled cutlery, and editable name cards.
 
 var failures: int = 0
 
@@ -39,6 +39,7 @@ func settle(interaction: Node, frames: int = 40) -> void:
 
 func run() -> void:
 	var kitchen := load("res://scenes/kitchen.tscn").instantiate() as Node3D
+	kitchen.set_script(null)
 	root.add_child(kitchen)
 	get_tree().current_scene = kitchen
 	await get_tree().physics_frame
@@ -51,7 +52,7 @@ func run() -> void:
 	var table := setting.get_node("DiningTable") as DiningTable
 	var cabinet := setting.get_node("ChinaCabinet") as ChinaCabinet
 
-	check(table.slots.size() == 5, "Table has five place-setting markers (got %d)" % table.slots.size())
+	check(table.slots.size() == 4, "Table has four place-setting markers (got %d)" % table.slots.size())
 	for slot in table.slots:
 		check(slot.get_child_count() == 0, "Marker %s is invisible (no visuals)" % slot.name)
 
@@ -63,7 +64,7 @@ func run() -> void:
 	var completed := [0]
 	table.completed.connect(func(): completed[0] += 1)
 
-	for kind in TableSettingItem.KIND_ORDER:
+	for kind in TableSettingItem.TAKE_ORDER:
 		aim(player, cabinet.global_position, cabinet_view)
 		check(player.interaction_raycast.get_collider() == cabinet, "Cabinet is reachable by the player's ray")
 		interaction._physics_process(1.0 / 60.0)
@@ -74,14 +75,18 @@ func run() -> void:
 		check(is_instance_valid(stack), "One click on the cabinet takes a stack of %ss" % kind)
 		if not is_instance_valid(stack):
 			break
-		check(stack.kind == kind and stack.items.size() == 5, "Stack holds five %ss (got %s x%d)" % [kind, stack.kind, stack.items.size()])
+		check(stack.kind == kind and stack.items.size() == 4, "Stack holds four %ss (got %s x%d)" % [kind, stack.kind, stack.items.size()])
 		check(stack.get_parent() == player.hand_socket, "Stack is held in the shared hand socket")
+		if kind == "cutlery" and "--capture-table" in OS.get_cmdline_user_args():
+			settle(interaction)
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png("/tmp/dual-held-cutlery.png")
 		# Clicking the cabinet again while holding does nothing.
 		aim(player, cabinet.global_position, cabinet_view)
 		click(player)
-		check(interaction.held_stack == stack and stack.items.size() == 5, "Holding a stack blocks another cabinet draw")
-		var kind_index := TableSettingItem.KIND_ORDER.find(kind)
-		if kind_index < TableSettingItem.KIND_ORDER.size() - 1:
+		check(interaction.held_stack == stack and stack.items.size() == 4, "Holding a stack blocks another cabinet draw")
+		var kind_index := TableSettingItem.TAKE_ORDER.find(kind)
+		if kind_index < TableSettingItem.TAKE_ORDER.size() - 1:
 			check(not cabinet.can_take(), "Next layer stays locked until every %s is placed" % kind)
 
 		# Aiming at the table away from any marker: nothing floats, click does nothing.
@@ -89,10 +94,19 @@ func run() -> void:
 		interaction._physics_process(1.0 / 60.0)
 		check(interaction.target_slot == null, "Table centre is not near any marker")
 		click(player)
-		check(stack.items.size() == 5, "Clicking away from markers places nothing")
+		check(stack.items.size() == 4, "Clicking away from markers places nothing")
 
 		var order := table.slots.duplicate()
 		order.reverse()
+		if kind == "placecard":
+			order.clear()
+			var cards := stack.items.duplicate()
+			cards.reverse()
+			for card in cards:
+				for slot in table.slots:
+					if slot.expected_guest == card.variant:
+						order.append(slot)
+						break
 		for slot in order:
 			var item: TableSettingItem = stack.top()
 			var spot: Vector3 = slot.global_transform * TableSettingItem.offset_for(kind)
@@ -107,17 +121,23 @@ func run() -> void:
 			check(item.get_parent() == stack, "Floating item stays in the stack until clicked")
 			click(player)
 			var expected_parent: Node = slot.layers.get("placecardStand") if kind == "placecard" else slot
-			check(item.get_parent() == expected_parent and slot.layers.get(kind) == item, "Click sets the %s on %s" % [kind, slot.name])
+			if kind == "cutlery":
+				for piece_kind in TableSettingItem.CUTLERY_KINDS:
+					check(slot.has_kind(piece_kind), "One click sets %s with the entire cutlery bundle" % piece_kind)
+			else:
+				check(item.get_parent() == expected_parent and slot.layers.get(kind) == item, "Click sets the %s on %s" % [kind, slot.name])
 			# The same marker can't take a second item of this kind.
 			settle(interaction, 2)
 			check(interaction.target_slot != slot, "Filled %s no longer targeted for %s" % [slot.name, kind])
 		await get_tree().create_timer(0.2).timeout
-		check(not is_instance_valid(interaction.held_stack), "Hands are empty after setting all five %ss" % kind)
-		check(table.is_kind_complete(kind), "All five %ss are on the table" % kind)
-		for slot in table.slots:
-			var item: TableSettingItem = slot.layers.get(kind)
-			var rest_gap: float = item.global_position.distance_to(slot.global_transform * item.layer_transform().origin)
-			check(rest_gap < 0.002, "%s rests in place on %s (gap %.4f)" % [kind, slot.name, rest_gap])
+		check(not is_instance_valid(interaction.held_stack), "Hands are empty after setting all four %ss" % kind)
+		var placed_kinds: Array = TableSettingItem.CUTLERY_KINDS if kind == "cutlery" else [kind]
+		for placed_kind in placed_kinds:
+			check(table.is_kind_complete(placed_kind), "All four %ss are on the table" % placed_kind)
+			for slot in table.slots:
+				var item: TableSettingItem = slot.layers.get(placed_kind)
+				var rest_gap: float = item.global_position.distance_to(slot.global_transform * item.layer_transform().origin)
+				check(rest_gap < 0.002, "%s rests in place on %s (gap %.4f)" % [placed_kind, slot.name, rest_gap])
 
 	var names: Array[String] = []
 	for slot in table.slots:
@@ -142,48 +162,68 @@ func run() -> void:
 		check(local.call("placecard").z < 0 and absf(local.call("placecard").x) < 0.01, "Card sits in front of the plate at %s" % slot.name)
 		check(local.call("placecard").y > local.call("placecardStand").y, "Card rests on top of its stand")
 		# Name side faces out toward the diner's chair (+Z) and leans back a little.
-		var front_normal: Vector3 = slot.global_basis.inverse() * card.sprite.global_basis.z.normalized()
+		var front_normal: Vector3 = (slot.global_basis.inverse() * card.sprite.global_basis.z).normalized()
 		check(front_normal.z > 0.9 and front_normal.y > 0.1, "Name faces outward, tilted up, at %s (%s)" % [slot.name, front_normal])
-		var back_normal: Vector3 = slot.global_basis.inverse() * card.back_sprite.global_basis.z.normalized()
+		var back_normal: Vector3 = (slot.global_basis.inverse() * card.back_sprite.global_basis.z).normalized()
 		check(back_normal.z < -0.9, "Blank back faces the table centre at %s" % slot.name)
 		names.append(card.variant)
 	names.sort()
-	check(names == ["Amber", "Clay", "Diane", "Lindsey", "Mary"], "One card for each guest (got %s)" % [names])
+	check(names == ["Amber", "Clay", "Diane", "Lindsey"], "One card for each guest (got %s)" % [names])
 	check(completed[0] == 1, "Table completion fires once")
 
-	# Once every card is out, clicking one shows that guest's name card on screen.
-	var view: NameCardView = player.name_card_view
-	check(not view.visible, "Name card view starts hidden")
+	# Empty-hand clicks pick cards up after completion. The stand and dishes stay.
 	for slot in table.slots:
-		var card: TableSettingItem = slot.layers.get("placecard")
+		var card: TableSettingItem = slot.layers["placecard"]
 		var facing: Vector3 = slot.global_basis.z.normalized()
 		aim(player, card.global_position, facing * 2.2 + Vector3.UP * 0.6)
 		check(TableSettingItem.from_collider(player.interaction_raycast.get_collider()) == card, "Ray reaches %s's card" % card.variant)
-		check(player._get_interaction_reticle_target() == player.interaction_raycast.get_collider(), "Reticle opens over a readable card")
 		click(player)
-		check(view.visible and view.guest_name == card.variant, "Clicking %s's card opens it (showing %s)" % [card.variant, view.guest_name])
-		check(view.card.texture.resource_path.ends_with("placecard_UI.png"), "Close-up uses the large card art")
-		var texts: Array[String] = []
-		for node in view.find_children("*", "Label", true, false):
-			if node.visible and not node.text.is_empty():
-				texts.append(node.text)
-		for node in view.find_children("*", "RichTextLabel", true, false):
-			if node.visible and not node.text.is_empty():
-				texts.append(node.text)
-		check(texts == [card.variant], "Only the name is written on screen (got %s)" % [texts])
-		var card_rect: Rect2 = Rect2(view.card.position, view.card.size)
-		var screen_centre: Vector2 = view.get_viewport().get_visible_rect().size * 0.5
-		check(card_rect.get_center().distance_to(screen_centre) < 1.0, "Card is centred on screen")
-		check(player.is_card_view_open(), "Play pauses while the card is open")
-		# Clicks while open don't do anything else, and only Esc closes it.
+		check(interaction.is_holding() and interaction.held_stack.top() == card, "Click picks %s back up after success" % card.variant)
+		check(not slot.has_kind("placecard") and slot.has_kind("placecardStand") and not table.check_completion(), "Taking a card clears success but keeps the place setting")
+		check(card.held_name.visible and card.held_name.text == ("Lindsay" if card.variant == "Lindsey" else card.variant), "Held card has a readable guest label")
+		check(card.get_node("ClickBody").collision_layer == 0, "Held cards cannot block the player's ray")
+		check(not player.is_card_view_open(), "Picking up cards keeps gameplay active")
+		settle(interaction)
+		if "--capture-table" in OS.get_cmdline_user_args():
+			await RenderingServer.frame_post_draw
+			get_viewport().get_texture().get_image().save_png("/tmp/dual-held-card-%s.png" % card.variant)
+		var spot := slot.global_transform * TableSettingItem.offset_for("placecard")
+		spot.y = slot.global_position.y
+		aim(player, spot, facing * 2.2 + Vector3.UP * 0.6)
+		settle(interaction)
 		click(player)
-		check(view.visible, "Clicking again keeps the card open")
-		var escape := InputEventAction.new()
-		escape.action = "escape"
-		escape.pressed = true
-		view._unhandled_input(escape)
-		check(not view.visible, "Esc closes the name card")
+		await get_tree().create_timer(0.2).timeout
+		check(slot.layers.get("placecard") == card and not card.held_name.visible, "Card can be placed back and its hand label hides")
+		check(table.check_completion(), "Returning the correct card restores success")
+
+	# Exchange occupied cards, then correct the wrong arrangement by exchanging back.
+	var first: TableSettingSlot = table.slots[0]
+	var second: TableSettingSlot = table.slots[1]
+	var first_card: TableSettingItem = first.layers["placecard"]
+	var second_card: TableSettingItem = second.layers["placecard"]
+	for step in 2:
+		var starting: TableSettingItem = first.layers["placecard"]
+		aim(player, starting.global_position, first.global_basis.z.normalized() * 2.2 + Vector3.UP * 0.6)
+		click(player)
+		await get_tree().physics_frame
+		var other: TableSettingItem = second.layers["placecard"]
+		aim(player, other.global_position, second.global_basis.z.normalized() * 2.2 + Vector3.UP * 0.6)
+		settle(interaction)
+		click(player)
+		check(interaction.is_holding() and interaction.held_stack.top() == other, "Clicking an occupied position exchanges cards without losing either guest")
+		check(second.layers.get("placecard") == starting, "Incoming card takes the occupied position")
+		await get_tree().physics_frame
+		var empty_spot := first.global_transform * TableSettingItem.offset_for("placecard")
+		empty_spot.y = first.global_position.y
+		aim(player, empty_spot, first.global_basis.z.normalized() * 2.2 + Vector3.UP * 0.6)
+		settle(interaction)
+		click(player)
+		await get_tree().create_timer(0.2).timeout
+		check(not interaction.is_holding(), "Repositioning finishes with empty hands")
+		check(table.check_completion() == (step == 1), "Wrong guest positions fail; corrected positions succeed")
+	check(first.layers["placecard"] == first_card and second.layers["placecard"] == second_card, "Cards and identities survive repeated exchanges")
 	check(cabinet.next_kind() == "" and not cabinet.can_take(), "Cabinet is empty when all layers are taken")
 
 	print("Table setting flow: %s (%d failures)" % ["PASS" if failures == 0 else "FAIL", failures])
+	kitchen.free()
 	get_tree().quit(1 if failures > 0 else 0)

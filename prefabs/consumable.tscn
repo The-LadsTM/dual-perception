@@ -12,12 +12,29 @@
 [ext_resource type="Texture2D" uid="uid://dqogyp6hm2no4" path="res://assets/Sprites/cakePan_Full.png" id="6_lrqt8"]
 [ext_resource type="Texture2D" uid="uid://obqtks6a82ri" path="res://assets/house/Kitchen/Sprites/flourScoop_Empty.png" id="10_38jjs"]
 [ext_resource type="Texture2D" uid="uid://bjs1hv0uh6v3" path="res://assets/house/Kitchen/Sprites/teaspoon_Empty.png" id="12_lrqt8"]
+[ext_resource type="Texture2D" path="res://assets/Sprites/butter_Open.png" id="13_butter"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ymk7a"]
 radius = 0.17665471
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_ymk7a"]
 animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_butter")
+}],
+"loop": 1,
+"name": &"butter",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("13_butter")
+}],
+"loop": 1,
+"name": &"butter_put",
+"speed": 5.0
+}, {
 "frames": [{
 "duration": 1.0,
 "texture": ExtResource("4_sd23y")

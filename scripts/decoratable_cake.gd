@@ -7,17 +7,24 @@ extends StaticBody3D
 @onready var ribbon: Sprite3D = $RibbonPiping
 @onready var real: Sprite3D = $CakeReal
 
-const OUTLINE_SHADER: Shader = preload("res://shaders/reusable_outline.gdshader")
+const LAYER_SHADER: Shader = preload("res://shaders/cake_layer.gdshader")
 var highlight_material: ShaderMaterial
 var reveal = false
 
 
 func _ready() -> void:
 	SceneManager.change_texture.connect(changeTexture)
-	highlight_material = ShaderMaterial.new()
-	highlight_material.shader = OUTLINE_SHADER
-	highlight_material.set_shader_parameter("sprite_texture", base.texture)
-	base.material_override = highlight_material
+	var layers: Array[Sprite3D] = [$Tray, base, bottom, top, ribbon, real]
+	for index in layers.size():
+		var layer := layers[index]
+		var material := ShaderMaterial.new()
+		material.shader = LAYER_SHADER
+		material.render_priority = index
+		material.set_shader_parameter("sprite_texture", layer.texture)
+		material.set_shader_parameter("layer_depth", index * 0.003)
+		layer.material_override = material
+		layer.render_priority = index
+	highlight_material = base.material_override as ShaderMaterial
 
 
 func set_hovered(active: bool) -> void:
@@ -27,28 +34,35 @@ func set_hovered(active: bool) -> void:
 var frosted: bool = false
 var top_frosted: bool = false
 var ribbon_piped: bool = false
+var baked: bool = false
+var recipe_contents: Dictionary = {}
 
 
-func decorate(bag: String) -> void:
+func is_complete() -> bool:
+	return baked and frosted and top_frosted and ribbon_piped
+
+
+func decorate(bag: String, contents: Dictionary = {}) -> void:
 	
 	match bag:
 		"pipingBag_White":
-			if !base.visible:
+			if not baked:
 				return
 			frosted = true
-			base.texture = preload("res://assets/Sprites/cake_Frosted.png")
-			base.render_priority = 0
-			highlight_material.set_shader_parameter("sprite_texture", base.texture)
 		"pipingBag_Pink":
-			if !base.visible:
+			if not baked:
 				return
 			top_frosted = true
 		"pipingBag_Red":
-			if !base.visible:
+			if not baked:
 				return
 			ribbon_piped = true
 		"cakePan_Baked":
-			base.visible = true
+			baked = true
+			recipe_contents = contents.duplicate()
+			frosted = false
+			top_frosted = false
+			ribbon_piped = false
 	_update_animation()
 
 
@@ -66,21 +80,12 @@ func changeTexture(args):
 	
 
 func _update_animation():
-	if reveal:
-		var correct = SceneManager.check_correct()
-		if frosted:
-			if !correct:
-				base.visible = false
-				bottom.visible = false
-				top.visible = false
-				ribbon.visible = false
-				real.visible = true
-	else:
-		if ribbon_piped:
-			ribbon.visible = true
-		if frosted:
-			base.visible = true
-			bottom.visible = true
-		if top_frosted:
-			top.visible = true
-		real.visible = false
+	# Revealing the cake is a visual check, not a submission of all three tasks.
+	var show_real: bool = reveal and baked and frosted and not SceneManager.recipe_matches(recipe_contents)
+	base.visible = baked and not show_real
+	bottom.visible = baked and frosted and not show_real
+	top.visible = baked and top_frosted and not show_real
+	ribbon.visible = baked and ribbon_piped and not show_real
+	real.visible = show_real
+	base.texture = preload("res://assets/Sprites/cake_Frosted.png") if frosted else preload("res://assets/Sprites/cake_Stacked.png")
+	highlight_material.set_shader_parameter("sprite_texture", base.texture)

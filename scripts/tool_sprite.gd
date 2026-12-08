@@ -5,10 +5,11 @@ const INGREDIENT_LABELS: Dictionary = {
 	"vanillaExtract": "vanilla",
 	"saltShaker": "salt",
 	"pepperShaker": "pepper",
-	"sugarJar": "sugar",
-	"flourJar": "flour",
+	"sugar": "sugar",
+	"flour": "flour",
 	"bakingPowder": "baking powder",
 	"eggCarton": "egg",
+	"butter": "butter",
 }
 
 const OUTLINE_SHADER: Shader = preload("res://shaders/reusable_outline.gdshader")
@@ -25,6 +26,7 @@ var hovered
 var full: int = 0
 var close: bool = true
 var baked: bool = false
+var baking_contents: Dictionary = {}
 var on: bool = false
 
 @onready var sprite: AnimatedSprite3D = $AnimatedSprite3D
@@ -95,6 +97,17 @@ func _update_animation() -> void:
 		
 	if highlight_material != null and sprite.sprite_frames.has_animation(sprite.animation):
 		highlight_material.set_shader_parameter("sprite_texture", sprite.sprite_frames.get_frame_texture(sprite.animation, 0))
+		if objectName != "oven":
+			_fit_click_shape()
+
+
+func _fit_click_shape() -> void:
+	var texture := sprite.sprite_frames.get_frame_texture(sprite.animation, 0)
+	var size := Vector2(texture.get_width(), texture.get_height()) * sprite.pixel_size * Vector2(absf(sprite.scale.x), absf(sprite.scale.y))
+	var shape := BoxShape3D.new()
+	shape.size = Vector3(maxf(size.x, 0.1), maxf(size.y, 0.1), maxf(size.x, 0.16))
+	$CollisionShape3D.shape = shape
+	$CollisionShape3D.position = sprite.position
 
 
 func set_pour_hover(active: bool) -> void:
@@ -194,6 +207,7 @@ func get_bowl():
 			if baked:
 				bowl_child.item = "cakePan_Baked"
 				bowl_child.sprite.animation = "cakePan_Baked"
+				bowl_child.recipe_contents = baking_contents.duplicate()
 			else:
 				bowl_child.item = "cakePan_Full"
 				bowl_child.sprite.animation = "cakePan_Full"
@@ -216,6 +230,8 @@ func empty():
 	full = 0
 
 func start_oven():
+	baking_contents = SceneManager.bowl_contents.duplicate()
+	baked = false
 	timer.start()
 	on = true;
 	if countdown != null:

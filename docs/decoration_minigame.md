@@ -13,7 +13,7 @@ The kitchen scene includes `DecorationStation` on the living-room wall above the
 - With empty hands, click an attached balloon's visible artwork to take it down, then click another wall point to attach it again. Pickup restores its inflated hand image without changing its variant or color or requiring another inflation. Balloons take precedence over banners they visibly cover; transparent image margins let clicks through. Removing and replacing decorations updates the arrangement count without adding inventory.
 - The occupied pump blocks further supply draws until its balloon is retrieved, keeping the player's hands available. Held decorations also block additional draws. Empty supplies cannot create extras.
 - Looking at the balloon weight with empty hands lifts and bobs its bag using the same hover motion as the pepper shaker. Looking away, holding an item, or exhausting the balloon supply returns it to rest. Its collider stays still.
-- **F** focuses/leaves the wall; **Esc** also leaves. Normal movement and placement work without focusing the wall. Focusing extends interaction reach to cover its edges.
+- **F** focuses/leaves the wall; **Esc** also leaves. Normal movement and placement work without focusing the wall. Focus sets eye height and aim to the midpoint between the two strings, uses the wall's `focus_fov`, and extends interaction reach to cover the edges. Leaving restores the original camera positions and fields of view. The kitchen's focus point stands in front of the coffee table.
 
 ## Editing
 
@@ -22,9 +22,9 @@ Open `prefabs/decoration_station.tscn`, or enable editable children on the kitch
 - `DecorationWall/BannerSlots`: editable `Marker3D` nodes; positions and rotations determine final pennant poses. Their item IDs build the finite banner inventory.
 - `BalloonWeight`: uses the existing weight sprite and a shuffled finite variant bag. `box_path` links it to the same decoration wall, without gating balloon draws on banner progress; its sibling `BalloonPump` provides occupancy gating.
 - `BalloonPump/Nozzle`: editable `Marker3D` controlling the hover/inflation pose. The pump currently uses a mesh placeholder because there is no pump artwork in the project.
-- The kitchen instance positions the box, weight, and pump on the house's coffee table. `PlayerLockPoint` controls wall focus position.
+- The kitchen instance positions the box, weight, and pump on the house's coffee table. `PlayerLockPoint` controls the horizontal wall-focus position and viewing distance; eye height follows the string midpoint. `DecorationWall.focus_fov` controls the focused framing.
 - `PartyBalloon` uses the supplied deflated, hand, and string PNGs. The first hand asset is named `ballon_1_hand.png` (one o); this is handled explicitly. Full-size string art retains the inflated balloon body's size and top position.
-- `DecorationWall.balloon_target_count` defaults to 10. `placed_count` includes all attached banners and balloons. `decoration_placed`, `decoration_removed`, and `completed` support later minigame stages. Completion requires 13 banners and 10 balloons; removing/replacing either kind updates the count and can re-emit completion. Completion does not lock editing.
+- `placed_count` includes all attached banners and balloons. `decoration_placed` and `decoration_removed` report inventory changes. Task success and `completed` require the thirteen banner slots to spell `HAPPYBIRTHDAY` in order, using their actual item IDs; balloons do not affect this result. Removing a banner makes the task incomplete, and restoring the correct phrase can re-emit completion. Completion does not lock editing.
 
 ## Verification
 

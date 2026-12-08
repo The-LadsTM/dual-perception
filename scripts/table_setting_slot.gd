@@ -3,6 +3,8 @@ extends Marker3D
 
 # One place setting on the dining table. Invisible; the marker's +Z points toward the diner.
 
+@export var expected_guest: String = ""
+
 var layers: Dictionary = {}
 
 
@@ -11,6 +13,13 @@ func has_kind(kind: String) -> bool:
 
 
 func accepts(kind: String) -> bool:
+	if kind == "cutlery":
+		if not has_kind("charger") or not has_kind("plate"):
+			return false
+		for piece_kind in TableSettingItem.CUTLERY_KINDS:
+			if has_kind(piece_kind):
+				return false
+		return true
 	var index := TableSettingItem.KIND_ORDER.find(kind)
 	if index < 0 or has_kind(kind):
 		return false
@@ -25,7 +34,9 @@ func place(item: TableSettingItem) -> bool:
 	if not is_instance_valid(item) or not accepts(item.kind):
 		return false
 	layers[item.kind] = item
+	item.stop_settling()
 	item.placed = true
+	item.set_carried(false)
 	var resting := item.layer_transform()
 	# Some pieces join another one (the place card clips into its stand) and
 	# from then on move as a single item.
@@ -40,6 +51,17 @@ func place(item: TableSettingItem) -> bool:
 	if TableSettingItem.is_card(item.kind):
 		item.add_click_body()
 	# Settle from the floating hover pose onto the table.
-	var tween := create_tween()
-	tween.tween_property(item, "transform", resting, 0.12).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	item.placement_tween = create_tween()
+	item.placement_tween.tween_property(item, "transform", resting, 0.12).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	return true
+
+
+func take_card() -> TableSettingItem:
+	if not has_kind("placecard"):
+		return null
+	var card: TableSettingItem = layers["placecard"]
+	layers.erase("placecard")
+	card.stop_settling()
+	card.placed = false
+	card.set_carried(true)
+	return card

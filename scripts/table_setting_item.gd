@@ -24,6 +24,7 @@ const KIND_ORDER: Array[String] = [
 #   tilt       - degrees the card leans back (top away from the diner)
 #   mount_on   - once placed, becomes part of that kind's item in the same slot
 const KINDS: Dictionary = {
+	"cutlery": {"offset": Vector3.ZERO},
 	"charger": {"texture": "charger.png", "offset": Vector3(0, 0.004, 0), "priority": 1},
 	"plate": {"texture": "pinkPlate.png", "offset": Vector3(0, 0.012, 0), "priority": 2},
 	"napkin": {"texture": "napkin_Folded.png", "offset": Vector3(-0.45, 0.004, 0.0), "priority": 1},
@@ -36,7 +37,7 @@ const KINDS: Dictionary = {
 	"placecard": {
 		"texture": "placecard_%s.png",
 		"back": "placecard.png",
-		"variants": ["Mary", "Lindsey", "Diane", "Clay", "Amber"],
+		"variants": ["Lindsey", "Diane", "Clay", "Amber"],
 		"offset": Vector3(0, 0.185, -0.415),
 		"tilt": 12.0,
 		"priority": 4,
@@ -45,12 +46,17 @@ const KINDS: Dictionary = {
 }
 # 378 px charger -> ~0.6 m; every sprite shares this so the art keeps its relative sizes.
 const PIXEL_SIZE: float = 0.0016
+const CUTLERY_KINDS: Array[String] = ["napkin", "fork", "knife", "spoon"]
+const TAKE_ORDER: Array[String] = ["charger", "plate", "cutlery", "glass", "placecardStand", "placecard"]
 
 var kind: String = ""
 var variant: String = ""
 var placed: bool = false
 var sprite: Sprite3D # front face
 var back_sprite: Sprite3D
+var bundle_items: Array[TableSettingItem] = []
+var held_name: Label3D
+var placement_tween: Tween
 
 
 static func texture_for(item_kind: String, item_variant: String = "") -> Texture2D:
@@ -96,6 +102,14 @@ func setup(item_kind: String, item_variant: String = "") -> void:
 	kind = item_kind
 	variant = item_variant
 	name = item_kind.capitalize() + ("_" + variant if not variant.is_empty() else "")
+	if kind == "cutlery":
+		for piece_kind in CUTLERY_KINDS:
+			var piece := TableSettingItem.new()
+			add_child(piece)
+			piece.setup(piece_kind)
+			piece.transform = piece.layer_transform()
+			bundle_items.append(piece)
+		return
 	sprite = _make_sprite(texture_for(kind, variant))
 	if is_card(kind):
 		# Two sprites back to back make one two-sided card; each only shows from its own side.
@@ -105,6 +119,17 @@ func setup(item_kind: String, item_variant: String = "") -> void:
 		back_sprite.double_sided = false
 		back_sprite.rotation.y = PI
 		back_sprite.position.z = -0.0008
+		held_name = Label3D.new()
+		held_name.name = "HeldGuestName"
+		held_name.text = "Lindsay" if variant == "Lindsey" else variant
+		held_name.font_size = 48
+		held_name.outline_size = 8
+		held_name.pixel_size = 0.002
+		held_name.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+		held_name.no_depth_test = true
+		held_name.position = Vector3(0, sprite.texture.get_height() * PIXEL_SIZE * 0.5 + 0.08, 0.02)
+		held_name.hide()
+		add_child(held_name)
 	elif is_upright(kind):
 		sprite.billboard = BaseMaterial3D.BILLBOARD_FIXED_Y
 	else:
@@ -128,6 +153,7 @@ func _make_sprite(texture: Texture2D) -> Sprite3D:
 # on the table. Its parent (this item) identifies which card was clicked.
 func add_click_body() -> void:
 	if get_node_or_null("ClickBody") != null:
+		set_carried(false)
 		return
 	var body := StaticBody3D.new()
 	body.name = "ClickBody"
@@ -138,6 +164,19 @@ func add_click_body() -> void:
 	shape.shape = box
 	body.add_child(shape)
 	add_child(body)
+
+
+func set_carried(active: bool) -> void:
+	var body := get_node_or_null("ClickBody") as StaticBody3D
+	if body != null:
+		body.collision_layer = 0 if active else 1
+	if held_name != null:
+		held_name.visible = active
+
+
+func stop_settling() -> void:
+	if placement_tween != null and placement_tween.is_valid():
+		placement_tween.kill()
 
 
 static func from_collider(collider: Object) -> TableSettingItem:

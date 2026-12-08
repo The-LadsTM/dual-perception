@@ -41,14 +41,28 @@ func find_slot(kind: String, point: Vector3) -> TableSettingSlot:
 
 
 func place(slot: TableSettingSlot, item: TableSettingItem) -> bool:
+	if is_instance_valid(item) and item.kind == "cutlery":
+		if not slot in slots or not slot.accepts("cutlery"):
+			return false
+		for piece in item.bundle_items:
+			place(slot, piece)
+		item.queue_free()
+		return true
 	if not slot in slots or not slot.place(item):
 		return false
 	item_placed.emit(slot, item)
 	if is_kind_complete(item.kind):
 		kind_completed.emit(item.kind)
-		if item.kind == TableSettingItem.KIND_ORDER.back():
+		if check_completion():
 			completed.emit()
 	return true
+
+
+func take_card(card: TableSettingItem) -> TableSettingItem:
+	for slot in slots:
+		if slot.layers.get("placecard") == card:
+			return slot.take_card()
+	return null
 
 
 func is_kind_complete(kind: String) -> bool:
@@ -68,8 +82,14 @@ func count_placed(kind: String) -> int:
 	return count
 	
 func check_completion() -> bool:
+	if slots.size() != 4:
+		return false
 	for k in KIND_ORDER:
 		if !is_kind_complete(k):
+			return false
+	for slot in slots:
+		var card: TableSettingItem = slot.layers["placecard"]
+		if slot.expected_guest.is_empty() or card.variant != slot.expected_guest:
 			return false
 	return true
 		

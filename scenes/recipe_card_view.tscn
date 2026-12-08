@@ -113,7 +113,7 @@ fit_content = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.94, 0.92, 0.85, 1)
 theme_override_font_sizes/font_size = 18
-text = "Click the card to return it to the tin."
+text = "Click anywhere to return the card to the tin."
 horizontal_alignment = 1
 autowrap_mode = 3
 

@@ -69,12 +69,19 @@ func run() -> void:
 	interaction.set_physics_process(false)
 	var wall := station.get_node("DecorationWall") as DecorationWall
 	var box := station.get_node("DecorationBox") as DecorationBox
+	var eye_position_before: Vector3 = player.camera.position
+	var fov_before: float = player.camera.fov
 	player.enter_wall_interaction(wall)
+	var focus := wall.get_focus_target()
+	check(is_equal_approx(player.camera.global_position.y, focus.y), "Wall focus places eyes between the two banner rows")
+	check((-player.camera.global_basis.z).normalized().dot((focus - player.camera.global_position).normalized()) > 0.999, "Wall focus looks at the midpoint between the rows")
+	check(is_equal_approx(player.camera.fov, wall.focus_fov), "Wall focus uses the decoration viewing angle")
 	for slot in wall.slots:
 		player.camera.look_at(slot.global_position)
 		player.interaction_raycast.force_raycast_update()
 		check(player.interaction_raycast.get_collider() == wall, "Marker %s reachable from wall focus (hit %s, distance %.2f)" % [slot.name, player.interaction_raycast.get_collider(), player.camera.global_position.distance_to(slot.global_position)])
 	player.exit_wall_interaction()
+	check(player.camera.position.is_equal_approx(eye_position_before) and is_equal_approx(player.camera.fov, fov_before), "Leaving wall focus restores normal eye position and field of view")
 	check(wall.slots.size() == 13, "Only banner markers remain")
 	check(wall.get_node_or_null("BalloonSlots") == null, "No fixed balloon markers")
 	check(box.banner_bag.size() == 13, "Box contains only banner inventory")
@@ -183,7 +190,7 @@ func run() -> void:
 	expected.sort()
 	check(letters == expected, "Random draws contain every letter exactly once, including duplicates")
 	check(box.draw_item() == null, "Empty box cannot generate extra decorations")
-	check(wall.placed_count == 13 + initial_balloon_count and completed_count[0] == 0, "Banners alone do not finish balloon stage")
+	check(wall.placed_count == 13 + initial_balloon_count and completed_count[0] == 0, "Mixed-up banner letters do not complete the task")
 	var first: DecorationSlot = wall.slots[0]
 	var original: DecorationItem = first.occupant
 	aim_item(player, original)
@@ -224,7 +231,7 @@ func run() -> void:
 	click(player, true)
 	check(first.occupant != null and wall.placed_count == 13 + initial_balloon_count, "Returned banner can be attached again")
 	await test_balloons(player, interaction, station, wall, supply, 1, 10)
-	check(wall.placed_count == 23 and completed_count[0] == 1, "All thirteen banners and ten balloons finish the arrangement once")
+	check(wall.placed_count == 23 and completed_count[0] == 0, "All decorations can be placed without completing a mixed-up banner phrase")
 	var balloon := wall.attached_balloons[0]
 	var variant := balloon.variant
 	var old_position := balloon.global_position
@@ -246,7 +253,7 @@ func run() -> void:
 	check(interaction.held_item == null and balloon.state == PartyBalloon.State.ATTACHED, "Picked balloon can attach at another wall point")
 	check(balloon.global_position.distance_to(old_position) > 0.1 and wall.attached_balloons.size() == 10 and wall.placed_count == 23, "Moving balloon changes position without duplicating inventory")
 	check(balloon.sprite.texture.resource_path.ends_with("balloon_%d.png" % variant), "Reattached balloon restores matching string art")
-	check(completed_count[0] == 2, "Repositioning after completion restores completed arrangement")
+	check(completed_count[0] == 0, "Moving a balloon does not change the banner result")
 	# Use a lower-row banner whose artwork is not covered by a balloon.
 	var completed_banner := wall.slots[8].occupant
 	aim_item(player, completed_banner)
@@ -290,6 +297,13 @@ func test_actual_kitchen() -> void:
 	view_normal = wall.global_basis.z.normalized()
 	await get_tree().physics_frame
 	await get_tree().physics_frame
+	player.enter_wall_interaction(wall)
+	check(is_equal_approx(player.camera.global_position.y, wall.get_focus_target().y), "Actual kitchen focus places the eyes between its two rows")
+	for slot in wall.slots:
+		player.camera.look_at(slot.global_position)
+		player.interaction_raycast.force_raycast_update()
+		check(player.interaction_raycast.get_collider() == wall, "Actual kitchen marker %s is reachable from the focus position" % slot.name)
+	player.exit_wall_interaction()
 	for slot in wall.slots:
 		check(wall.try_place(box.draw_item(), slot.global_position), "Populate actual house banner wall")
 	var balloons: Array[PartyBalloon] = []
@@ -338,6 +352,7 @@ func test_balloons(player: Node3D, interaction: Node, station: Node3D, wall: Dec
 			return
 		var actual_art_colors := {1: "Pink", 2: "Pink", 3: "Green", 4: "Green", 5: "Pink"}
 		var color: String = actual_art_colors[balloon.variant]
+		var deflated_facing_mode := balloon.sprite.billboard
 		check(balloon.state == PartyBalloon.State.DEFLATED, "Draw starts deflated")
 		check(balloon.sprite.texture.resource_path.ends_with("balloon_deflated%s.png" % color), "Deflated color matches variant family")
 		var left: int = supply.variants.size()
@@ -358,7 +373,7 @@ func test_balloons(player: Node3D, interaction: Node, station: Node3D, wall: Dec
 			interaction._physics_process(0.016)
 		check(balloon.global_position.distance_to(floating) < 0.001, "Nozzle hover settles at nozzle")
 		check(balloon.global_basis.y.normalized().dot(pump.nozzle.global_basis.y.normalized()) < -0.999, "Deflated balloon turns upside down by 180 degrees at nozzle")
-		check(balloon.sprite.billboard == BaseMaterial3D.BILLBOARD_DISABLED, "Deflated pose retains the nozzle rotation")
+		check(balloon.sprite.billboard == deflated_facing_mode, "Nozzle hover preserves the deflated sprite's facing mode")
 		click(player, false)
 		check(pump.occupant == null and balloon.state == PartyBalloon.State.DEFLATED, "Release does not inflate")
 		click(player, true)

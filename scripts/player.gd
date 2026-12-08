@@ -25,6 +25,10 @@ var wall_look_base_yaw: float
 var wall_look_base_pitch: float
 var wall_look_yaw_offset: float = 0.0
 var wall_look_pitch_offset: float = 0.0
+var _camera_position_before_wall: Vector3
+var _photo_position_before_wall: Vector3
+var _camera_fov_before_wall: float
+var _photo_fov_before_wall: float
 var _ray_target_before_wall: Vector3
 
 # Reusable Items
@@ -326,8 +330,7 @@ func try_interact_reusable() -> bool:
 		if is_instance_valid(held_reusable_item):
 			cake.decorate(held_reusable_item.true_item)
 		elif is_instance_valid(held_consumable):
-			print_debug("got a cake ready")
-			cake.decorate(held_consumable.item)
+			cake.decorate(held_consumable.item, held_consumable.recipe_contents)
 			held_consumable.queue_free()
 			held_consumable = null
 		return true
@@ -568,6 +571,10 @@ func handle_wall_interact() -> void:
 func enter_wall_interaction(wall: InteractiveWall) -> void:
 
 	active_wall = wall
+	_camera_position_before_wall = camera.position
+	_photo_position_before_wall = photo.position
+	_camera_fov_before_wall = camera.fov
+	_photo_fov_before_wall = photo.fov
 	_ray_target_before_wall = interaction_raycast.target_position
 	if wall is DecorationWall:
 		interaction_raycast.target_position = _ray_target_before_wall.normalized() * maxf(_ray_target_before_wall.length(), 5.0)
@@ -583,9 +590,18 @@ func enter_wall_interaction(wall: InteractiveWall) -> void:
 	global_position = wall_lock_position
 	velocity = Vector3.ZERO
 
-	# Face wall center
+	var focus_target := wall.global_position
+	if wall is DecorationWall:
+		focus_target = wall.get_focus_target()
+		# Place the eyes between the two rows without moving the player's body
+		# through the floor. The normal eye height is restored when leaving.
+		camera.global_position.y = focus_target.y
+		photo.global_position.y = focus_target.y
+		camera.fov = wall.focus_fov
+		photo.fov = wall.focus_fov
+
 	var wall_direction: Vector3 = (
-		wall.global_position - camera.global_position
+		focus_target - camera.global_position
 	)
 
 	var local_direction: Vector3 = (
@@ -620,6 +636,10 @@ func exit_wall_interaction() -> void:
 
 	if active_wall != null:
 		interaction_raycast.target_position = _ray_target_before_wall
+		camera.position = _camera_position_before_wall
+		photo.position = _photo_position_before_wall
+		camera.fov = _camera_fov_before_wall
+		photo.fov = _photo_fov_before_wall
 	active_wall = null
 	velocity = Vector3.ZERO
 
