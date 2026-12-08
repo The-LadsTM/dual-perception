@@ -89,6 +89,7 @@ libraries/ = SubResource("AnimationLibrary_6k21d")
 visible = false
 
 [node name="CameraCooldownBar" type="TextureProgressBar" parent="." unique_id=1789047097]
+visible = false
 offset_left = 34.0
 offset_top = 29.0
 offset_right = 199.0

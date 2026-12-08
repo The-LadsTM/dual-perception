@@ -1,15 +1,31 @@
 [gd_scene format=3 uid="uid://ckvb1rd4kk6mu"]
 
 [ext_resource type="Script" uid="uid://b1wooikn5syr1" path="res://scenes/credits.gd" id="1_0bpdh"]
+[ext_resource type="Texture2D" uid="uid://bk1a3oqjjc75g" path="res://assets/CS_End.jpg" id="2_8gwij"]
+[ext_resource type="FontFile" uid="uid://ccwttcqeyhrht" path="res://fonts/ArexaDemo-Regular.otf" id="3_mah5v"]
+[ext_resource type="FontFile" uid="uid://dgy6o6ocmrvwy" path="res://fonts/BetterDreams.otf" id="4_kyhnv"]
+[ext_resource type="Texture2D" uid="uid://b6f3umi5bvjay" path="res://assets/house/Dining Room/Sprites/placecard_UI.png" id="5_ooihk"]
 
 [node name="credits" type="Node2D" unique_id=476600966]
 script = ExtResource("1_0bpdh")
 
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1829924930]
+offset_right = 1205.0
+offset_bottom = 704.0
+color = Color(0, 0, 0, 1)
+
+[node name="CsEnd" type="Sprite2D" parent="." unique_id=369554718]
+position = Vector2(756, 390)
+scale = Vector2(0.3367513, 0.3367513)
+texture = ExtResource("2_8gwij")
+
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1072681584]
-offset_left = 184.0
+offset_left = 87.0
 offset_top = 90.0
-offset_right = 797.0
-offset_bottom = 457.0
+offset_right = 424.0
+offset_bottom = 502.0
+theme_override_fonts/normal_font = ExtResource("3_mah5v")
+theme_override_font_sizes/normal_font_size = 24
 text = "Created for Project Studio 6650
 
 Haley Elise
@@ -24,8 +40,14 @@ Yiyang Wang
 "
 
 [node name="Button" type="Button" parent="." unique_id=379801717]
-offset_right = 8.0
-offset_bottom = 8.0
-text = "Exit Game"
+offset_left = 87.0
+offset_top = 502.0
+offset_right = 234.0
+offset_bottom = 603.0
+theme_override_fonts/font = ExtResource("4_kyhnv")
+text = "EXIT GAME"
+icon = ExtResource("5_ooihk")
+icon_alignment = 1
+expand_icon = true
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
