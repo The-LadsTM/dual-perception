@@ -99,10 +99,9 @@ func _ready() -> void:
 
 func _fit_collision_to_sprite() -> void:
 	# Billboards can face any direction, so use the same width on X and Z.
-	var bounds: AABB = sprite.get_aabb()
-	var visual_size: Vector3 = bounds.size * sprite.scale.abs()
+	var visual_size := Vector2(sprite.texture.get_width(), sprite.texture.get_height()) * sprite.pixel_size * Vector2(absf(sprite.scale.x), absf(sprite.scale.y))
 	if is_piping_bag():
-		visual_size = Vector3(visual_size.y, visual_size.x, visual_size.z)
+		visual_size = Vector2(visual_size.y, visual_size.x)
 	var shape := BoxShape3D.new()
 	shape.size = Vector3(
 		maxf(visual_size.x, 0.05),
@@ -111,7 +110,7 @@ func _fit_collision_to_sprite() -> void:
 	)
 	collision_shape.shape = shape
 	collision_shape.transform = Transform3D(
-		Basis.IDENTITY, sprite.transform * bounds.get_center()
+		Basis.IDENTITY, sprite.position
 	)
 
 

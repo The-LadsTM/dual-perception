@@ -24,7 +24,7 @@
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ymk7a"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yvwbm"]
-size = Vector3(27.44806, 5.7161865, 17.75888)
+size = Vector3(4.3, 5.7161865, 17.75888)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_s4am8"]
 size = Vector3(1, 17.227661, 23.634521)
@@ -253,53 +253,53 @@ transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, 0,
 shape = SubResource("WorldBoundaryShape3D_ymk7a")
 
 [node name="flourJar" parent="." unique_id=1309829926 instance=ExtResource("4_bems3")]
-transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -47.422783, 2.7793117, -17.962933)
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -48.15, 2.745811, -18.27)
 true_item = "flour"
 Consumable = ExtResource("5_v3ycp")
 
 [node name="sugarJar" parent="." unique_id=1833116709 instance=ExtResource("4_bems3")]
-transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -47.50044, 2.6932912, -18.565594)
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, -48.15, 2.6376934, -17.21)
 true_item = "sugar"
 Consumable = ExtResource("5_v3ycp")
 
 [node name="cakePan" parent="." unique_id=2142255679 instance=ExtResource("6_g3o0j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -44.258686, 2.8373141, -12.947643)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.46, 2.438881, -13.1)
 objectName = "cakePan"
 
 [node name="mixer" parent="." unique_id=852364789 instance=ExtResource("6_g3o0j")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.45418, 2.859183, -13.299707)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.75, 2.683031, -13)
 objectName = "mixer"
 
 [node name="milkCarton" parent="." unique_id=1199836084 instance=ExtResource("7_58u3k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.70959, 2.9076812, -14.304452)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.8, 2.820131, -12.45)
 true_item = "milkCarton"
 
 [node name="Sprite3D" parent="milkCarton" index="1" unique_id=1185922637]
 texture = ExtResource("10_88wuv")
 
 [node name="salt" parent="." unique_id=348972104 instance=ExtResource("7_58u3k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.464252, 2.4542918, -12.588855)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.15, 2.443631, -13.15)
 true_item = "saltShaker"
 
 [node name="Sprite3D" parent="salt" index="1" unique_id=1185922637]
 texture = ExtResource("12_87bic")
 
 [node name="pepper" parent="." unique_id=325910496 instance=ExtResource("7_58u3k")]
-transform = Transform3D(0.99482405, 0.08170997, 0.06040387, -0.0774279, 0.9945288, -0.07012445, -0.065803245, 0.06508455, 0.99570775, -46.037514, 2.460011, -12.588855)
+transform = Transform3D(0.99482405, 0.08170997, 0.06040387, -0.0774279, 0.9945288, -0.07012445, -0.065803245, 0.06508455, 0.99570775, -45.520128, 2.4436307, -13.15)
 true_item = "pepperShaker"
 
 [node name="Sprite3D" parent="pepper" index="1" unique_id=1185922637]
 transform = Transform3D(0.3, 3.3760443e-09, 1.8626451e-09, -3.8417056e-09, 0.30000007, -3.7252903e-09, 0, -3.7252903e-09, 0.3, -0.079460144, -0.0065262318, -0.0048246384)
 
 [node name="vanilla" parent="." unique_id=1654556683 instance=ExtResource("7_58u3k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.567524, 2.480477, -12.588855)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -48.1, 2.452631, -16.7)
 true_item = "vanillaExtract"
 
 [node name="Sprite3D" parent="vanilla" index="1" unique_id=1185922637]
 texture = ExtResource("13_k1cyo")
 
 [node name="bakingPowder" parent="." unique_id=2029461425 instance=ExtResource("4_bems3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.626385, 2.5575137, -16.398552)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.78, 2.518956, -13.15)
 true_item = "bakingPowder"
 Consumable = ExtResource("5_v3ycp")
 
@@ -308,27 +308,35 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.14494, 1.155983, -15.3628
 objectName = "oven"
 
 [node name="RecipeTin" parent="." unique_id=765580693 instance=ExtResource("14_3fy06")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.35607, 1.9716376, -15.339368)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.18, 1.8926309, -13.0)
 
 [node name="DecorationCake" parent="." unique_id=902749823 instance=ExtResource("20_cake")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.991817, 3.0524566, -24.698918)
 
 [node name="PipingBagWhite" parent="." unique_id=169879998 instance=ExtResource("7_58u3k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -41.674023, 2.4604971, -12.799617)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.45, 2.401631, -18.42)
 true_item = "pipingBag_White"
 
 [node name="PipingBagPink" parent="." unique_id=972766417 instance=ExtResource("7_58u3k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.105877, 2.4604971, -12.934076)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.45, 2.397131, -17.63)
 true_item = "pipingBag_Pink"
 
 [node name="PipingBagRed" parent="." unique_id=264107394 instance=ExtResource("7_58u3k")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -42.63498, 2.4604971, -12.924604)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.45, 2.397131, -16.84)
 true_item = "pipingBag_Red"
 
 [node name="eggCarton" parent="." unique_id=639103028 instance=ExtResource("4_bems3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.04236, 2.3917313, -12.9256525)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -45.8, 2.389156, -12.45)
 true_item = "eggCarton"
 Consumable = ExtResource("5_v3ycp")
+alternate_art_enabled = false
+
+[node name="butter" parent="." instance=ExtResource("4_bems3")]
+transform = Transform3D(0.8, 0, 0, 0, 0.8, 0, 0, 0, 0.8, -46.8, 2.344611, -13.1)
+true_item = "butter"
+Consumable = ExtResource("5_v3ycp")
+alternate_art_enabled = false
+hover_lift_enabled = true
 
 [node name="DecorationStation" parent="." unique_id=2117163665 instance=ExtResource("21_deco")]
 transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -34.316677, 0.05, -13.102804)
@@ -527,7 +535,7 @@ area_size = Vector2(17.261177, 8.358864)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3915253, 0.5396328, 1.9697685)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="MODEL_house_nointeractables_scaleddown/walls" unique_id=358214279]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.057564, 21.354937, 4.732624)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.13255, 21.354937, 4.732624)
 shape = SubResource("BoxShape3D_yvwbm")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="MODEL_house_nointeractables_scaleddown/walls" unique_id=1810945252]

@@ -55,7 +55,10 @@ func update_use_pose(cake: DecoratableCake, delta: float) -> void:
 
 func add_to_bowl(target: ToolSprite) -> void:
 	pouring = true
-	sprite.animation = item + "_put" if !item.contains("cakePan") else item
+	# Bowls and pans have no separate pour animation. Keep their valid artwork
+	# instead of selecting a missing animation (which renders a blank sprite).
+	var pour_animation := item + "_put"
+	sprite.animation = pour_animation if sprite.sprite_frames.has_animation(pour_animation) else item
 	print_debug(sprite.animation)
 	var material := ShaderMaterial.new()
 	material.shader = OUTLINE_SHADER
@@ -63,7 +66,8 @@ func add_to_bowl(target: ToolSprite) -> void:
 	sprite.material_override = material
 	var tween := create_tween()
 	var is_flour_or_sugar_scoop := item == "scoop"
-	var tilt := deg_to_rad(25.0 if is_flour_or_sugar_scoop else 115.0)
+	var stays_upright := item in ["egg", "butter"] and target.objectName == "mixer"
+	var tilt := 0.0 if stays_upright else deg_to_rad(25.0 if is_flour_or_sugar_scoop else 115.0)
 	tween.tween_method(func(angle: float): material.set_shader_parameter("pour_angle", angle), 0.0, tilt, 0.18)
 	tween.tween_interval(0.2)
 	tween.tween_property(sprite, "modulate:a", 0.0, 0.18)

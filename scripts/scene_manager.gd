@@ -13,6 +13,16 @@ var _last_debug_results: Dictionary[String, bool] = {}
 var _task_debug_time_left: float = 0.0
 
 var bowl_contents: Dictionary[String, int] = {}
+const RECIPE_INGREDIENT_TEXT: Dictionary = {
+	"sugar": ["cup", "sugar"],
+	"flour": ["cup", "flour"],
+	"milkCarton": ["cup", "milk"],
+	"saltShaker": ["teaspoon", "salt"],
+	"eggCarton": ["", "egg"],
+	"butter": ["stick", "butter"],
+	"vanillaExtract": ["teaspoon", "vanilla extract"],
+	"bakingPowder": ["teaspoon", "baking powder"],
+}
 var recipes: Dictionary[String, Dictionary] = { "Yellow Sponge Cake":
 	{
 		"sugar": 1,
@@ -158,15 +168,20 @@ func check_table() -> bool:
 	var dining_table := scene.get_node_or_null("DiningTableSetting/DiningTable") as DiningTable
 	return dining_table != null and dining_table.check_completion()
 	
-func get_recipe(title):
-	var recipe_string = ""
-	if recipes[title]:
-		var recipe = recipes[title]
-		
-		for i in recipe:
-			recipe_string = recipe_string + str(recipe[i]) + " teaspoon " + i + "\n"
-			
-	return recipe_string
+func get_recipe(title: String) -> String:
+	if not recipes.has(title):
+		return ""
+	var lines := PackedStringArray()
+	for ingredient in recipes[title]:
+		var count: int = recipes[title][ingredient]
+		var wording: Array = RECIPE_INGREDIENT_TEXT[ingredient]
+		var unit: String = wording[0]
+		var ingredient_name: String = wording[1]
+		if unit.is_empty():
+			lines.append("%d %s" % [count, ingredient_name if count == 1 else ingredient_name + "s"])
+		else:
+			lines.append("%d %s of %s" % [count, unit if count == 1 else unit + "s", ingredient_name])
+	return "\n".join(lines)
 	
 func check_banners() -> bool:
 	var scene := get_tree().current_scene
@@ -180,7 +195,7 @@ func check_banners_progress() -> bool:
 	var wall = get_tree().current_scene.get_node("DecorationStation/DecorationWall")
 	for s in wall.slots:
 		if s.occupant:
-			phrase += s.occupant.item_id
+			phrase += s.occupant.displayed_letter()
 	print_debug(phrase)
 	return phrase != ""
 

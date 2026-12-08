@@ -33,6 +33,23 @@ func setup(item_kind: String, count: int, dining_table: DiningTable) -> void:
 func hold(socket: Marker3D) -> void:
 	reparent(socket)
 	transform = Transform3D(Basis.from_euler(Vector3(HELD_TILT, 0, 0)).scaled(Vector3.ONE * HELD_SCALE), HELD_POSITION)
+	_update_names()
+
+
+func adopt_item(item: TableSettingItem) -> void:
+	item.stop_settling()
+	item.reparent(self, true)
+	item.placed = false
+	item.set_carried(true)
+	items.append(item)
+	item.transform = _rest_transform(items.size() - 1)
+	_update_names()
+
+
+func _update_names() -> void:
+	for item in items:
+		if item.held_name != null:
+			item.held_name.visible = item == top()
 
 
 func is_empty() -> bool:
@@ -50,6 +67,7 @@ func pop_top() -> TableSettingItem:
 # The top item floats over the aimed slot; everything else (and the top item when
 # nothing is aimed) eases back to its place in the hand stack.
 func update_hover(slot: TableSettingSlot, delta: float) -> void:
+	_update_names()
 	var weight := 1.0 - exp(-12.0 * delta)
 	for index in items.size():
 		var item := items[index]

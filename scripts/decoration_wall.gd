@@ -83,7 +83,9 @@ func check_completion() -> bool:
 			continue
 		if not is_instance_valid(slot.occupant) or not slot.occupant.placed or slot.occupant.kind != "banner":
 			return false
-		phrase += slot.occupant.item_id
+		# Judge the letters the player can read, never a pennant's source marker
+		# or its hidden identity. Duplicate letters are interchangeable.
+		phrase += slot.occupant.displayed_letter()
 	return phrase == "HAPPYBIRTHDAY"
 
 

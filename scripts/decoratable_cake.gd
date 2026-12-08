@@ -7,17 +7,24 @@ extends StaticBody3D
 @onready var ribbon: Sprite3D = $RibbonPiping
 @onready var real: Sprite3D = $CakeReal
 
-const OUTLINE_SHADER: Shader = preload("res://shaders/reusable_outline.gdshader")
+const LAYER_SHADER: Shader = preload("res://shaders/cake_layer.gdshader")
 var highlight_material: ShaderMaterial
 var reveal = false
 
 
 func _ready() -> void:
 	SceneManager.change_texture.connect(changeTexture)
-	highlight_material = ShaderMaterial.new()
-	highlight_material.shader = OUTLINE_SHADER
-	highlight_material.set_shader_parameter("sprite_texture", base.texture)
-	base.material_override = highlight_material
+	var layers: Array[Sprite3D] = [$Tray, base, bottom, top, ribbon, real]
+	for index in layers.size():
+		var layer := layers[index]
+		var material := ShaderMaterial.new()
+		material.shader = LAYER_SHADER
+		material.render_priority = index
+		material.set_shader_parameter("sprite_texture", layer.texture)
+		material.set_shader_parameter("layer_depth", index * 0.003)
+		layer.material_override = material
+		layer.render_priority = index
+	highlight_material = base.material_override as ShaderMaterial
 
 
 func set_hovered(active: bool) -> void:
@@ -81,5 +88,4 @@ func _update_animation():
 	ribbon.visible = baked and ribbon_piped and not show_real
 	real.visible = show_real
 	base.texture = preload("res://assets/Sprites/cake_Frosted.png") if frosted else preload("res://assets/Sprites/cake_Stacked.png")
-	base.render_priority = 0 if frosted else 1
 	highlight_material.set_shader_parameter("sprite_texture", base.texture)

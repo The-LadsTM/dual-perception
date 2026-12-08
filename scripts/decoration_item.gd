@@ -108,3 +108,7 @@ func change_animation():
 		sprite.texture = load("res://assets/Sprites/pennon_%s.png" % item_id)
 	else:
 		sprite.texture = load("res://assets/Sprites/pennon_%s.png" % false_id)
+
+
+func displayed_letter() -> String:
+	return item_id if reveal else false_id

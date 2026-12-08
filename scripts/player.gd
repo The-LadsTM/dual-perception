@@ -330,7 +330,6 @@ func try_interact_reusable() -> bool:
 		if is_instance_valid(held_reusable_item):
 			cake.decorate(held_reusable_item.true_item)
 		elif is_instance_valid(held_consumable):
-			print_debug("got a cake ready")
 			cake.decorate(held_consumable.item, held_consumable.recipe_contents)
 			held_consumable.queue_free()
 			held_consumable = null

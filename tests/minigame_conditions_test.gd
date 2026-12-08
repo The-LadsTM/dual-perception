@@ -105,17 +105,45 @@ func run() -> void:
 	check(SceneManager.check_cake() and not cake.real.visible and cutscene_calls == 0, "Correct cake remains correct even when other tasks are unfinished")
 	cake.changeTexture(false)
 
+	# Force alternate banner art to catch visible-letter/hidden-ID mismatches.
+	for pair in ["H_P", "A_Y", "R_T", "B_D"]:
+		SceneManager.pair_dict[pair] = true
 	var banners: Array[DecorationItem] = []
 	for index in 13:
 		banners.append(box.draw_item())
 	var banner_completed := [0]
 	wall.completed.connect(func(): banner_completed[0] += 1)
+	banners.reverse()
 	for slot in wall.slots:
 		for item in banners:
-			if not item.placed and item.item_id == slot.item_id:
+			if not item.placed and item.displayed_letter() == slot.item_id:
 				wall.try_place(item, slot.global_position)
 				break
 	check(SceneManager.check_banners() and wall.attached_balloons.is_empty() and banner_completed[0] == 1, "HAPPY BIRTHDAY succeeds with no balloon requirement")
+	check(wall.slots[0].occupant.item_id != "H", "A visible H can succeed even when its hidden original ID is P")
+	# Identical visible letters from different inventory slots may trade places.
+	for letter in ["H", "A", "P", "Y"]:
+		var matches: Array[DecorationSlot] = []
+		for slot in wall.slots:
+			if slot.occupant.displayed_letter() == letter:
+				matches.append(slot)
+		var one := wall.take_item(matches[0].occupant)
+		var two := wall.take_item(matches[1].occupant)
+		wall.try_place(one, matches[1].global_position)
+		wall.try_place(two, matches[0].global_position)
+		check(SceneManager.check_banners(), "Both %s pennants are interchangeable" % letter)
+	for item in banners:
+		item.changeTexture(true)
+	check(not SceneManager.check_banners(), "Revealing a visibly wrong phrase cannot retain success")
+	for item in banners:
+		wall.take_item(item)
+	for slot in wall.slots:
+		for item in banners:
+			if not item.placed and item.displayed_letter() == slot.item_id:
+				wall.try_place(item, slot.global_position)
+				break
+	check(SceneManager.check_banners(), "Rearranging the revealed letters restores the readable phrase")
+
 	var first := wall.take_item(wall.slots[0].occupant)
 	check(not SceneManager.check_banners(), "A missing banner fails")
 	var second := wall.take_item(wall.slots[1].occupant)
@@ -135,7 +163,7 @@ func run() -> void:
 		check(slot.expected_guest == guests[String(slot.name)], "Seat %s has the requested guest" % slot.name)
 		check((slot.position.z > 0) == (slot.expected_guest in ["Amber", "Clay"]), "Kitchen-facing left side has Amber and Clay")
 		check((slot.position.x < 0) == (slot.expected_guest in ["Amber", "Diane"]), "Kitchen-facing far side has Amber and Diane")
-	for kind in TableSettingItem.KIND_ORDER:
+	for kind in TableSettingItem.TAKE_ORDER:
 		var stack := cabinet.take_stack()
 		check(stack != null and stack.items.size() == 4, "Cabinet supplies four %s items" % kind)
 		if stack == null:
