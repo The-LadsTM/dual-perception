@@ -57,7 +57,6 @@ signal reveal_final;
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	start_game()
 	Dialogic.signal_event.connect(on_dialogic_event)
 	#print_debug("swapped")
 	pass # Replace with function body.
@@ -262,6 +261,7 @@ func check_banners_progress() -> bool:
 	return phrase != ""
 
 func start_game():
+	print_debug("sdlfjh")
 	cooldown_bar.show()
 	photo_gallery = []
 	bowl_array = [];
@@ -309,5 +309,6 @@ func on_dialogic_event(arg: String):
 		ending_reached = true;
 		print_debug("ending reached")
 	if arg == "end":
+		quit_game()
 		get_tree().change_scene_to_file("res://scenes/credits.tscn")
 	
