@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://lvqvei8w0okx"
 path.s3tc="res://.godot/imported/oven_Empty_Open.png-99e2f2bc328829d9805842b5aa434a10.s3tc.ctex"
+path.etc2="res://.godot/imported/oven_Empty_Open.png-99e2f2bc328829d9805842b5aa434a10.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/Sprites/oven_Empty_Open.png"
-dest_files=["res://.godot/imported/oven_Empty_Open.png-99e2f2bc328829d9805842b5aa434a10.s3tc.ctex"]
+dest_files=["res://.godot/imported/oven_Empty_Open.png-99e2f2bc328829d9805842b5aa434a10.s3tc.ctex", "res://.godot/imported/oven_Empty_Open.png-99e2f2bc328829d9805842b5aa434a10.etc2.ctex"]
 
 [params]
 

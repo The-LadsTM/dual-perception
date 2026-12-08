@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://debvx8mxd3cfs"
 path.s3tc="res://.godot/imported/pinkPlate.png-5056d7dca514a431726c7f9e610d6d99.s3tc.ctex"
+path.etc2="res://.godot/imported/pinkPlate.png-5056d7dca514a431726c7f9e610d6d99.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/house/Dining Room/Sprites/pinkPlate.png"
-dest_files=["res://.godot/imported/pinkPlate.png-5056d7dca514a431726c7f9e610d6d99.s3tc.ctex"]
+dest_files=["res://.godot/imported/pinkPlate.png-5056d7dca514a431726c7f9e610d6d99.s3tc.ctex", "res://.godot/imported/pinkPlate.png-5056d7dca514a431726c7f9e610d6d99.etc2.ctex"]
 
 [params]
 

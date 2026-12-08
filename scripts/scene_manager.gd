@@ -70,13 +70,13 @@ func _process(delta: float) -> void:
 	if photo_gallery.size() > 0:
 		photo.texture = ImageTexture.create_from_image(photo_gallery[photo_gallery.size()-1])
 	# Story completion must also run in exported builds; logging stays debug-only.
-	_task_check_time_left -= delta
-	if _task_check_time_left <= 0.0:
-		_task_check_time_left = 0.5
-		var scene := get_tree().current_scene
-		if scene != null and scene.has_node("DecorationCake") and scene.has_node("DecorationStation/DecorationWall") and scene.has_node("DiningTableSetting/DiningTable"):
-			var results := print_task_results(false) if OS.is_debug_build() else evaluate_tasks()
-			trigger_cutscene_2(results)
+	#_task_check_time_left -= delta
+	#if _task_check_time_left <= 0.0:
+		#_task_check_time_left = 0.5
+		#var scene := get_tree().current_scene
+		#if scene != null and scene.has_node("DecorationCake") and scene.has_node("DecorationStation/DecorationWall") and scene.has_node("DiningTableSetting/DiningTable"):
+			#var results := print_task_results(false) if OS.is_debug_build() else evaluate_tasks()
+			#trigger_cutscene_2(results)
 
 #func change_scene(from, to_scene_name: String):
 	
@@ -139,10 +139,14 @@ func evaluate_tasks() -> Dictionary[String, bool]:
 	return task_results.duplicate()
 
 
-func check_correct() -> bool:
-	var results := print_task_results()
-	trigger_cutscene_2(results)
-	return all_tasks_finished() and has_required_successes(results)
+func check_correct():
+
+	var scene := get_tree().current_scene
+	if scene != null and scene.has_node("DecorationCake") and scene.has_node("DecorationStation/DecorationWall") and scene.has_node("DiningTableSetting/DiningTable"):
+		var results := print_task_results(false) if OS.is_debug_build() else evaluate_tasks()
+		trigger_cutscene_2(results)
+	#trigger_cutscene_2(results)
+	#return all_tasks_finished() and has_required_successes(results)
 
 
 func evaluate_task_completion() -> Dictionary[String, bool]:
