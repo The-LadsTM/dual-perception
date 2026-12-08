@@ -53,11 +53,10 @@ func _on_dining_anim_animation_finished(anim_name: StringName) -> void:
 	Dialogic.start("photo")
 	pass # Replace with function body.
 
-func on_final_reveal(end):
+func on_final_reveal():
 #	TODO: show all the messiness of the house
 #TODO: start 
-	if end:
+	if SceneManager.good_end:
 		Dialogic.start("good_end")
 	else:
 		Dialogic.start("bad_end")
-	pass

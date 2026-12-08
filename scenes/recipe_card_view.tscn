@@ -102,7 +102,7 @@ horizontal_alignment = 1
 [node name="Body" type="RichTextLabel" parent="Overlay/Margin/Column/Aspect/CardButton/Content/Scroll/Text" unique_id=1764876655]
 layout_mode = 2
 theme_override_colors/default_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/normal_font_size = 56
+theme_override_font_sizes/normal_font_size = 32
 text = "RECIPE LIST HERE
 dgkbmgklbmlkmlkms
 slb slsb gmf g

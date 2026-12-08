@@ -9,6 +9,7 @@ var bowl_array = [];
 var correct_array = []
 var dining_table_set = false
 var ending_reached:= false
+var good_end := true
 
 var bowl_contents: Dictionary[String, int] = {}
 var recipes: Dictionary[String, Dictionary] = { "Yellow Sponge Cake":
@@ -127,13 +128,13 @@ func get_recipe(title):
 		
 		for i in recipe:
 			if i in ["bakingPowder", "vanillaExtract"]:
-				recipe_string = recipe_string + str(recipe[i]) + " teaspoon " + i + "\n"
+				recipe_string = recipe_string + str(recipe[i]) + " teaspoon " + ("s" if recipe[i] > 1 else "") + i + "\n"
 			elif i in ["flour", "sugar", "milkCarton"]:
-				recipe_string = recipe_string + str(recipe[i]) + " cup " + i + "\n"
+				recipe_string = recipe_string + str(recipe[i]) + " cup" + ("s " if recipe[i] > 1 else " ") + i + "\n"
 			elif i == "eggCarton":
 				recipe_string = recipe_string + str(recipe[i]) + " eggs" + "\n"
 			else:
-				recipe_string = recipe_string + str(recipe[i]) + " " + i + "\n"
+				recipe_string = recipe_string + str(recipe[i]) + " stick" + ("s " if recipe[i] > 1 else " ") + i + "\n"
 	return recipe_string
 	
 func check_banners() -> bool:
@@ -174,6 +175,7 @@ func trigger_cutscene_2():
 func on_dialogic_event(arg: String):
 	if arg == "cutscene_2":
 		ending_reached = true;
+		print_debug("ending reached")
 	if arg == "end":
 		get_tree().change_scene_to_file("res://scenes/credits.tscn")
 	
