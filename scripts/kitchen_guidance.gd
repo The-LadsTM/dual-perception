@@ -73,7 +73,7 @@ func _name_for(target: Node3D) -> String:
 	if target is RecipeTin:
 		return "Recipe Tin"
 	if target is StaticSprite or target is ReusableItem:
-		return ITEM_NAMES.get(target.true_item, "")
+		return ITEM_NAMES.get(target.random_item, "")
 	return ""
 
 

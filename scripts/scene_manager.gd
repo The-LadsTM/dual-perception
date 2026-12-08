@@ -57,6 +57,7 @@ signal reveal_final;
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	swap_items()
 	Dialogic.signal_event.connect(on_dialogic_event)
 	#print_debug("swapped")
 	pass # Replace with function body.
@@ -117,6 +118,7 @@ func swap_items():
 			pair_dict[pair] = false
 		else:
 			pair_dict[pair] = true
+	print_debug(pair_dict)
 
 func add_to_bowl(ingredient: String):
 	bowl_array.append(ingredient)
@@ -266,7 +268,7 @@ func start_game():
 	photo_gallery = []
 	bowl_array = [];
 	correct_array = []
-	swap_items()
+	#swap_items()
 	bowl_contents = {}
 	task_results.clear()
 	dining_table_set = false
