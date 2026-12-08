@@ -226,11 +226,11 @@ func run() -> void:
 		var expected := int(bool(mask & 1)) + int(bool(mask & 2)) + int(bool(mask & 4)) >= 2
 		check(SceneManager.all_tasks_finished(), "Incorrect work still counts as finished (combination %d)" % mask)
 		SceneManager._process(0.5)
-		check(cutscene_calls == (1 if expected else 0), "All finished tasks need at least two successes (combination %d)" % mask)
+		check(cutscene_calls == 1 and SceneManager.good_end == expected, "Every finished combination selects its success or failure ending (combination %d)" % mask)
 		check(SceneManager.check_correct() == expected, "Scrapbook uses the same finished-and-successful rule (combination %d)" % mask)
 		SceneManager._process(0.5)
 		SceneManager.check_correct()
-		check(cutscene_calls == (1 if expected else 0), "Polling never duplicates the cutscene (combination %d)" % mask)
+		check(cutscene_calls == 1 and SceneManager.good_end == expected, "Polling never duplicates or changes the selected ending (combination %d)" % mask)
 
 	# Two correct tasks may not bypass an unfinished third activity.
 	cake.recipe_contents = recipe.duplicate()

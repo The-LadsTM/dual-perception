@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bf2snf7r5c402"
 path.s3tc="res://.godot/imported/saltShaker.png-0003fba15cdc3f9a12c12c8494431d5b.s3tc.ctex"
-path.etc2="res://.godot/imported/saltShaker.png-0003fba15cdc3f9a12c12c8494431d5b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/Sprites/saltShaker.png"
-dest_files=["res://.godot/imported/saltShaker.png-0003fba15cdc3f9a12c12c8494431d5b.s3tc.ctex", "res://.godot/imported/saltShaker.png-0003fba15cdc3f9a12c12c8494431d5b.etc2.ctex"]
+dest_files=["res://.godot/imported/saltShaker.png-0003fba15cdc3f9a12c12c8494431d5b.s3tc.ctex"]
 
 [params]
 

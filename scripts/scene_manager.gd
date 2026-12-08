@@ -15,6 +15,7 @@ var _last_debug_results: Dictionary[String, bool] = {}
 var _last_cake_diagnostic: String = ""
 var _task_check_time_left: float = 0.0
 var _completion_cutscene_started: bool = false
+var _last_ending_status: String = ""
 const REQUIRED_TASK_SUCCESSES: int = 2
 
 var bowl_contents: Dictionary[String, int] = {}
@@ -278,6 +279,7 @@ func start_game():
 	_completion_cutscene_started = false
 	ending_reached = false
 	good_end = true
+	_last_ending_status = ""
 	
 func quit_game():
 	cooldown_bar.hide()
@@ -288,23 +290,37 @@ func check_progress():
 func trigger_cutscene_2(results: Dictionary = {}) -> bool:
 	if _completion_cutscene_started or ending_reached:
 		return false
-	if not all_tasks_finished():
-		return false
-	if not has_required_successes(evaluate_tasks() if results.is_empty() else results):
+	var completion := evaluate_task_completion()
+	var unfinished := PackedStringArray()
+	for task in completion:
+		if not completion[task]:
+			unfinished.append("decoration (all banners and balloons attached)" if task == "banners" else task)
+	if not unfinished.is_empty():
+		_report_ending_status("Waiting for unfinished tasks: %s" % ", ".join(unfinished))
 		return false
 	var scene := get_tree().current_scene
 	if scene == null or not scene.has_method("play_cutscene_2"):
 		return false
 	# Do not replace another timeline or interrupt a card close-up.
 	if Dialogic.current_timeline != null or (is_instance_valid(player) and player.is_card_view_open()):
+		_report_ending_status("All tasks finished; waiting for dialogue or card view to close")
 		return false
 	_completion_cutscene_started = true
-	good_end = true
+	# Finished work always reaches an ending. Two or three successes choose
+	# good_end; zero or one success (two or three failures) choose bad_end.
+	good_end = has_required_successes(evaluate_tasks() if results.is_empty() else results)
+	_report_ending_status("Starting %s ending" % ("SUCCESS" if good_end else "FAILURE"))
 	$photobook.hide()
 	if is_instance_valid(player) and player.active_wall != null:
 		player.exit_wall_interaction()
 	scene.play_cutscene_2()
 	return true
+
+
+func _report_ending_status(message: String) -> void:
+	if OS.is_debug_build() and message != _last_ending_status:
+		print("[Ending] %s" % message)
+	_last_ending_status = message
 
 func on_dialogic_event(arg: String):
 	if arg == "cutscene_2":

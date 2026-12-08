@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://obqtks6a82ri"
 path.s3tc="res://.godot/imported/flourScoop_Empty.png-0d5e4e5b465af5f01f7a24fa62c2a192.s3tc.ctex"
-path.etc2="res://.godot/imported/flourScoop_Empty.png-0d5e4e5b465af5f01f7a24fa62c2a192.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/house/Kitchen/Sprites/flourScoop_Empty.png"
-dest_files=["res://.godot/imported/flourScoop_Empty.png-0d5e4e5b465af5f01f7a24fa62c2a192.s3tc.ctex", "res://.godot/imported/flourScoop_Empty.png-0d5e4e5b465af5f01f7a24fa62c2a192.etc2.ctex"]
+dest_files=["res://.godot/imported/flourScoop_Empty.png-0d5e4e5b465af5f01f7a24fa62c2a192.s3tc.ctex"]
 
 [params]
 

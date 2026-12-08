@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://uryuk3xof6rs"
 path.s3tc="res://.godot/imported/glass.png-3e5f54b14128dde126d21962ac6bcf58.s3tc.ctex"
-path.etc2="res://.godot/imported/glass.png-3e5f54b14128dde126d21962ac6bcf58.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/house/Dining Room/Sprites/glass.png"
-dest_files=["res://.godot/imported/glass.png-3e5f54b14128dde126d21962ac6bcf58.s3tc.ctex", "res://.godot/imported/glass.png-3e5f54b14128dde126d21962ac6bcf58.etc2.ctex"]
+dest_files=["res://.godot/imported/glass.png-3e5f54b14128dde126d21962ac6bcf58.s3tc.ctex"]
 
 [params]
 

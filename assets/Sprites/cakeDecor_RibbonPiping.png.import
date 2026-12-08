@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://y6fsfcg02w35"
 path.s3tc="res://.godot/imported/cakeDecor_RibbonPiping.png-6e7684b3352949983b129e5fae0808ad.s3tc.ctex"
-path.etc2="res://.godot/imported/cakeDecor_RibbonPiping.png-6e7684b3352949983b129e5fae0808ad.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/Sprites/cakeDecor_RibbonPiping.png"
-dest_files=["res://.godot/imported/cakeDecor_RibbonPiping.png-6e7684b3352949983b129e5fae0808ad.s3tc.ctex", "res://.godot/imported/cakeDecor_RibbonPiping.png-6e7684b3352949983b129e5fae0808ad.etc2.ctex"]
+dest_files=["res://.godot/imported/cakeDecor_RibbonPiping.png-6e7684b3352949983b129e5fae0808ad.s3tc.ctex"]
 
 [params]
 

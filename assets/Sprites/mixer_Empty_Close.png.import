@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://odouvcuy4b3e"
 path.s3tc="res://.godot/imported/mixer_Empty_Close.png-25602fbb084462c1b04b8588f590cdb5.s3tc.ctex"
-path.etc2="res://.godot/imported/mixer_Empty_Close.png-25602fbb084462c1b04b8588f590cdb5.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/Sprites/mixer_Empty_Close.png"
-dest_files=["res://.godot/imported/mixer_Empty_Close.png-25602fbb084462c1b04b8588f590cdb5.s3tc.ctex", "res://.godot/imported/mixer_Empty_Close.png-25602fbb084462c1b04b8588f590cdb5.etc2.ctex"]
+dest_files=["res://.godot/imported/mixer_Empty_Close.png-25602fbb084462c1b04b8588f590cdb5.s3tc.ctex"]
 
 [params]
 

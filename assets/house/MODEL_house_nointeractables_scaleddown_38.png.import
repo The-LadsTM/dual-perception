@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqo8tm6tg2x55"
 path.s3tc="res://.godot/imported/MODEL_house_nointeractables_scaleddown_38.png-f0fad5e1e99a352d64b04333318fd4d2.s3tc.ctex"
-path.etc2="res://.godot/imported/MODEL_house_nointeractables_scaleddown_38.png-f0fad5e1e99a352d64b04333318fd4d2.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/house/MODEL_house_nointeractables_scaleddown_38.png"
-dest_files=["res://.godot/imported/MODEL_house_nointeractables_scaleddown_38.png-f0fad5e1e99a352d64b04333318fd4d2.s3tc.ctex", "res://.godot/imported/MODEL_house_nointeractables_scaleddown_38.png-f0fad5e1e99a352d64b04333318fd4d2.etc2.ctex"]
+dest_files=["res://.godot/imported/MODEL_house_nointeractables_scaleddown_38.png-f0fad5e1e99a352d64b04333318fd4d2.s3tc.ctex"]
 
 [params]
 

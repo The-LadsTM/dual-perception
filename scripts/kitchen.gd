@@ -1,6 +1,7 @@
 extends BaseScene
 
 @onready var cutscene_player := $cutscene_player
+var _final_reveal_started: bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super()
@@ -54,8 +55,15 @@ func _on_dining_anim_animation_finished(anim_name: StringName) -> void:
 	pass # Replace with function body.
 
 func on_final_reveal():
-#	TODO: show all the messiness of the house
-#TODO: start 
+	if _final_reveal_started:
+		return
+	_final_reveal_started = true
+	# Finish the photo prompt and let its layout leave the tree before loading
+	# the ending. Reusing it while it is closing can hide the new dialogue.
+	await Dialogic.end_timeline(true)
+	await get_tree().process_frame
+	if not is_inside_tree():
+		return
 	if SceneManager.good_end:
 		Dialogic.start("good_end")
 	else:

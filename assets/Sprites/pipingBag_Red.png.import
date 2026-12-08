@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dua7bswq8gwpg"
 path.s3tc="res://.godot/imported/pipingBag_Red.png-933c35422d3376ac06864371ce49dde2.s3tc.ctex"
-path.etc2="res://.godot/imported/pipingBag_Red.png-933c35422d3376ac06864371ce49dde2.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/Sprites/pipingBag_Red.png"
-dest_files=["res://.godot/imported/pipingBag_Red.png-933c35422d3376ac06864371ce49dde2.s3tc.ctex", "res://.godot/imported/pipingBag_Red.png-933c35422d3376ac06864371ce49dde2.etc2.ctex"]
+dest_files=["res://.godot/imported/pipingBag_Red.png-933c35422d3376ac06864371ce49dde2.s3tc.ctex"]
 
 [params]
 

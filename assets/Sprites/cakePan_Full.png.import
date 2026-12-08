@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqogyp6hm2no4"
 path.s3tc="res://.godot/imported/cakePan_Full.png-354fc2af0f097caf534cb76dffc985a0.s3tc.ctex"
-path.etc2="res://.godot/imported/cakePan_Full.png-354fc2af0f097caf534cb76dffc985a0.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/Sprites/cakePan_Full.png"
-dest_files=["res://.godot/imported/cakePan_Full.png-354fc2af0f097caf534cb76dffc985a0.s3tc.ctex", "res://.godot/imported/cakePan_Full.png-354fc2af0f097caf534cb76dffc985a0.etc2.ctex"]
+dest_files=["res://.godot/imported/cakePan_Full.png-354fc2af0f097caf534cb76dffc985a0.s3tc.ctex"]
 
 [params]
 

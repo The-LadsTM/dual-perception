@@ -4,9 +4,8 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dtluy2wroyqdp"
 path.s3tc="res://.godot/imported/MODEL_house_withsprites_33.png-d1f422fed4b21e3f933c5161cdf7eaad.s3tc.ctex"
-path.etc2="res://.godot/imported/MODEL_house_withsprites_33.png-d1f422fed4b21e3f933c5161cdf7eaad.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://assets/house/MODEL_house_withsprites_33.png"
-dest_files=["res://.godot/imported/MODEL_house_withsprites_33.png-d1f422fed4b21e3f933c5161cdf7eaad.s3tc.ctex", "res://.godot/imported/MODEL_house_withsprites_33.png-d1f422fed4b21e3f933c5161cdf7eaad.etc2.ctex"]
+dest_files=["res://.godot/imported/MODEL_house_withsprites_33.png-d1f422fed4b21e3f933c5161cdf7eaad.s3tc.ctex"]
 
 [params]
 
