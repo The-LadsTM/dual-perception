@@ -33,11 +33,12 @@ var sprite_bottom: float
 func _ready() -> void:
 	SceneManager.change_texture.connect(changeTexture)
 	random_item = SceneManager.get_random_item(true_item) if alternate_art_enabled else true_item
-	#print_debug(random_item)
+	print_debug(random_item +" "+ true_item)
 
 	if random_item != true_item:
 		close_false = _closed_texture(random_item)
 		open_false = load("res://assets/Sprites/" + random_item + "_Open.png")
+		
 
 	close_true = _closed_texture(true_item)
 	open_true = load("res://assets/Sprites/" + true_item + "_Open.png")
