@@ -2,3 +2,5 @@ clay: Diane?
 diane: I-I had it ready.
 diane: I checked.
 clay: We've got time.
+[wait time="2.0"]
+[signal arg="end"]

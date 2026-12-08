@@ -657,8 +657,10 @@ func _on_take_photo_timeout() -> void:
 	retake = false
 
 	camera.make_current()
-
-	SceneManager.change_texture.emit(false)
+	if !SceneManager.ending_reached:
+		SceneManager.change_texture.emit(false)
+	else:
+		SceneManager.reveal_final.emit()
 
 
 func get_pour_target() -> ToolSprite:

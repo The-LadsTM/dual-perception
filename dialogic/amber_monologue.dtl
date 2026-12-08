@@ -10,3 +10,5 @@ amber: I liked being at your house, Nonna. I wish I could be there for you more,
 amber: So…I’ve got plenty to tell you tonight. Some of it’s probably just as boring.
 amber: So save me that seat beside you. And when we get there, come sit down with us. We can finish whatever needs to be done together.
 amber: Love you. See you soon.
+[wait time="2.0"]
+[signal arg="end"]

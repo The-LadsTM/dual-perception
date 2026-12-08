@@ -121,10 +121,11 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_3fy06"]
 resource_name = "check_scrapbook"
+length = 7.1666665
 
 [sub_resource type="Animation" id="Animation_f125y"]
 resource_name = "hover_on_job"
-length = 3.8333333
+length = 10.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -132,7 +133,7 @@ tracks/0/path = NodePath("../../kitchen:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 3.69),
+"times": PackedFloat32Array(0, 10),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(-44.491985, 4.0029445, -18.203423), Vector3(-42.798855, 4.0029445, -15.992706)]
@@ -144,7 +145,7 @@ tracks/1/path = NodePath("../../kitchen:rotation")
 tracks/1/interp = 2
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 3.69),
+"times": PackedFloat32Array(0, 10),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(-0.27810177, 1.5833488, -0.003446192), Vector3(-0.27750736, 3.0072024, -0.0034906585)]
@@ -174,7 +175,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_ls4fu"]
 resource_name = "default"
-length = 2.6666667
+length = 10.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -182,7 +183,7 @@ tracks/0/path = NodePath(".:position")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 2.42),
+"times": PackedFloat32Array(0, 10),
 "transitions": PackedFloat32Array(1, 0.29730183),
 "update": 0,
 "values": [Vector3(-37.445896, 4.0029445, -25.16239), Vector3(-34.797062, 4.0029445, -25.16239)]
@@ -211,7 +212,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_psp1i"]
 resource_name = "default"
-length = 2.0
+length = 10.0
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -219,7 +220,7 @@ tracks/0/path = NodePath(".:rotation")
 tracks/0/interp = 2
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 2),
+"times": PackedFloat32Array(0, 10),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [Vector3(0.35370317, -3.1415925, 3.227917e-08), Vector3(-0.6252422, -3.1415925, -1.222713e-07)]
@@ -470,21 +471,23 @@ root_node = NodePath("../MODEL_house_nointeractables_scaleddown/AnimationPlayer"
 libraries/ = SubResource("AnimationLibrary_e7cmp")
 
 [node name="kitchen" type="Camera3D" parent="." unique_id=901764331]
-transform = Transform3D(-0.01206981, 0, 0.99992716, 0, 1, 0, -0.99992716, 0, -0.01206981, -44.792057, 3.1119728, -18.203423)
+transform = Transform3D(-0.012069809, 0, 0.99992716, 0, 1, 0, -0.9999271, 0, -0.01206981, -44.792057, 3.1119728, -18.203423)
 
 [node name="dining" type="Camera3D" parent="." unique_id=1828793765]
 transform = Transform3D(-0.024543364, 0.5404578, -0.84101313, -0.038109895, 0.8401492, 0.5410148, 0.9989721, 0.045329243, -2.3300321e-05, -37.445896, 4.0029445, -25.16239)
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="dining" unique_id=741195854]
+[node name="dining_anim" type="AnimationPlayer" parent="dining" unique_id=741195854]
 libraries/ = SubResource("AnimationLibrary_j1h31")
 
 [node name="banners" type="Camera3D" parent="." unique_id=460690154]
-transform = Transform3D(-1, -2.002186e-08, -1.4164861e-07, 3.0280976e-08, 0.9380964, -0.34637406, 1.3981513e-07, -0.34637406, -0.9380964, -34.061996, 4.0029445, -15.445337)
+transform = Transform3D(-1, -2.0021858e-08, -1.416486e-07, 3.0280976e-08, 0.9380963, -0.34637403, 1.3981513e-07, -0.34637403, -0.9380963, -34.061996, 4.0029445, -15.445337)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="banners" unique_id=171041540]
 libraries/ = SubResource("AnimationLibrary_lxurs")
 
 [connection signal="animation_finished" from="cutscene_player" to="." method="_on_cutscene_player_animation_finished"]
+[connection signal="animation_finished" from="dining/dining_anim" to="." method="_on_dining_anim_animation_finished"]
+[connection signal="animation_finished" from="banners/AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
 
 [editable path="milkCarton"]
 [editable path="salt"]

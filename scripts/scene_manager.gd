@@ -8,6 +8,7 @@ var photo_gallery = []
 var bowl_array = [];
 var correct_array = []
 var dining_table_set = false
+var ending_reached:= false
 
 var bowl_contents: Dictionary[String, int] = {}
 var recipes: Dictionary[String, Dictionary] = { "Yellow Sponge Cake":
@@ -35,10 +36,12 @@ var pair_dict = {
 	}
 
 signal change_texture;
+signal reveal_final;
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	start_game()
+	Dialogic.signal_event.connect(on_dialogic_event)
 	#print_debug("swapped")
 	pass # Replace with function body.
 
@@ -123,8 +126,14 @@ func get_recipe(title):
 		var recipe = recipes[title]
 		
 		for i in recipe:
-			recipe_string = recipe_string + str(recipe[i]) + " teaspoon " + i + "\n"
-			
+			if i in ["bakingPowder", "vanillaExtract"]:
+				recipe_string = recipe_string + str(recipe[i]) + " teaspoon " + i + "\n"
+			elif i in ["flour", "sugar", "milkCarton"]:
+				recipe_string = recipe_string + str(recipe[i]) + " cup " + i + "\n"
+			elif i == "eggCarton":
+				recipe_string = recipe_string + str(recipe[i]) + " eggs" + "\n"
+			else:
+				recipe_string = recipe_string + str(recipe[i]) + " " + i + "\n"
 	return recipe_string
 	
 func check_banners() -> bool:
@@ -161,3 +170,10 @@ func check_progress():
 	
 func trigger_cutscene_2():
 	get_tree().current_scene.play_cutscene_2()
+
+func on_dialogic_event(arg: String):
+	if arg == "cutscene_2":
+		ending_reached = true;
+	if arg == "end":
+		get_tree().change_scene_to_file("res://scenes/credits.tscn")
+	
