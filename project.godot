@@ -13,7 +13,7 @@ config_version=5
 config/name="Dual Perception"
 run/main_scene="uid://okh5vssvytux"
 config/features=PackedStringArray("4.7", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://mne3qk7djab7"
 
 [autoload]
 
@@ -79,7 +79,7 @@ layout/default_style="Default"
 [display]
 
 window/size/borderless=true
-window/stretch/mode="canvas_items"
+window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 
 [editor_plugins]
