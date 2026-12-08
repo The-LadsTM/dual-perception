@@ -1,6 +1,6 @@
 extends Node
 
-# Integration test for the dining-table setting task: seven cabinet trips, five of each piece.
+# Integration test for the dining-table setting task: nine cabinet trips, four of each piece.
 
 var failures: int = 0
 
@@ -51,7 +51,7 @@ func run() -> void:
 	var table := setting.get_node("DiningTable") as DiningTable
 	var cabinet := setting.get_node("ChinaCabinet") as ChinaCabinet
 
-	check(table.slots.size() == 5, "Table has five place-setting markers (got %d)" % table.slots.size())
+	check(table.slots.size() == 4, "Table has four place-setting markers (got %d)" % table.slots.size())
 	for slot in table.slots:
 		check(slot.get_child_count() == 0, "Marker %s is invisible (no visuals)" % slot.name)
 
@@ -74,12 +74,12 @@ func run() -> void:
 		check(is_instance_valid(stack), "One click on the cabinet takes a stack of %ss" % kind)
 		if not is_instance_valid(stack):
 			break
-		check(stack.kind == kind and stack.items.size() == 5, "Stack holds five %ss (got %s x%d)" % [kind, stack.kind, stack.items.size()])
+		check(stack.kind == kind and stack.items.size() == 4, "Stack holds four %ss (got %s x%d)" % [kind, stack.kind, stack.items.size()])
 		check(stack.get_parent() == player.hand_socket, "Stack is held in the shared hand socket")
 		# Clicking the cabinet again while holding does nothing.
 		aim(player, cabinet.global_position, cabinet_view)
 		click(player)
-		check(interaction.held_stack == stack and stack.items.size() == 5, "Holding a stack blocks another cabinet draw")
+		check(interaction.held_stack == stack and stack.items.size() == 4, "Holding a stack blocks another cabinet draw")
 		var kind_index := TableSettingItem.KIND_ORDER.find(kind)
 		if kind_index < TableSettingItem.KIND_ORDER.size() - 1:
 			check(not cabinet.can_take(), "Next layer stays locked until every %s is placed" % kind)
@@ -89,10 +89,19 @@ func run() -> void:
 		interaction._physics_process(1.0 / 60.0)
 		check(interaction.target_slot == null, "Table centre is not near any marker")
 		click(player)
-		check(stack.items.size() == 5, "Clicking away from markers places nothing")
+		check(stack.items.size() == 4, "Clicking away from markers places nothing")
 
 		var order := table.slots.duplicate()
 		order.reverse()
+		if kind == "placecard":
+			order.clear()
+			var cards := stack.items.duplicate()
+			cards.reverse()
+			for card in cards:
+				for slot in table.slots:
+					if slot.expected_guest == card.variant:
+						order.append(slot)
+						break
 		for slot in order:
 			var item: TableSettingItem = stack.top()
 			var spot: Vector3 = slot.global_transform * TableSettingItem.offset_for(kind)
@@ -112,8 +121,8 @@ func run() -> void:
 			settle(interaction, 2)
 			check(interaction.target_slot != slot, "Filled %s no longer targeted for %s" % [slot.name, kind])
 		await get_tree().create_timer(0.2).timeout
-		check(not is_instance_valid(interaction.held_stack), "Hands are empty after setting all five %ss" % kind)
-		check(table.is_kind_complete(kind), "All five %ss are on the table" % kind)
+		check(not is_instance_valid(interaction.held_stack), "Hands are empty after setting all four %ss" % kind)
+		check(table.is_kind_complete(kind), "All four %ss are on the table" % kind)
 		for slot in table.slots:
 			var item: TableSettingItem = slot.layers.get(kind)
 			var rest_gap: float = item.global_position.distance_to(slot.global_transform * item.layer_transform().origin)
@@ -142,13 +151,13 @@ func run() -> void:
 		check(local.call("placecard").z < 0 and absf(local.call("placecard").x) < 0.01, "Card sits in front of the plate at %s" % slot.name)
 		check(local.call("placecard").y > local.call("placecardStand").y, "Card rests on top of its stand")
 		# Name side faces out toward the diner's chair (+Z) and leans back a little.
-		var front_normal: Vector3 = slot.global_basis.inverse() * card.sprite.global_basis.z.normalized()
+		var front_normal: Vector3 = (slot.global_basis.inverse() * card.sprite.global_basis.z).normalized()
 		check(front_normal.z > 0.9 and front_normal.y > 0.1, "Name faces outward, tilted up, at %s (%s)" % [slot.name, front_normal])
-		var back_normal: Vector3 = slot.global_basis.inverse() * card.back_sprite.global_basis.z.normalized()
+		var back_normal: Vector3 = (slot.global_basis.inverse() * card.back_sprite.global_basis.z).normalized()
 		check(back_normal.z < -0.9, "Blank back faces the table centre at %s" % slot.name)
 		names.append(card.variant)
 	names.sort()
-	check(names == ["Amber", "Clay", "Diane", "Lindsey", "Mary"], "One card for each guest (got %s)" % [names])
+	check(names == ["Amber", "Clay", "Diane", "Lindsey"], "One card for each guest (got %s)" % [names])
 	check(completed[0] == 1, "Table completion fires once")
 
 	# Once every card is out, clicking one shows that guest's name card on screen.

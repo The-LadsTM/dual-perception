@@ -5,6 +5,7 @@ const OUTLINE_SHADER: Shader = preload("res://shaders/reusable_outline.gdshader"
 @onready var timer: Timer = $Timer
 var item: String
 var ingredient: String
+var recipe_contents: Dictionary = {}
 var held_position: Vector3 = Vector3.ZERO
 var pour_angle: float = 0.0
 var move_distance: float = 0.0

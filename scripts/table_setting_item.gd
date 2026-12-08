@@ -36,7 +36,7 @@ const KINDS: Dictionary = {
 	"placecard": {
 		"texture": "placecard_%s.png",
 		"back": "placecard.png",
-		"variants": ["Mary", "Lindsey", "Diane", "Clay", "Amber"],
+		"variants": ["Lindsey", "Diane", "Clay", "Amber"],
 		"offset": Vector3(0, 0.185, -0.415),
 		"tilt": 12.0,
 		"priority": 4,

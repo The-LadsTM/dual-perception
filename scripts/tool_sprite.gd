@@ -25,6 +25,7 @@ var hovered
 var full: int = 0
 var close: bool = true
 var baked: bool = false
+var baking_contents: Dictionary = {}
 var on: bool = false
 
 @onready var sprite: AnimatedSprite3D = $AnimatedSprite3D
@@ -194,6 +195,7 @@ func get_bowl():
 			if baked:
 				bowl_child.item = "cakePan_Baked"
 				bowl_child.sprite.animation = "cakePan_Baked"
+				bowl_child.recipe_contents = baking_contents.duplicate()
 			else:
 				bowl_child.item = "cakePan_Full"
 				bowl_child.sprite.animation = "cakePan_Full"
@@ -216,6 +218,8 @@ func empty():
 	full = 0
 
 func start_oven():
+	baking_contents = SceneManager.bowl_contents.duplicate()
+	baked = false
 	timer.start()
 	on = true;
 	if countdown != null:

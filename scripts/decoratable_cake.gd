@@ -27,28 +27,35 @@ func set_hovered(active: bool) -> void:
 var frosted: bool = false
 var top_frosted: bool = false
 var ribbon_piped: bool = false
+var baked: bool = false
+var recipe_contents: Dictionary = {}
 
 
-func decorate(bag: String) -> void:
+func is_complete() -> bool:
+	return baked and frosted and top_frosted and ribbon_piped
+
+
+func decorate(bag: String, contents: Dictionary = {}) -> void:
 	
 	match bag:
 		"pipingBag_White":
-			if !base.visible:
+			if not baked:
 				return
 			frosted = true
-			base.texture = preload("res://assets/Sprites/cake_Frosted.png")
-			base.render_priority = 0
-			highlight_material.set_shader_parameter("sprite_texture", base.texture)
 		"pipingBag_Pink":
-			if !base.visible:
+			if not baked:
 				return
 			top_frosted = true
 		"pipingBag_Red":
-			if !base.visible:
+			if not baked:
 				return
 			ribbon_piped = true
 		"cakePan_Baked":
-			base.visible = true
+			baked = true
+			recipe_contents = contents.duplicate()
+			frosted = false
+			top_frosted = false
+			ribbon_piped = false
 	_update_animation()
 
 
@@ -66,21 +73,13 @@ func changeTexture(args):
 	
 
 func _update_animation():
-	if reveal:
-		var correct = SceneManager.check_correct()
-		if frosted:
-			if !correct:
-				base.visible = false
-				bottom.visible = false
-				top.visible = false
-				ribbon.visible = false
-				real.visible = true
-	else:
-		if ribbon_piped:
-			ribbon.visible = true
-		if frosted:
-			base.visible = true
-			bottom.visible = true
-		if top_frosted:
-			top.visible = true
-		real.visible = false
+	# Revealing the cake is a visual check, not a submission of all three tasks.
+	var show_real: bool = reveal and baked and frosted and not SceneManager.recipe_matches(recipe_contents)
+	base.visible = baked and not show_real
+	bottom.visible = baked and frosted and not show_real
+	top.visible = baked and top_frosted and not show_real
+	ribbon.visible = baked and ribbon_piped and not show_real
+	real.visible = show_real
+	base.texture = preload("res://assets/Sprites/cake_Frosted.png") if frosted else preload("res://assets/Sprites/cake_Stacked.png")
+	base.render_priority = 0 if frosted else 1
+	highlight_material.set_shader_parameter("sprite_texture", base.texture)

@@ -8,10 +8,15 @@ signal completed
 @export var look_yaw_limit_degrees: float = 60.0
 @export var look_pitch_limit_degrees: float = 40.0
 @export var balloon_target_count: int = 10
+@export_range(40.0, 90.0) var focus_fov: float = 60.0
 
 var slots: Array[DecorationSlot] = []
 var placed_count: int = 0
 var attached_balloons: Array[PartyBalloon] = []
+
+
+func get_focus_target() -> Vector3:
+	return ($HappyString.global_position + $BirthdayString.global_position) * 0.5
 
 func _ready() -> void:
 	super()
@@ -42,7 +47,7 @@ func try_place(item: DecorationItem, hit_position: Vector3) -> bool:
 		return false
 	placed_count += 1
 	decoration_placed.emit(item)
-	if placed_count == slots.size() + balloon_target_count:
+	if check_completion():
 		completed.emit()
 	return true
 
@@ -68,9 +73,18 @@ func try_place_balloon(balloon: PartyBalloon, hit_position: Vector3) -> bool:
 	attached_balloons.append(balloon)
 	placed_count += 1
 	decoration_placed.emit(balloon)
-	if placed_count == slots.size() + balloon_target_count:
-		completed.emit()
 	return true
+
+
+func check_completion() -> bool:
+	var phrase := ""
+	for slot in slots:
+		if slot.kind != "banner":
+			continue
+		if not is_instance_valid(slot.occupant) or not slot.occupant.placed or slot.occupant.kind != "banner":
+			return false
+		phrase += slot.occupant.item_id
+	return phrase == "HAPPYBIRTHDAY"
 
 
 func take_banner_at(hit_position: Vector3) -> DecorationItem:

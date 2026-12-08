@@ -3,6 +3,8 @@ extends Marker3D
 
 # One place setting on the dining table. Invisible; the marker's +Z points toward the diner.
 
+@export var expected_guest: String = ""
+
 var layers: Dictionary = {}
 
 

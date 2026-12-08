@@ -19,7 +19,8 @@ func _ready() -> void:
 	tape.name = "CrossedTape"
 	add_child(tape)
 	# Tape stays on the wall; each banner marker gets a stable handmade variation.
-	tape.position.z = 0.112 - position.z
+	# Stay just behind the pennant even when a row follows a different wall depth.
+	tape.position.z = -0.028
 	tape.rotation.z = -rotation.z + tape_random.randf_range(-0.1, 0.1)
 	for angle in [-45.0, 45.0]:
 		var strip := MeshInstance3D.new()

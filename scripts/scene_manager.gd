@@ -8,6 +8,9 @@ var photo_gallery = []
 var bowl_array = [];
 var correct_array = []
 var dining_table_set = false
+var task_results: Dictionary[String, bool] = {}
+var _last_debug_results: Dictionary[String, bool] = {}
+var _task_debug_time_left: float = 0.0
 
 var bowl_contents: Dictionary[String, int] = {}
 var recipes: Dictionary[String, Dictionary] = { "Yellow Sponge Cake":
@@ -48,6 +51,13 @@ func _process(delta: float) -> void:
 	cooldown_bar.value = 10 - $CameraCooldown.time_left
 	if photo_gallery.size() > 0:
 		photo.texture = ImageTexture.create_from_image(photo_gallery[photo_gallery.size()-1])
+	if OS.is_debug_build():
+		_task_debug_time_left -= delta
+		if _task_debug_time_left <= 0.0:
+			_task_debug_time_left = 0.5
+			var scene := get_tree().current_scene
+			if scene != null and scene.has_node("DecorationCake") and scene.has_node("DecorationStation/DecorationWall") and scene.has_node("DiningTableSetting/DiningTable"):
+				print_task_results(false)
 
 #func change_scene(from, to_scene_name: String):
 	
@@ -99,23 +109,54 @@ func add_to_bowl(ingredient: String):
 		bowl_contents.set(ingredient, 1)
 	print_debug(bowl_contents)
 
-func check_correct():
-	var banners_checked = check_banners()
-	var cake_checked = check_cake()
-	var table_checked = check_table()
-	if banners_checked and cake_checked and table_checked:
-		trigger_cutscene_2();
-	
-func check_cake() -> bool:
-	for i in recipes["Yellow Sponge Cake"]:
-		if !bowl_contents.has(i) or !(bowl_contents[i] == recipes["Yellow Sponge Cake"][i]):
+func evaluate_tasks() -> Dictionary[String, bool]:
+	task_results = {
+		"cake": check_cake(),
+		"banners": check_banners(),
+		"table": check_table(),
+	}
+	dining_table_set = task_results["table"]
+	return task_results.duplicate()
+
+
+func check_correct() -> bool:
+	var results := print_task_results()
+	return results["cake"] and results["banners"] and results["table"]
+
+
+func print_task_results(force: bool = true) -> Dictionary[String, bool]:
+	var results := evaluate_tasks()
+	var labels := {"cake": "Cake", "banners": "Banner", "table": "Table Setting"}
+	for task in results:
+		if force or not _last_debug_results.has(task) or _last_debug_results[task] != results[task]:
+			print("[Minigame] %s: %s" % [labels[task], "SUCCESS" if results[task] else "FAIL"])
+	_last_debug_results.assign(results)
+	return results
+
+
+func recipe_matches(contents: Dictionary) -> bool:
+	var recipe: Dictionary = recipes["Yellow Sponge Cake"]
+	# Counts, not insertion order; extra or substituted ingredients also fail.
+	if contents.size() != recipe.size():
+		return false
+	for ingredient in recipe:
+		if contents.get(ingredient, 0) != recipe[ingredient]:
 			return false
-	#TODO: check if the cake was baked, if not return false
 	return true
 	
-func check_table():
-	var dining_table = get_tree().current_scene.get_node("DiningTableSetting/DiningTable")
-	return dining_table.check_completion()
+func check_cake() -> bool:
+	var scene := get_tree().current_scene
+	if scene == null:
+		return false
+	var cake := scene.get_node_or_null("DecorationCake") as DecoratableCake
+	return cake != null and cake.is_complete() and recipe_matches(cake.recipe_contents)
+
+func check_table() -> bool:
+	var scene := get_tree().current_scene
+	if scene == null:
+		return false
+	var dining_table := scene.get_node_or_null("DiningTableSetting/DiningTable") as DiningTable
+	return dining_table != null and dining_table.check_completion()
 	
 func get_recipe(title):
 	var recipe_string = ""
@@ -128,13 +169,11 @@ func get_recipe(title):
 	return recipe_string
 	
 func check_banners() -> bool:
-	var phrase = ""
-	var wall = get_tree().current_scene.get_node("DecorationStation/DecorationWall")
-	for s in wall.slots:
-		if s.occupant:
-			phrase += s.occupant.item_id
-	print_debug(phrase)
-	return phrase == "HAPPYBIRTHDAY"
+	var scene := get_tree().current_scene
+	if scene == null:
+		return false
+	var wall := scene.get_node_or_null("DecorationStation/DecorationWall") as DecorationWall
+	return wall != null and wall.check_completion()
 	
 func check_banners_progress() -> bool:
 	var phrase = ""
@@ -152,6 +191,10 @@ func start_game():
 	correct_array = []
 	swap_items()
 	bowl_contents = {}
+	task_results.clear()
+	dining_table_set = false
+	_last_debug_results.clear()
+	_task_debug_time_left = 0.0
 	
 func quit_game():
 	cooldown_bar.hide()
