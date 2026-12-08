@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://gp10pojmsc4n"
 path.s3tc="res://.godot/imported/oven_Closed.png-6831c0a12ff3520d079819033135d322.s3tc.ctex"
+path.etc2="res://.godot/imported/oven_Closed.png-6831c0a12ff3520d079819033135d322.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/house/Textures/oven_Closed.png"
-dest_files=["res://.godot/imported/oven_Closed.png-6831c0a12ff3520d079819033135d322.s3tc.ctex"]
+dest_files=["res://.godot/imported/oven_Closed.png-6831c0a12ff3520d079819033135d322.s3tc.ctex", "res://.godot/imported/oven_Closed.png-6831c0a12ff3520d079819033135d322.etc2.ctex"]
 
 [params]
 

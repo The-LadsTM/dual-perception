@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://x7e2fnw1ucfj" path="res://assets/ui/Camera UI/scrapbook_Open.png" id="1_me7jb"]
 [ext_resource type="Texture2D" uid="uid://dy78x8swoq7ec" path="res://assets/Sprites/pennon_P.png" id="3_5m4y0"]
 [ext_resource type="Texture2D" uid="uid://n0peh502jyn3" path="res://assets/Sprites/pennon_R.png" id="4_l0p3e"]
+[ext_resource type="AudioStream" uid="uid://6voans1wkdlq" path="res://assets/Audio/page_flip.wav" id="5_l0p3e"]
 
 [node name="photobook" type="Node2D" unique_id=41566265]
 script = ExtResource("1_ltvwf")
@@ -90,6 +91,9 @@ offset_top = 249.0
 offset_right = 1102.0
 offset_bottom = 356.0
 texture_normal = ExtResource("4_l0p3e")
+
+[node name="flip_sound" type="AudioStreamPlayer2D" parent="." unique_id=242186677]
+stream = ExtResource("5_l0p3e")
 
 [connection signal="pressed" from="left" to="." method="_on_left_pressed"]
 [connection signal="pressed" from="right" to="." method="_on_right_pressed"]

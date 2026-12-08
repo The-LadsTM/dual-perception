@@ -116,7 +116,7 @@ func generate_consumable():
 	if Consumable:
 		var new_item = Consumable.instantiate()
 		add_child(new_item)
-		new_item.ingredient = true_item
+		new_item.ingredient = random_item
 		match true_item:
 			"butter":
 				new_item.item = "butter"

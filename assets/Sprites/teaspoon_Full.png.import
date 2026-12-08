@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://c01mrkx7mts46"
 path.s3tc="res://.godot/imported/teaspoon_Full.png-aafd116b9e765cbd42e199c10bb68fe2.s3tc.ctex"
+path.etc2="res://.godot/imported/teaspoon_Full.png-aafd116b9e765cbd42e199c10bb68fe2.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/Sprites/teaspoon_Full.png"
-dest_files=["res://.godot/imported/teaspoon_Full.png-aafd116b9e765cbd42e199c10bb68fe2.s3tc.ctex"]
+dest_files=["res://.godot/imported/teaspoon_Full.png-aafd116b9e765cbd42e199c10bb68fe2.s3tc.ctex", "res://.godot/imported/teaspoon_Full.png-aafd116b9e765cbd42e199c10bb68fe2.etc2.ctex"]
 
 [params]
 
