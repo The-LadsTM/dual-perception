@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://kkxrgtsras61"
 path.s3tc="res://.godot/imported/flour_Closed.png-4d82f2e727d85066ea2a981d8168b745.s3tc.ctex"
+path.etc2="res://.godot/imported/flour_Closed.png-4d82f2e727d85066ea2a981d8168b745.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/Sprites/flour_Closed.png"
-dest_files=["res://.godot/imported/flour_Closed.png-4d82f2e727d85066ea2a981d8168b745.s3tc.ctex"]
+dest_files=["res://.godot/imported/flour_Closed.png-4d82f2e727d85066ea2a981d8168b745.s3tc.ctex", "res://.godot/imported/flour_Closed.png-4d82f2e727d85066ea2a981d8168b745.etc2.ctex"]
 
 [params]
 

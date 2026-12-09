@@ -43,6 +43,7 @@ func _on_cutscene_player_animation_finished(anim_name: StringName) -> void:
 		SceneManager.get_node("photobook").hide()
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		$kitchen.make_current()
+		SceneManager.get_node("photobook").hide()
 		cutscene_player.play("hover_on_job")
 		Dialogic.start("cutscene_2", "family_arrives")
 	if anim_name == "hover_on_job":

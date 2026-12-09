@@ -15,18 +15,19 @@ offset_bottom = 704.0
 color = Color(0, 0, 0, 1)
 
 [node name="CsEnd" type="Sprite2D" parent="." unique_id=369554718]
-position = Vector2(756, 390)
-scale = Vector2(0.3367513, 0.3367513)
+position = Vector2(739.4166, 369.3125)
+scale = Vector2(0.36368814, 0.36368814)
 texture = ExtResource("2_8gwij")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1072681584]
 offset_left = 87.0
-offset_top = 90.0
+offset_top = 140.0
 offset_right = 424.0
 offset_bottom = 502.0
 theme_override_fonts/normal_font = ExtResource("3_mah5v")
 theme_override_font_sizes/normal_font_size = 24
-text = "Created for Project Studio 6650
+text = "Andrew Phelps - Project Studio
+Fall 2026
 
 Haley Elise
 Arnav Bhattacharjee

@@ -339,4 +339,6 @@ func on_dialogic_event(arg: String):
 	if arg == "end":
 		quit_game()
 		get_tree().change_scene_to_file("res://scenes/credits.tscn")
+	if arg == "flip_page":
+		$photobook.next_page()
 	

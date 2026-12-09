@@ -30,6 +30,7 @@ var baked: bool = false
 var baking_contents: Dictionary = {}
 var recipe_contents: Dictionary = {}
 var on: bool = false
+var audio: AudioStreamPlayer3D
 
 @onready var sprite: AnimatedSprite3D = $AnimatedSprite3D
 
@@ -65,6 +66,12 @@ func _create_countdown() -> void:
 	countdown.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	countdown.hide()
 	add_child(countdown)
+	
+	audio = AudioStreamPlayer3D.new()
+	add_child(audio)
+	audio.name = "oven_audio"
+	audio.stream = load("res://assets/Audio/oven.mp3")
+	#audio.play()
 
 
 func _process(_delta: float) -> void:
@@ -244,6 +251,7 @@ func start_oven(contents: Variant = null):
 	baking_contents = (SceneManager.bowl_contents if contents == null else contents).duplicate()
 	baked = false
 	timer.start()
+	audio.play()
 	on = true;
 	if countdown != null:
 		countdown_material.set_shader_parameter("remaining", 1.0)

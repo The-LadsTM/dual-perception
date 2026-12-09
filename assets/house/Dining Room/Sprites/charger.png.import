@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bg47xhl0xdgo2"
 path.s3tc="res://.godot/imported/charger.png-1946915de527f03f331e0bd88a13c31e.s3tc.ctex"
+path.etc2="res://.godot/imported/charger.png-1946915de527f03f331e0bd88a13c31e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/house/Dining Room/Sprites/charger.png"
-dest_files=["res://.godot/imported/charger.png-1946915de527f03f331e0bd88a13c31e.s3tc.ctex"]
+dest_files=["res://.godot/imported/charger.png-1946915de527f03f331e0bd88a13c31e.s3tc.ctex", "res://.godot/imported/charger.png-1946915de527f03f331e0bd88a13c31e.etc2.ctex"]
 
 [params]
 

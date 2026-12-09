@@ -4,15 +4,16 @@ importer="2d_array_texture"
 type="CompressedTexture2DArray"
 uid="uid://d1oadg72pga8r"
 path.bptc="res://.godot/imported/test.exr-96151f3fd9bf2dd4d110d0f5808f07ad.bptc.ctexarray"
+path.astc="res://.godot/imported/test.exr-96151f3fd9bf2dd4d110d0f5808f07ad.astc.ctexarray"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://scenes/test.exr"
-dest_files=["res://.godot/imported/test.exr-96151f3fd9bf2dd4d110d0f5808f07ad.bptc.ctexarray"]
+dest_files=["res://.godot/imported/test.exr-96151f3fd9bf2dd4d110d0f5808f07ad.bptc.ctexarray", "res://.godot/imported/test.exr-96151f3fd9bf2dd4d110d0f5808f07ad.astc.ctexarray"]
 
 [params]
 

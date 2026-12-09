@@ -32,6 +32,7 @@ func toggle_book_visible():
 		if SceneManager.all_tasks_finished() and Dialogic.current_timeline == null and (not is_instance_valid(SceneManager.player) or not SceneManager.player.is_card_view_open()):
 			_submit_after_opening(_open_generation)
 		
+		
 	else:
 		visible = false
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -85,9 +86,14 @@ func _input(event: InputEvent) -> void:
 
 func _on_left_pressed() -> void:
 	current_page -= 1 if current_page > 0 else 0
+	$flip_sound.play()
 	update_page()
 
 
 func _on_right_pressed() -> void:
+	next_page()
+
+func next_page() -> void:
+	$flip_sound.play()
 	current_page += 1 if current_page < page_count else 0
 	update_page()
