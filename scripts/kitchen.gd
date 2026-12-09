@@ -35,6 +35,7 @@ func play_cutscene_2():
 func _on_cutscene_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "check_scrapbook":
 		$kitchen.make_current()
+		SceneManager.get_node("photobook").hide()
 		cutscene_player.play("hover_on_job")
 		Dialogic.start("cutscene_2", "family_arrives")
 	if anim_name == "hover_on_job":

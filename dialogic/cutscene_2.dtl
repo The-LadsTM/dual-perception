@@ -1,5 +1,6 @@
 label scrapbook
 diane: I...where did I get that many candles?
+[signal arg="flip_page"]
 *knocking*
 [wait time="1.5"]
 [end_timeline]

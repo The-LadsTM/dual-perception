@@ -310,11 +310,8 @@ func trigger_cutscene_2(results: Dictionary = {}) -> bool:
 		_report_ending_status("All tasks finished; waiting for dialogue or card view to close")
 		return false
 	_completion_cutscene_started = true
-	# Finished work always reaches an ending. Two or three successes choose
-	# good_end; zero or one success (two or three failures) choose bad_end.
-	good_end = has_required_successes(evaluate_tasks() if results.is_empty() else results)
-	_report_ending_status("Starting %s ending" % ("SUCCESS" if good_end else "FAILURE"))
-	$photobook.hide()
+	good_end = true
+	#$photobook.hide()
 	if is_instance_valid(player) and player.active_wall != null:
 		player.exit_wall_interaction()
 	scene.play_cutscene_2()
@@ -333,4 +330,6 @@ func on_dialogic_event(arg: String):
 	if arg == "end":
 		quit_game()
 		get_tree().change_scene_to_file("res://scenes/credits.tscn")
+	if arg == "flip_page":
+		$photobook.next_page()
 	
