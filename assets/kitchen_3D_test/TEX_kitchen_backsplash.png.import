@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://uo0dcr0g5b6e"
 path.s3tc="res://.godot/imported/TEX_kitchen_backsplash.png-05b3dc79285ce7d7bc07137b285d8f07.s3tc.ctex"
+path.etc2="res://.godot/imported/TEX_kitchen_backsplash.png-05b3dc79285ce7d7bc07137b285d8f07.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/kitchen_3D_test/TEX_kitchen_backsplash.png"
-dest_files=["res://.godot/imported/TEX_kitchen_backsplash.png-05b3dc79285ce7d7bc07137b285d8f07.s3tc.ctex"]
+dest_files=["res://.godot/imported/TEX_kitchen_backsplash.png-05b3dc79285ce7d7bc07137b285d8f07.s3tc.ctex", "res://.godot/imported/TEX_kitchen_backsplash.png-05b3dc79285ce7d7bc07137b285d8f07.etc2.ctex"]
 
 [params]
 

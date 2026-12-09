@@ -79,7 +79,6 @@ layout/default_style="Default"
 
 [display]
 
-window/size/borderless=true
 window/stretch/mode="viewport"
 window/stretch/aspect="expand"
 
@@ -172,4 +171,5 @@ test={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+textures/vram_compression/import_etc2_astc=true
 occlusion_culling/use_occlusion_culling=true

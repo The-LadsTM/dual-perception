@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://bcp1aaasinux3"
 path.s3tc="res://.godot/imported/bannerString_Happy.png-4e00e9d6b23ade53409210932808dcba.s3tc.ctex"
+path.etc2="res://.godot/imported/bannerString_Happy.png-4e00e9d6b23ade53409210932808dcba.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/Sprites/bannerString_Happy.png"
-dest_files=["res://.godot/imported/bannerString_Happy.png-4e00e9d6b23ade53409210932808dcba.s3tc.ctex"]
+dest_files=["res://.godot/imported/bannerString_Happy.png-4e00e9d6b23ade53409210932808dcba.s3tc.ctex", "res://.godot/imported/bannerString_Happy.png-4e00e9d6b23ade53409210932808dcba.etc2.ctex"]
 
 [params]
 

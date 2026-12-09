@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dmsung7uwcbqr"
 path.s3tc="res://.godot/imported/bowl_Empty.png-5147f333c5cf394a4bfbe9a1398697f1.s3tc.ctex"
+path.etc2="res://.godot/imported/bowl_Empty.png-5147f333c5cf394a4bfbe9a1398697f1.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/Sprites/bowl_Empty.png"
-dest_files=["res://.godot/imported/bowl_Empty.png-5147f333c5cf394a4bfbe9a1398697f1.s3tc.ctex"]
+dest_files=["res://.godot/imported/bowl_Empty.png-5147f333c5cf394a4bfbe9a1398697f1.s3tc.ctex", "res://.godot/imported/bowl_Empty.png-5147f333c5cf394a4bfbe9a1398697f1.etc2.ctex"]
 
 [params]
 
