@@ -18,6 +18,7 @@ var highlight_material: ShaderMaterial
 var countdown: MeshInstance3D
 var countdown_material: ShaderMaterial
 var bowl_taken = false
+var bowl_taken_once: bool = false
 @export var objectName: String
 var bowl: PackedScene = preload("res://prefabs/consumable.tscn")
 const HALF = 2;
@@ -194,6 +195,7 @@ func get_bowl():
 	var bowl_child = bowl.instantiate()
 	add_child(bowl_child)
 	if objectName == "mixer":
+		bowl_taken_once = true
 		bowl_child.recipe_contents = SceneManager.bowl_contents.duplicate()
 		if full > HALF:
 			bowl_child.item = "mixerBowl_Full"

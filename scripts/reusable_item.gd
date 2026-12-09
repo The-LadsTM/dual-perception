@@ -110,7 +110,7 @@ func _fit_collision_to_sprite() -> void:
 	)
 	collision_shape.shape = shape
 	collision_shape.transform = Transform3D(
-		Basis.IDENTITY, sprite.position
+		Basis.IDENTITY, hover_float.rest_positions[0]
 	)
 
 
@@ -169,37 +169,16 @@ func changeTexture(args):
 	change_animation()
 
 func change_animation():
-	hover_float = HOVER_FLOAT.new()
-	add_child(hover_float)
-	hover_float.configure([sprite])
-
-	home_parent = get_parent()
-	home_transform = global_transform
-
-	original_collision_layer = collision_layer
-	original_collision_mask = collision_mask
-	
+	# Camera reveal only changes appearance. While held, the current parent is
+	# the hand and collisions are disabled; neither is the item's return state.
 	if reveal:
 		sprite.texture = load("res://assets/Sprites/" + true_item  + ".png")
 	else:
 		sprite.texture = load("res://assets/Sprites/" + random_item  + ".png")
 
 	var mat := sprite.material_override as ShaderMaterial
-	if mat != null:
-		mat = mat.duplicate() as ShaderMaterial
-	else:
-		mat = ShaderMaterial.new()
-	mat.shader = OUTLINE_SHADER
-	sprite.material_override = mat
 	mat.set_shader_parameter("sprite_texture", sprite.texture)
-	mat.set_shader_parameter("is_hovered", false)
-	pour_angle = deg_to_rad(90.0) if is_piping_bag() else 0.0
-	mat.set_shader_parameter("pour_angle", pour_angle)
-	sprite.extra_cull_margin = 0.05
 	_fit_collision_to_sprite()
-	
-	
-	
-	
+
 	if true_item == "saltShaker":
 		print_debug("texture chagned", sprite.texture)

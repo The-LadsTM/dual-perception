@@ -1,5 +1,7 @@
 extends Node
 
+signal name_cards_taken
+
 # Player-side dispatcher for the dining-table setting task: take a stack from the
 # china cabinet, then aim at the table to float the top item onto the nearest
 # free place setting and click to set it down.
@@ -85,6 +87,8 @@ func handle_input(event: InputEvent) -> bool:
 	held_stack = cabinet.take_stack()
 	if is_holding():
 		held_stack.hold(player.hand_socket)
+		if held_stack.kind == "placecard":
+			name_cards_taken.emit()
 	return true
 
 

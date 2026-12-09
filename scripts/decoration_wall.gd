@@ -104,9 +104,9 @@ func check_completion() -> bool:
 	for slot in slots:
 		if slot.kind != "banner":
 			continue
-		# Judge the letters the player can read, never a pennant's source marker
-		# or its hidden identity. Duplicate letters are interchangeable.
-		phrase += slot.occupant.displayed_letter()
+		# The camera's revealed letters are authoritative, even outside camera mode.
+		# Duplicate real letters remain interchangeable.
+		phrase += slot.occupant.camera_letter()
 	return phrase == "HAPPYBIRTHDAY"
 
 

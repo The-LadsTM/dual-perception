@@ -15,6 +15,7 @@ var _last_debug_results: Dictionary[String, bool] = {}
 var _last_cake_diagnostic: String = ""
 var _task_check_time_left: float = 0.0
 var _completion_cutscene_started: bool = false
+var _last_ending_status: String = ""
 const REQUIRED_TASK_SUCCESSES: int = 2
 
 var bowl_contents: Dictionary[String, int] = {}
@@ -68,14 +69,16 @@ func _process(delta: float) -> void:
 	cooldown_bar.value = 10 - $CameraCooldown.time_left
 	if photo_gallery.size() > 0:
 		photo.texture = ImageTexture.create_from_image(photo_gallery[photo_gallery.size()-1])
-	# Story completion must also run in exported builds; logging stays debug-only.
+	# Monitoring never submits the tasks. Opening the gallery is the ending entry.
 	_task_check_time_left -= delta
 	if _task_check_time_left <= 0.0:
 		_task_check_time_left = 0.5
 		var scene := get_tree().current_scene
 		if scene != null and scene.has_node("DecorationCake") and scene.has_node("DecorationStation/DecorationWall") and scene.has_node("DiningTableSetting/DiningTable"):
-			var results := print_task_results(false) if OS.is_debug_build() else evaluate_tasks()
-			trigger_cutscene_2(results)
+			if OS.is_debug_build():
+				print_task_results(false)
+			else:
+				evaluate_tasks()
 
 #func change_scene(from, to_scene_name: String):
 	
@@ -140,8 +143,13 @@ func evaluate_tasks() -> Dictionary[String, bool]:
 
 func check_correct() -> bool:
 	var results := print_task_results()
-	trigger_cutscene_2(results)
 	return all_tasks_finished() and has_required_successes(results)
+
+
+func submit_from_gallery() -> bool:
+	if not $photobook.is_ready_to_submit():
+		return false
+	return trigger_cutscene_2(print_task_results())
 
 
 func evaluate_task_completion() -> Dictionary[String, bool]:
@@ -258,7 +266,7 @@ func check_banners_progress() -> bool:
 	var wall = get_tree().current_scene.get_node("DecorationStation/DecorationWall")
 	for s in wall.slots:
 		if s.occupant:
-			phrase += s.occupant.displayed_letter()
+			phrase += s.occupant.camera_letter()
 	print_debug(phrase)
 	return phrase != ""
 
@@ -278,6 +286,7 @@ func start_game():
 	_completion_cutscene_started = false
 	ending_reached = false
 	good_end = true
+	_last_ending_status = ""
 	
 func quit_game():
 	cooldown_bar.hide()
@@ -286,25 +295,42 @@ func check_progress():
 	return check_banners_progress()
 	
 func trigger_cutscene_2(results: Dictionary = {}) -> bool:
+	if not $photobook.is_ready_to_submit():
+		return false
 	if _completion_cutscene_started or ending_reached:
 		return false
-	if not all_tasks_finished():
-		return false
-	if not has_required_successes(evaluate_tasks() if results.is_empty() else results):
+	var completion := evaluate_task_completion()
+	var unfinished := PackedStringArray()
+	for task in completion:
+		if not completion[task]:
+			unfinished.append("decoration (all banners and balloons attached)" if task == "banners" else task)
+	if not unfinished.is_empty():
+		_report_ending_status("Waiting for unfinished tasks: %s" % ", ".join(unfinished))
 		return false
 	var scene := get_tree().current_scene
 	if scene == null or not scene.has_method("play_cutscene_2"):
 		return false
 	# Do not replace another timeline or interrupt a card close-up.
 	if Dialogic.current_timeline != null or (is_instance_valid(player) and player.is_card_view_open()):
+		_report_ending_status("All tasks finished; waiting for dialogue or card view to close")
 		return false
 	_completion_cutscene_started = true
-	good_end = true
-	#$photobook.hide()
+	# Finished work always reaches an ending. Two or three successes choose
+	# good_end; zero or one success (two or three failures) choose bad_end.
+	good_end = has_required_successes(evaluate_tasks() if results.is_empty() else results)
+	_report_ending_status("Starting %s ending" % ("SUCCESS" if good_end else "FAILURE"))
+	# Keep the opened gallery visible for the scrapbook dialogue. The kitchen
+	# closes it when that opening shot finishes and the room-camera tour starts.
 	if is_instance_valid(player) and player.active_wall != null:
 		player.exit_wall_interaction()
 	scene.play_cutscene_2()
 	return true
+
+
+func _report_ending_status(message: String) -> void:
+	if OS.is_debug_build() and message != _last_ending_status:
+		print("[Ending] %s" % message)
+	_last_ending_status = message
 
 func on_dialogic_event(arg: String):
 	if arg == "cutscene_2":

@@ -16,6 +16,7 @@ const CakeDecoration = preload("res://scripts/decoratable_cake.gd")
 
 var input_direction: Vector2
 var retake = true
+var task_reminder_open: bool = false
 var inventory
 
 # Interactive Wall
@@ -78,7 +79,7 @@ func _ready() -> void:
 # ==================================================
 
 func _unhandled_input(event: InputEvent) -> void:
-	if is_card_view_open():
+	if is_card_view_open() or task_reminder_open:
 		return
 	var previous_stack: Node3D = table_setting_interaction.held_stack
 	if table_setting_interaction.handle_input(event):
@@ -165,7 +166,10 @@ func is_card_view_open() -> bool:
 # ==================================================
 
 func _physics_process(delta: float) -> void:
-	interaction_reticle.visible = camera.is_current() and not is_card_view_open()
+	interaction_reticle.visible = camera.is_current() and not is_card_view_open() and not task_reminder_open
+	if task_reminder_open:
+		velocity = Vector3.ZERO
+		return
 	if name_card_view.visible:
 		velocity = Vector3.ZERO
 		return
@@ -280,10 +284,13 @@ func try_interact_tool() -> bool:
 			else:
 				if target.objectName == "oven":
 					target.add_to_bowl()
+					target.start_oven(held_consumable.recipe_contents)
 					held_consumable.move_to_oven(target)
-					target.start_oven()
+					held_consumable = null
 					
 				else:
+					if target.objectName == "cakePan" and held_consumable.item.begins_with("mixer"):
+						target.recipe_contents = held_consumable.recipe_contents.duplicate()
 					target.add_to_bowl()
 					target.pour_ingredient(held_consumable.ingredient)
 					held_consumable.add_to_bowl(target)
@@ -326,8 +333,7 @@ func try_interact_reusable() -> bool:
 		if is_instance_valid(held_reusable_item):
 			cake.decorate(held_reusable_item.true_item)
 		elif is_instance_valid(held_consumable):
-			print_debug("got a cake ready")
-			cake.decorate(held_consumable.item)
+			cake.decorate(held_consumable.item, held_consumable.recipe_contents)
 			held_consumable.queue_free()
 			held_consumable = null
 		return true
@@ -629,7 +635,7 @@ func exit_wall_interaction() -> void:
 # ==================================================
 
 func _input(event: InputEvent) -> void:
-	if recipe_card_view.visible:
+	if recipe_card_view.visible or task_reminder_open:
 		return
 
 	if event.is_action_pressed("photo") and retake:

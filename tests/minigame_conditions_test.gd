@@ -20,6 +20,22 @@ func check(condition: bool, message: String) -> void:
 func play_cutscene_2() -> void:
 	cutscene_calls += 1
 
+func press_gallery() -> void:
+	var event := InputEventAction.new()
+	event.action = "gallery"
+	event.pressed = true
+	Input.parse_input_event(event)
+	event = event.duplicate()
+	event.pressed = false
+	Input.parse_input_event(event)
+	await get_tree().process_frame
+
+func open_gallery() -> void:
+	if SceneManager.get_node("photobook").visible:
+		await press_gallery()
+	await press_gallery()
+	await get_tree().create_timer(0.7).timeout
+
 func bake(contents: Dictionary) -> void:
 	SceneManager.bowl_contents.assign(contents)
 	oven.full = 1
@@ -119,30 +135,37 @@ func run() -> void:
 			if not item.placed and item.displayed_letter() == slot.item_id:
 				wall.try_place(item, slot.global_position)
 				break
-	check(SceneManager.check_banners() and wall.attached_balloons.is_empty() and banner_completed[0] == 1, "HAPPY BIRTHDAY succeeds with no balloon requirement")
-	check(wall.slots[0].occupant.item_id != "H", "A visible H can succeed even when its hidden original ID is P")
-	# Identical visible letters from different inventory slots may trade places.
+	check(not SceneManager.check_banners() and wall.attached_balloons.is_empty() and banner_completed[0] == 0, "Normal-view HAPPY BIRTHDAY fails when the camera reveals a different phrase")
+	for item in banners:
+		item.changeTexture(true)
+	check(not SceneManager.check_banners(), "Opening the camera confirms the same incorrect true phrase")
+	for item in banners:
+		wall.take_item(item)
+		item.changeTexture(false)
+	for slot in wall.slots:
+		for item in banners:
+			if not item.placed and item.camera_letter() == slot.item_id:
+				wall.try_place(item, slot.global_position)
+				break
+	check(SceneManager.check_banners() and banner_completed[0] == 1, "The camera's true HAPPY BIRTHDAY succeeds")
+	check(wall.slots[0].occupant.camera_letter() == "H" and wall.slots[0].occupant.displayed_letter() != "H", "True success can look different outside the camera")
+	# Identical true letters may trade places, regardless of source marker.
 	for letter in ["H", "A", "P", "Y"]:
 		var matches: Array[DecorationSlot] = []
 		for slot in wall.slots:
-			if slot.occupant.displayed_letter() == letter:
+			if slot.occupant.camera_letter() == letter:
 				matches.append(slot)
 		var one := wall.take_item(matches[0].occupant)
 		var two := wall.take_item(matches[1].occupant)
 		wall.try_place(one, matches[1].global_position)
 		wall.try_place(two, matches[0].global_position)
-		check(SceneManager.check_banners(), "Both %s pennants are interchangeable" % letter)
+		check(SceneManager.check_banners(), "Both real %s pennants are interchangeable" % letter)
 	for item in banners:
 		item.changeTexture(true)
-	check(not SceneManager.check_banners(), "Revealing a visibly wrong phrase cannot retain success")
+	check(SceneManager.check_banners(), "Camera reveal does not change an already correct true arrangement")
 	for item in banners:
-		wall.take_item(item)
-	for slot in wall.slots:
-		for item in banners:
-			if not item.placed and item.displayed_letter() == slot.item_id:
-				wall.try_place(item, slot.global_position)
-				break
-	check(SceneManager.check_banners(), "Rearranging the revealed letters restores the readable phrase")
+		item.changeTexture(false)
+	check(SceneManager.check_banners(), "Leaving the camera preserves the same true result")
 
 	var first := wall.take_item(wall.slots[0].occupant)
 	check(not SceneManager.check_banners(), "A missing banner fails")
@@ -205,7 +228,11 @@ func run() -> void:
 		check(not SceneManager.check_table(), "Missing %s at any seat fails" % kind)
 		table.slots[0].layers[kind] = item
 	check(SceneManager.evaluate_tasks() == {"cake": true, "banners": true, "table": true}, "Three task results are all true only when every rule passes")
-	check(SceneManager.check_correct() and cutscene_calls == 1, "Successful tasks trigger the completion cutscene once")
+	check(SceneManager.check_correct() and cutscene_calls == 0, "All three successes wait for gallery submission")
+	SceneManager._process(0.5)
+	check(cutscene_calls == 0, "Periodic checks cannot start the ending")
+	await open_gallery()
+	check(cutscene_calls == 1, "G opens the gallery and starts the completion cutscene")
 	check(SceneManager.check_correct() and cutscene_calls == 1, "Repeated checks do not replay the cutscene")
 	check(SceneManager.print_task_results(false) == {"cake": true, "banners": true, "table": true}, "Automatic debug check reports independent task states")
 	# All three activities are physically finished; vary only correctness.
@@ -226,11 +253,14 @@ func run() -> void:
 		var expected := int(bool(mask & 1)) + int(bool(mask & 2)) + int(bool(mask & 4)) >= 2
 		check(SceneManager.all_tasks_finished(), "Incorrect work still counts as finished (combination %d)" % mask)
 		SceneManager._process(0.5)
-		check(cutscene_calls == (1 if expected else 0), "All finished tasks need at least two successes (combination %d)" % mask)
+		check(cutscene_calls == 0, "Finished tasks never auto-submit (combination %d)" % mask)
+		check(SceneManager.check_correct() == expected and cutscene_calls == 0, "Checking correctness is read-only (combination %d)" % mask)
+		await open_gallery()
+		check(cutscene_calls == 1 and SceneManager.good_end == expected, "G selects the camera-correct success or failure ending (combination %d)" % mask)
 		check(SceneManager.check_correct() == expected, "Scrapbook uses the same finished-and-successful rule (combination %d)" % mask)
 		SceneManager._process(0.5)
 		SceneManager.check_correct()
-		check(cutscene_calls == (1 if expected else 0), "Polling never duplicates the cutscene (combination %d)" % mask)
+		check(cutscene_calls == 1 and SceneManager.good_end == expected, "Polling never duplicates or changes the selected ending (combination %d)" % mask)
 
 	# Two correct tasks may not bypass an unfinished third activity.
 	cake.recipe_contents = recipe.duplicate()
@@ -247,12 +277,15 @@ func run() -> void:
 		else:
 			table.slots[0].layers.erase("placecard")
 		SceneManager._process(0.5)
-		check(not SceneManager.all_tasks_finished() and not SceneManager.check_correct() and cutscene_calls == 0, "Two successes wait for unfinished %s" % unfinished)
+		await open_gallery()
+		check(not SceneManager.all_tasks_finished() and not SceneManager.check_correct() and cutscene_calls == 0, "G cannot bypass unfinished %s" % unfinished)
 		cake.ribbon_piped = true
 		first_banner.placed = true
 		table.slots[0].layers["placecard"] = first_card
 		SceneManager._process(0.5)
-		check(cutscene_calls == 1, "Finishing %s releases the cutscene" % unfinished)
+		check(cutscene_calls == 0, "Finishing %s does not submit an already open gallery" % unfinished)
+		await open_gallery()
+		check(cutscene_calls == 1, "Opening the gallery after finishing %s starts the ending" % unfinished)
 
 	# Reproduce the reported case: even three correct tasks cannot submit while
 	# one of the ten balloons is back in the player's hand.
@@ -262,11 +295,14 @@ func run() -> void:
 	var hand := Marker3D.new()
 	add_child(hand)
 	held_balloon.hold(hand)
+	await open_gallery()
 	SceneManager._process(0.5)
 	check(not SceneManager.all_tasks_finished() and not SceneManager.check_correct() and cutscene_calls == 0, "Nine attached balloons and one held balloon block the ending")
 	check(wall.try_place_balloon(held_balloon, wall.to_global(Vector3(0, -1, front))), "Return the held balloon to the wall")
 	SceneManager._process(0.5)
-	check(cutscene_calls == 1, "Reattaching the tenth balloon releases the ending")
+	check(cutscene_calls == 0, "Reattaching the tenth balloon still waits for G")
+	await open_gallery()
+	check(cutscene_calls == 1, "Opening the gallery after reattaching the balloon starts the ending")
 	hand.queue_free()
 
 	# A new round resets the latch. Active dialogue delays, rather than loses,
@@ -281,8 +317,9 @@ func run() -> void:
 	check(cutscene_calls == 0, "Reading or printing individual task results never starts story playback")
 	Dialogic.start("opening", "first_pov")
 	await get_tree().process_frame
+	await open_gallery()
 	SceneManager._process(0.5)
-	check(cutscene_calls == 0, "An active timeline is not interrupted by task completion")
+	check(cutscene_calls == 0, "Gallery submission does not interrupt an active timeline")
 	Dialogic.end_timeline()
 	for frame in 180:
 		if Dialogic.current_timeline == null:
@@ -290,7 +327,9 @@ func run() -> void:
 		await get_tree().physics_frame
 	check(Dialogic.current_timeline == null, "The opening timeline and its closing transition finish")
 	SceneManager._process(0.5)
-	check(cutscene_calls == 1 and SceneManager.good_end, "Two successes enter the successful cutscene after dialogue ends")
+	check(cutscene_calls == 0, "Dialogue finishing cannot automatically submit the tasks")
+	await open_gallery()
+	check(cutscene_calls == 1 and SceneManager.good_end, "Opening the gallery after dialogue ends starts the correct ending")
 	SceneManager.ending_reached = true
 	SceneManager._process(0.5)
 	check(cutscene_calls == 1, "The final-photo stage cannot restart the completion cutscene")

@@ -112,3 +112,8 @@ func change_animation():
 
 func displayed_letter() -> String:
 	return item_id if reveal else false_id
+
+
+func camera_letter() -> String:
+	# The camera reveals the real identity; normal-view substitutions are visual.
+	return item_id

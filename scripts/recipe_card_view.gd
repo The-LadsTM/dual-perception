@@ -2,6 +2,7 @@ class_name RecipeCardView
 extends CanvasLayer
 
 signal closed
+signal opened
 
 var _open_tween: Tween
 
@@ -70,6 +71,7 @@ func update_recipe_text():
 
 func _on_show_card_timeout() -> void:
 	show()
+	opened.emit()
 	_resize_card()
 	_card_button.grab_focus()
 	if _open_tween != null:
