@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://covjcgd2htjk3"
 path.s3tc="res://.godot/imported/TEX_Fridge_copy.png-919be5d1356008af120870c451a1a3cf.s3tc.ctex"
+path.etc2="res://.godot/imported/TEX_Fridge_copy.png-919be5d1356008af120870c451a1a3cf.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/kitchen_3D_test/textures/TEX_Fridge_copy.png"
-dest_files=["res://.godot/imported/TEX_Fridge_copy.png-919be5d1356008af120870c451a1a3cf.s3tc.ctex"]
+dest_files=["res://.godot/imported/TEX_Fridge_copy.png-919be5d1356008af120870c451a1a3cf.s3tc.ctex", "res://.godot/imported/TEX_Fridge_copy.png-919be5d1356008af120870c451a1a3cf.etc2.ctex"]
 
 [params]
 

@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cst14uxqueclc"
 path.s3tc="res://.godot/imported/pillowGrid.png-4a4f6e81c8f1833a763cd39fbbe0e500.s3tc.ctex"
+path.etc2="res://.godot/imported/pillowGrid.png-4a4f6e81c8f1833a763cd39fbbe0e500.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/house/Living Room/Sprites/pillowGrid.png"
-dest_files=["res://.godot/imported/pillowGrid.png-4a4f6e81c8f1833a763cd39fbbe0e500.s3tc.ctex"]
+dest_files=["res://.godot/imported/pillowGrid.png-4a4f6e81c8f1833a763cd39fbbe0e500.s3tc.ctex", "res://.godot/imported/pillowGrid.png-4a4f6e81c8f1833a763cd39fbbe0e500.etc2.ctex"]
 
 [params]
 
