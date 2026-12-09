@@ -52,7 +52,7 @@ func run() -> void:
 	for index in 13:
 		var banner := box.draw_item()
 		for slot in wall.slots:
-			if slot.item_id == banner.displayed_letter() and slot.accepts(banner):
+			if slot.item_id == banner.camera_letter() and slot.accepts(banner):
 				wall.try_place(banner, slot.global_position)
 				break
 	if all_failed:
@@ -109,9 +109,25 @@ func run() -> void:
 	check(SceneManager.all_tasks_finished() and SceneManager.check_correct() == expect_good and starts[0] == 0, "All ten balloons finish decoration; an open card still delays either ending")
 	player.recipe_card_view.hide()
 	player.enter_wall_interaction(wall)
-	SceneManager.get_node("photobook").show()
 	await get_tree().create_timer(0.6).timeout
-	check(starts[0] == 1 and animation.current_animation == "check_scrapbook", "Closing the card automatically starts the real completion sequence")
+	check(starts[0] == 0, "Finishing every task and closing the card still wait for G")
+	var diagnostic := InputEventAction.new()
+	diagnostic.action = "test"
+	diagnostic.pressed = true
+	kitchen._input(diagnostic)
+	SceneManager.check_correct()
+	check(starts[0] == 0, "T and direct status checks cannot bypass gallery submission")
+	var gallery_input := InputEventKey.new()
+	gallery_input.keycode = KEY_G
+	gallery_input.physical_keycode = KEY_G
+	gallery_input.unicode = 103
+	gallery_input.pressed = true
+	Input.parse_input_event(gallery_input)
+	gallery_input = gallery_input.duplicate()
+	gallery_input.pressed = false
+	Input.parse_input_event(gallery_input)
+	await get_tree().process_frame
+	check(starts[0] == 1 and animation.current_animation == "check_scrapbook", "Pressing G opens the gallery and starts the real completion sequence")
 	check(player.active_wall == null and not SceneManager.get_node("photobook").visible, "Cutscene exits banner focus and clears the scrapbook overlay")
 	check(not SceneManager.check_table() and SceneManager.good_end == expect_good, "The chosen ending reflects the majority result, even with wrong name positions")
 

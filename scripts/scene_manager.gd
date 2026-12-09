@@ -69,14 +69,16 @@ func _process(delta: float) -> void:
 	cooldown_bar.value = 10 - $CameraCooldown.time_left
 	if photo_gallery.size() > 0:
 		photo.texture = ImageTexture.create_from_image(photo_gallery[photo_gallery.size()-1])
-	# Story completion must also run in exported builds; logging stays debug-only.
+	# Monitoring never submits the tasks. Opening the gallery is the ending entry.
 	_task_check_time_left -= delta
 	if _task_check_time_left <= 0.0:
 		_task_check_time_left = 0.5
 		var scene := get_tree().current_scene
 		if scene != null and scene.has_node("DecorationCake") and scene.has_node("DecorationStation/DecorationWall") and scene.has_node("DiningTableSetting/DiningTable"):
-			var results := print_task_results(false) if OS.is_debug_build() else evaluate_tasks()
-			trigger_cutscene_2(results)
+			if OS.is_debug_build():
+				print_task_results(false)
+			else:
+				evaluate_tasks()
 
 #func change_scene(from, to_scene_name: String):
 	
@@ -141,8 +143,13 @@ func evaluate_tasks() -> Dictionary[String, bool]:
 
 func check_correct() -> bool:
 	var results := print_task_results()
-	trigger_cutscene_2(results)
 	return all_tasks_finished() and has_required_successes(results)
+
+
+func submit_from_gallery() -> bool:
+	if not $photobook.visible:
+		return false
+	return trigger_cutscene_2(print_task_results())
 
 
 func evaluate_task_completion() -> Dictionary[String, bool]:
@@ -259,7 +266,7 @@ func check_banners_progress() -> bool:
 	var wall = get_tree().current_scene.get_node("DecorationStation/DecorationWall")
 	for s in wall.slots:
 		if s.occupant:
-			phrase += s.occupant.displayed_letter()
+			phrase += s.occupant.camera_letter()
 	print_debug(phrase)
 	return phrase != ""
 
@@ -288,6 +295,8 @@ func check_progress():
 	return check_banners_progress()
 	
 func trigger_cutscene_2(results: Dictionary = {}) -> bool:
+	if not $photobook.visible:
+		return false
 	if _completion_cutscene_started or ending_reached:
 		return false
 	var completion := evaluate_task_completion()

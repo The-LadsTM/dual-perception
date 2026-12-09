@@ -20,7 +20,7 @@ func toggle_book_visible():
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		current_page = 0
 		update_page()
-		SceneManager.check_correct()
+		SceneManager.submit_from_gallery()
 		
 	else:
 		visible = false
@@ -40,7 +40,6 @@ func update_page():
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("gallery"):
 		toggle_book_visible()
-		#TODO get scenemanager to check if all tasks are done, if yes, play cutscene 2
 	elif event.is_action_pressed("escape"):
 		visible = false;
 

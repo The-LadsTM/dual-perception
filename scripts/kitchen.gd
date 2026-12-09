@@ -19,7 +19,7 @@ func _process(delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("test"):
-		SceneManager.check_correct()
+		SceneManager.print_task_results()
 
 func on_dialogic_event(arg: String):
 	if arg =="test":
