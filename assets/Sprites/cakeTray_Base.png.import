@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://e0iaw153e4vh"
 path.s3tc="res://.godot/imported/cakeTray_Base.png-1e2bd652cf3c6d2609abdb398d8db370.s3tc.ctex"
-path.etc2="res://.godot/imported/cakeTray_Base.png-1e2bd652cf3c6d2609abdb398d8db370.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/Sprites/cakeTray_Base.png"
-dest_files=["res://.godot/imported/cakeTray_Base.png-1e2bd652cf3c6d2609abdb398d8db370.s3tc.ctex", "res://.godot/imported/cakeTray_Base.png-1e2bd652cf3c6d2609abdb398d8db370.etc2.ctex"]
+dest_files=["res://.godot/imported/cakeTray_Base.png-1e2bd652cf3c6d2609abdb398d8db370.s3tc.ctex"]
 
 [params]
 

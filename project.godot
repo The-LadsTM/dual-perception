@@ -35,7 +35,9 @@ directories/dtl_directory={
 "cutscene_3": "res://dialogic/cutscene_3.dtl",
 "first_pov": "res://dialogic/first_pov.dtl",
 "good_end": "res://dialogic/good_end.dtl",
+"name_card_hint": "res://dialogic/name_card_hint.dtl",
 "opening": "res://dialogic/opening.dtl",
+"party_thought": "res://dialogic/party_thought.dtl",
 "phone_1": "res://dialogic/phone_1.dtl",
 "photo": "res://dialogic/photo.dtl"
 }

@@ -5,6 +5,6 @@ diane: …but darn if I don’t love taking them. Much easier to press a button,
 [end_timeline]
 label first_pov
 diane: Someone’s always going to say not to waste your film, but then years later…they’re glad you took the picture. (sigh)
-diane: Now, time to dust off that old camera.
+diane: Now, time to dust off that old camera. (Press C to open the camera; press G to open the gallery.)
 [signal arg="test"]
 [end_timeline]

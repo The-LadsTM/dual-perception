@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://doe68o3ckne4a"
 path.s3tc="res://.godot/imported/curtainBlue_Short.png-f4de526c336e1485a90a9103b9febc77.s3tc.ctex"
-path.etc2="res://.godot/imported/curtainBlue_Short.png-f4de526c336e1485a90a9103b9febc77.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/Sprites/Sprites/curtainBlue_Short.png"
-dest_files=["res://.godot/imported/curtainBlue_Short.png-f4de526c336e1485a90a9103b9febc77.s3tc.ctex", "res://.godot/imported/curtainBlue_Short.png-f4de526c336e1485a90a9103b9febc77.etc2.ctex"]
+dest_files=["res://.godot/imported/curtainBlue_Short.png-f4de526c336e1485a90a9103b9febc77.s3tc.ctex"]
 
 [params]
 

@@ -147,7 +147,7 @@ func check_correct() -> bool:
 
 
 func submit_from_gallery() -> bool:
-	if not $photobook.visible:
+	if not $photobook.is_ready_to_submit():
 		return false
 	return trigger_cutscene_2(print_task_results())
 
@@ -295,7 +295,7 @@ func check_progress():
 	return check_banners_progress()
 	
 func trigger_cutscene_2(results: Dictionary = {}) -> bool:
-	if not $photobook.visible:
+	if not $photobook.is_ready_to_submit():
 		return false
 	if _completion_cutscene_started or ending_reached:
 		return false
@@ -319,7 +319,8 @@ func trigger_cutscene_2(results: Dictionary = {}) -> bool:
 	# good_end; zero or one success (two or three failures) choose bad_end.
 	good_end = has_required_successes(evaluate_tasks() if results.is_empty() else results)
 	_report_ending_status("Starting %s ending" % ("SUCCESS" if good_end else "FAILURE"))
-	$photobook.hide()
+	# Keep the opened gallery visible for the scrapbook dialogue. The kitchen
+	# closes it when that opening shot finishes and the room-camera tour starts.
 	if is_instance_valid(player) and player.active_wall != null:
 		player.exit_wall_interaction()
 	scene.play_cutscene_2()

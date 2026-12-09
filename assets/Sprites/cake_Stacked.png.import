@@ -4,16 +4,15 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dkuwkp8m2tsw1"
 path.s3tc="res://.godot/imported/cake_Stacked.png-a96cdf4a149d528264d3eff9b9a4c5db.s3tc.ctex"
-path.etc2="res://.godot/imported/cake_Stacked.png-a96cdf4a149d528264d3eff9b9a4c5db.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["s3tc_bptc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/Sprites/cake_Stacked.png"
-dest_files=["res://.godot/imported/cake_Stacked.png-a96cdf4a149d528264d3eff9b9a4c5db.s3tc.ctex", "res://.godot/imported/cake_Stacked.png-a96cdf4a149d528264d3eff9b9a4c5db.etc2.ctex"]
+dest_files=["res://.godot/imported/cake_Stacked.png-a96cdf4a149d528264d3eff9b9a4c5db.s3tc.ctex"]
 
 [params]
 

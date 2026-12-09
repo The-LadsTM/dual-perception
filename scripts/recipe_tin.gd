@@ -10,6 +10,7 @@ const OUTLINE_SHADER: Shader = preload("res://shaders/reusable_outline.gdshader"
 @export_multiline var recipe_text: String = ""
 
 var is_open: bool = false
+var has_been_read: bool = false
 var _sprite_bottom: float
 var _material: ShaderMaterial
 

@@ -10,6 +10,15 @@ func check(condition: bool, message: String) -> void:
 		failures += 1
 		push_error(message)
 
+func dismiss_task_reminder(player: Player) -> void:
+	for frame in 300:
+		if Dialogic.current_timeline == null:
+			break
+		if frame % 12 == 0:
+			Dialogic.Inputs.handle_input()
+		await get_tree().physics_frame
+	check(not player.task_reminder_open and Dialogic.current_timeline == null, "The task reminder closes before the next activity or gallery submission")
+
 func run() -> void:
 	var all_failed := "--all-failed" in OS.get_cmdline_user_args()
 	var expect_good := not all_failed and not "--bad-ending" in OS.get_cmdline_user_args()
@@ -42,8 +51,10 @@ func run() -> void:
 	cake.decorate("cakePan_Baked", recipe)
 	for bag in ["pipingBag_White", "pipingBag_Pink", "pipingBag_Red"]:
 		cake.decorate(bag)
-	await get_tree().create_timer(0.6).timeout
+	await get_tree().create_timer(0.8).timeout
 	check(starts[0] == 0, "One complete task does not start the real cutscene")
+	check(player.task_reminder_open, "Finishing the cake opens a remaining-tasks reminder")
+	await dismiss_task_reminder(player)
 
 	# Keep the recipe open while the second task finishes.
 	player.recipe_card_view.show()
@@ -101,6 +112,7 @@ func run() -> void:
 	player.recipe_card_view.hide()
 	await get_tree().create_timer(0.6).timeout
 	check(starts[0] == 0 and not SceneManager.all_tasks_finished(), "The actual cutscene waits with nine balloons on the wall and one in hand")
+	await dismiss_task_reminder(player)
 	player.recipe_card_view.show()
 	wall.try_place_balloon(last_balloon, wall.to_global(Vector3(1.5, -1, front)))
 	player.decoration_interaction.held_item = null
@@ -127,13 +139,31 @@ func run() -> void:
 	gallery_input.pressed = false
 	Input.parse_input_event(gallery_input)
 	await get_tree().process_frame
+	check(starts[0] == 0 and SceneManager.get_node("photobook").visible and Dialogic.current_timeline == null, "G first opens the gallery without starting dialogue in the same frame")
+	if "--capture-ending" in OS.get_cmdline_user_args():
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png("/tmp/dual-ending-gallery-before-dialogue-%s.png" % expected_timeline)
+	await get_tree().create_timer(0.2).timeout
+	check(starts[0] == 0 and Dialogic.current_timeline == null, "The opened gallery remains visible before its dialogue begins")
+	# Closing before the delay must cancel this opening's submission.
+	var book := SceneManager.get_node("photobook")
+	book.toggle_book_visible()
+	await get_tree().create_timer(0.5).timeout
+	check(starts[0] == 0 and not book.visible and Dialogic.current_timeline == null, "Closing the book cancels the pending ending")
+	book.toggle_book_visible()
+	await get_tree().create_timer(0.7).timeout
 	check(starts[0] == 1 and animation.current_animation == "check_scrapbook", "Pressing G opens the gallery and starts the real completion sequence")
-	check(player.active_wall == null and not SceneManager.get_node("photobook").visible, "Cutscene exits banner focus and clears the scrapbook overlay")
+	check(player.active_wall == null and SceneManager.get_node("photobook").visible, "G opens the actual gallery and keeps it visible for the scrapbook dialogue")
+	if "--capture-ending" in OS.get_cmdline_user_args():
+		await get_tree().create_timer(1.5).timeout
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png("/tmp/dual-ending-open-gallery-%s.png" % expected_timeline)
 	check(not SceneManager.check_table() and SceneManager.good_end == expect_good, "The chosen ending reflects the majority result, even with wrong name positions")
 
 	# Follow the real AnimationPlayer signals, without manually calling them.
-	await get_tree().create_timer(7.4).timeout
+	await get_tree().create_timer(5.9 if "--capture-ending" in OS.get_cmdline_user_args() else 7.4).timeout
 	check(animation.current_animation == "hover_on_job" and kitchen.get_node("kitchen").is_current(), "Scrapbook animation hands off to the kitchen camera")
+	check(not SceneManager.get_node("photobook").visible, "The book closes when the camera leaves the scrapbook for the room")
 	await get_tree().create_timer(10.2).timeout
 	check(kitchen.get_node("banners").is_current(), "Kitchen animation hands off to the banner camera")
 	await get_tree().create_timer(10.2).timeout

@@ -1,13 +1,19 @@
 extends BaseScene
 
+const TASK_REMINDERS = preload("res://scripts/task_reminders.gd")
+
 @onready var cutscene_player := $cutscene_player
 var _final_reveal_started: bool = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	super()
 	SceneManager.start_game()
+	var reminders := TASK_REMINDERS.new()
+	reminders.name = "TaskReminders"
+	add_child(reminders)
 	SceneManager.reveal_final.connect(on_final_reveal)
 	Dialogic.signal_event.connect(on_dialogic_event)
+	reminders.wait_for_opening()
 	Dialogic.start("opening","first_pov")
 	print_debug(Dialogic.current_timeline)
 	pass # Replace with function body.
@@ -34,6 +40,8 @@ func play_cutscene_2():
 
 func _on_cutscene_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "check_scrapbook":
+		SceneManager.get_node("photobook").hide()
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		$kitchen.make_current()
 		cutscene_player.play("hover_on_job")
 		Dialogic.start("cutscene_2", "family_arrives")

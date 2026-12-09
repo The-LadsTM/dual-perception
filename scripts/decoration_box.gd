@@ -8,6 +8,7 @@ signal inventory_changed
 var banner_bag: Array[DecorationSlot] = []
 var returned_items: Dictionary[DecorationSlot, DecorationItem] = {}
 var drawn_banners: int = 0
+var has_been_used: bool = false
 var wall: DecorationWall
 var _hovered: bool = false
 
@@ -29,6 +30,7 @@ func draw_item() -> DecorationItem:
 		drawn_banners += 1
 	else:
 		return null
+	has_been_used = true
 	var item: DecorationItem = returned_items.get(slot)
 	returned_items.erase(slot)
 	if item == null:

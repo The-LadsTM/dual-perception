@@ -34,6 +34,7 @@ func open_gallery() -> void:
 	if SceneManager.get_node("photobook").visible:
 		await press_gallery()
 	await press_gallery()
+	await get_tree().create_timer(0.7).timeout
 
 func bake(contents: Dictionary) -> void:
 	SceneManager.bowl_contents.assign(contents)
