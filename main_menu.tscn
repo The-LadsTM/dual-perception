@@ -5,7 +5,7 @@
 [ext_resource type="FontFile" uid="uid://d4ik2hn5u6evu" path="res://fonts/JungleAdventurer.otf" id="3_jix8l"]
 [ext_resource type="FontFile" uid="uid://buo07ehoo7al3" path="res://fonts/snapshot font.ttf" id="4_jix8l"]
 [ext_resource type="Texture2D" uid="uid://k1buk83e6mr0" path="res://assets/GAMECONTROLMENU.png" id="5_glbon"]
-[ext_resource type="Texture2D" uid="uid://sf2ala4q6ue2" path="res://assets/snapshotlogo.png" id="5_nlkkf"]
+[ext_resource type="Texture2D" uid="uid://mne3qk7djab7" path="res://assets/snapshotlogo.png" id="5_nlkkf"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jix8l"]
 content_margin_left = 5.0

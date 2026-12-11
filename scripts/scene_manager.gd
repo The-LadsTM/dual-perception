@@ -18,6 +18,10 @@ var _completion_cutscene_started: bool = false
 var _last_ending_status: String = ""
 const REQUIRED_TASK_SUCCESSES: int = 2
 
+var game_music = load("res://assets/Audio/pianoC_v1.wav")
+var regame_music = load("res://assets/Audio/pianoB_v1.wav")
+var dialogue_music = load("res://assets/Audio/pianoA_v1.wav")
+
 var bowl_contents: Dictionary[String, int] = {}
 const RECIPE_INGREDIENT_TEXT: Dictionary = {
 	"sugar": ["cup", "sugar"],
@@ -58,6 +62,7 @@ signal reveal_final;
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Fader.fade_out()
 	swap_items()
 	Dialogic.signal_event.connect(on_dialogic_event)
 	#print_debug("swapped")
@@ -338,7 +343,25 @@ func on_dialogic_event(arg: String):
 		print_debug("ending reached")
 	if arg == "end":
 		quit_game()
+		await Fader.fade_in()
 		get_tree().change_scene_to_file("res://scenes/credits.tscn")
 	if arg == "flip_page":
 		$photobook.next_page()
 	
+func play_audio(section):
+	$game_audio.volume_db = 0.0
+	match section:
+		"dialogue":
+			$game_audio.stream = dialogue_music
+			$game_audio.play()
+		"normal":
+			$game_audio.stream = game_music
+			$game_audio.play()
+		"repeat":
+			$game_audio.stream = regame_music
+			$game_audio.play()
+		"pause":
+			$game_audio.volume_db = -15.0
+			print_debug("paused")
+		"resume":
+			$game_audio.volume_db = 0.0

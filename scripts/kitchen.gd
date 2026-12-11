@@ -8,6 +8,7 @@ var _final_reveal_started: bool = false
 func _ready() -> void:
 	super()
 	SceneManager.start_game()
+	Fader.fade_out()
 	var reminders := TASK_REMINDERS.new()
 	reminders.name = "TaskReminders"
 	add_child(reminders)
@@ -15,7 +16,7 @@ func _ready() -> void:
 	Dialogic.signal_event.connect(on_dialogic_event)
 	reminders.wait_for_opening()
 	Dialogic.start("opening","first_pov")
-	print_debug(Dialogic.current_timeline)
+	
 	pass # Replace with function body.
 
 
@@ -34,6 +35,7 @@ func on_dialogic_event(arg: String):
 
 func play_cutscene_2():
 	cutscene_player.play("check_scrapbook")
+	SceneManager.play_audio("dialogue")
 	Dialogic.start("cutscene_2", "scrapbook")
 
 
@@ -61,6 +63,7 @@ func _on_animation_player_animation_finished(anim_name: StringName) -> void:
 func _on_dining_anim_animation_finished(anim_name: StringName) -> void:
 	%Player.camera.make_current()
 	Dialogic.start("photo")
+	SceneManager.play_audio("repeat")
 	pass # Replace with function body.
 
 func on_final_reveal():

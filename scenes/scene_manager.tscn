@@ -101,5 +101,8 @@ fill_mode = 4
 texture_under = ExtResource("5_6k21d")
 texture_progress = ExtResource("5_q7wi7")
 
+[node name="game_audio" type="AudioStreamPlayer2D" parent="." unique_id=146100451]
+process_mode = 3
+
 [connection signal="timeout" from="Photo_cooldown" to="." method="_on_photo_cooldown_timeout"]
 [connection signal="timeout" from="CameraCooldown" to="." method="_on_camera_cooldown_timeout"]

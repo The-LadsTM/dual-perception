@@ -12,7 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://qs707chkb600" path="res://assets/Sprites/cakePan_Hidden.png" id="6_4148h"]
 [ext_resource type="Texture2D" uid="uid://cuedta3klbk3q" path="res://assets/Sprites/mixer_Bowlless.png" id="6_w7837"]
 [ext_resource type="Texture2D" uid="uid://lvqvei8w0okx" path="res://assets/Sprites/oven_Empty_Open.png" id="9_rjn6i"]
-[ext_resource type="Texture2D" uid="uid://gp10pojmsc4n" path="res://assets/house/Kitchen/Textures/oven_Closed.png" id="11_w7837"]
+[ext_resource type="Texture2D" uid="uid://gp10pojmsc4n" path="res://assets/house/Textures/oven_Closed.png" id="11_w7837"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_mvf1b"]
 

@@ -14,9 +14,12 @@ func _ready() -> void:
 	controls_button.pressed.connect(_on_controls_pressed)
 
 	controls_popup.hide()
+	SceneManager.play_audio("normal")
+	
 
 
 func _on_play_pressed() -> void:
+	await Fader.fade_in()
 	get_tree().change_scene_to_file("res://scenes/open_cutscene.tscn")
 
 

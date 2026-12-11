@@ -106,6 +106,7 @@ func _input(event: InputEvent) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 			get_tree().paused = true
 			show()
+			SceneManager.play_audio("pause")
 		elif Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
 			if settings_instance and settings_instance.visible:
 				settings_instance.hide()
@@ -118,6 +119,7 @@ func _input(event: InputEvent) -> void:
 				return
 
 			get_tree().paused = false
+			SceneManager.play_audio("resume")
 			hide()
 
 			get_viewport().set_input_as_handled()
