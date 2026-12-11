@@ -63,7 +63,7 @@ func _resize_card() -> void:
 	_content.add_theme_constant_override("margin_top", vertical_margin)
 	_content.add_theme_constant_override("margin_bottom", vertical_margin)
 	_title.add_theme_font_size_override("normal_font_size", clampi(int(_card_button.size.y * 0.07), 24, 48))
-	_body.add_theme_font_size_override("normal_font_size", clampi(int(_card_button.size.y * 0.045), 16, 30))
+	#_body.add_theme_font_size_override("normal_font_size", clampi(int(_card_button.size.y * 0.045), 16, 30))
 
 func update_recipe_text():
 	_body.text = SceneManager.get_recipe(_title.text)

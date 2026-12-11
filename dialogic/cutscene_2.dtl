@@ -1,7 +1,9 @@
 label scrapbook
 diane: I...where did I get that many candles?
 [signal arg="flip_page"]
+[voice path="res://assets/Audio/door_knock.wav" volume="0.0"]
 *knocking*
+[signal arg="close_book"]
 [wait time="1.5"]
 [end_timeline]
 label family_arrives

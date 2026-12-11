@@ -13,7 +13,7 @@ func _ready() -> void:
 	reminders.name = "TaskReminders"
 	add_child(reminders)
 	SceneManager.reveal_final.connect(on_final_reveal)
-	Dialogic.signal_event.connect(on_dialogic_event)
+	#Dialogic.signal_event.connect(on_dialogic_event)
 	reminders.wait_for_opening()
 	Dialogic.start("opening","first_pov")
 	
@@ -28,10 +28,9 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("test"):
 		SceneManager.print_task_results()
 
-func on_dialogic_event(arg: String):
-	if arg =="test":
-		print_debug("test received from timeline")
-	pass
+#func on_dialogic_event(arg: String):
+#	if arg =="":
+#	pass
 
 func play_cutscene_2():
 	cutscene_player.play("check_scrapbook")
@@ -42,10 +41,8 @@ func play_cutscene_2():
 
 func _on_cutscene_player_animation_finished(anim_name: StringName) -> void:
 	if anim_name == "check_scrapbook":
-		SceneManager.get_node("photobook").hide()
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		$kitchen.make_current()
-		SceneManager.get_node("photobook").hide()
 		cutscene_player.play("hover_on_job")
 		Dialogic.start("cutscene_2", "family_arrives")
 	if anim_name == "hover_on_job":

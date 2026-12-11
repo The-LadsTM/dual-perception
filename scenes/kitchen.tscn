@@ -32,6 +32,7 @@
 [ext_resource type="Texture2D" uid="uid://c2xkbcgmkqahe" path="res://assets/Sprites/Sprites/ceilingLamp_top.png" id="30_lxurs"]
 [ext_resource type="Texture2D" uid="uid://ch4qavhpre08s" path="res://assets/Sprites/Sprites/ceilingLamp_String2.png" id="31_7vcjq"]
 [ext_resource type="Texture2D" uid="uid://b2hi78ttwpw88" path="res://assets/Sprites/standingLamp_On.png" id="32_7vcjq"]
+[ext_resource type="PackedScene" uid="uid://dir6i8acpaevg" path="res://scenes/phone.tscn" id="33_8vv5g"]
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_ymk7a"]
 
@@ -145,7 +146,7 @@ _data = {
 }
 
 [sub_resource type="Animation" id="Animation_k0mf2"]
-length = 0.001
+length = 5.366667
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -949,6 +950,10 @@ light_size = 1.0
 transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, -52.867867, 2.3274066, -27.316633)
 billboard = 2
 texture = ExtResource("32_7vcjq")
+
+[node name="Phone" parent="." unique_id=1611376514 instance=ExtResource("33_8vv5g")]
+transform = Transform3D(0.8946911, 0, -0.44668534, 0, 1, 0, 0.44668534, 0, 0.8946911, -38.645462, 2.0333774, -13.372666)
+visible = false
 
 [connection signal="animation_finished" from="cutscene_player" to="." method="_on_cutscene_player_animation_finished"]
 [connection signal="animation_finished" from="dining/dining_anim" to="." method="_on_dining_anim_animation_finished"]

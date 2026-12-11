@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://b1wooikn5syr1" path="res://scenes/credits.gd" id="1_0bpdh"]
 [ext_resource type="Texture2D" uid="uid://wjv6ykali2ip" path="res://assets/CS_End_Draft.png" id="2_8gwij"]
 [ext_resource type="FontFile" uid="uid://dgy6o6ocmrvwy" path="res://fonts/BetterDreams.otf" id="4_kyhnv"]
-[ext_resource type="FontFile" uid="uid://buo07ehoo7al3" path="res://fonts/snapshot font.ttf" id="5_8gwij"]
+[ext_resource type="FontFile" uid="uid://dc4sleyhf6twf" path="res://fonts/Professor Regular.ttf" id="5_8gwij"]
 [ext_resource type="Texture2D" uid="uid://b6f3umi5bvjay" path="res://assets/house/Dining Room/Sprites/placecard_UI.png" id="5_ooihk"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_8gwij"]
@@ -17,15 +17,15 @@ offset_bottom = 704.0
 color = Color(0, 0, 0, 1)
 
 [node name="CsEnd" type="Sprite2D" parent="." unique_id=369554718]
-position = Vector2(805, 318)
-scale = Vector2(0.30228677, 0.30228677)
+position = Vector2(838, 322)
+scale = Vector2(0.27467856, 0.27467856)
 texture = ExtResource("2_8gwij")
 
 [node name="Button" type="Button" parent="." unique_id=379801717]
-offset_left = 958.0
-offset_top = 501.0
-offset_right = 1105.0
-offset_bottom = 602.0
+offset_left = 949.0
+offset_top = 473.0
+offset_right = 1096.0
+offset_bottom = 574.0
 theme_override_fonts/font = ExtResource("4_kyhnv")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_8gwij")
 text = "EXIT GAME"
@@ -35,16 +35,16 @@ expand_icon = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=182440633]
 offset_left = 28.0
-offset_top = 63.0
-offset_right = 473.0
-offset_bottom = 588.0
+offset_top = 31.0
+offset_right = 533.0
+offset_bottom = 616.0
+theme_override_constants/separation = 20
 
 [node name="Label" type="Label" parent="VBoxContainer" unique_id=2069812186]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
-text = "Alpha Prototype Developed for Project Studio LMC-6650-AP
-Fall 2026
-"
+text = "Project Studio LMC-6650-AP
+Fall 2026 Alpha"
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -55,110 +55,134 @@ theme_override_constants/separation = 24
 
 [node name="names" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=1015030374]
 layout_mode = 2
+theme_override_constants/separation = 12
 
-[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/names" unique_id=501995536]
+[node name="haley" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/names" unique_id=1409849956]
 layout_mode = 2
-text = "Haley Armor
+bbcode_enabled = true
+text = "[b]Haley Armor
+
 "
+fit_content = true
+autowrap_mode = 0
 horizontal_alignment = 2
-uppercase = true
 
-[node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer/names" unique_id=49857363]
+[node name="rye" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/names" unique_id=1329018351]
 layout_mode = 2
-text = "Arnav Ray
+bbcode_enabled = true
+text = "[b] Rye Harrison
+
 "
+fit_content = true
+autowrap_mode = 0
 horizontal_alignment = 2
-uppercase = true
 
-[node name="Label3" type="Label" parent="VBoxContainer/HBoxContainer/names" unique_id=228104372]
+[node name="adeline" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/names" unique_id=1012923458]
 layout_mode = 2
-text = "Jenae C Cason
+bbcode_enabled = true
+text = "[b]Adeline Diem"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 2
+
+[node name="arnav" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/names" unique_id=1080620479]
+layout_mode = 2
+bbcode_enabled = true
+text = "[b]Arnav Ray
+
 "
+fit_content = true
+autowrap_mode = 0
 horizontal_alignment = 2
-uppercase = true
 
-[node name="Label4" type="Label" parent="VBoxContainer/HBoxContainer/names" unique_id=399572849]
+[node name="ro" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/names" unique_id=1961282792]
 layout_mode = 2
-text = "Audrey Chung"
-horizontal_alignment = 2
-uppercase = true
-
-[node name="Label5" type="Label" parent="VBoxContainer/HBoxContainer/names" unique_id=1532782160]
-layout_mode = 2
-text = "Adeline Diem"
-horizontal_alignment = 2
-uppercase = true
-
-[node name="Label6" type="Label" parent="VBoxContainer/HBoxContainer/names" unique_id=2024094125]
-layout_mode = 2
-text = "Rye Harrison
+bbcode_enabled = true
+text = "[b]Rolando Tate
 "
+fit_content = true
+autowrap_mode = 0
 horizontal_alignment = 2
-uppercase = true
 
-[node name="Label7" type="Label" parent="VBoxContainer/HBoxContainer/names" unique_id=1468361324]
+[node name="auds" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/names" unique_id=76717862]
 layout_mode = 2
-text = "Rolando Tate
+bbcode_enabled = true
+text = "[b]Audrey Chung
 "
+fit_content = true
+autowrap_mode = 0
 horizontal_alignment = 2
-uppercase = true
 
-[node name="Label8" type="Label" parent="VBoxContainer/HBoxContainer/names" unique_id=7764155]
+[node name="che" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/names" unique_id=1709241205]
 layout_mode = 2
-text = "Yiyang \"Che\" Wang"
+bbcode_enabled = true
+text = "[b]Yiyang \"Che\" Wang
+
+"
+fit_content = true
+autowrap_mode = 0
 horizontal_alignment = 2
-uppercase = true
+
+[node name="jenae" type="RichTextLabel" parent="VBoxContainer/HBoxContainer/names" unique_id=1000176416]
+layout_mode = 2
+bbcode_enabled = true
+text = "[b]Jenae C Cason
+"
+fit_content = true
+autowrap_mode = 0
+horizontal_alignment = 2
 
 [node name="roles" type="VBoxContainer" parent="VBoxContainer/HBoxContainer" unique_id=1887466194]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_constants/separation = 10
 
-[node name="Label2" type="Label" parent="VBoxContainer/HBoxContainer/roles" unique_id=1196033632]
+[node name="haley" type="Label" parent="VBoxContainer/HBoxContainer/roles" unique_id=1196033632]
 layout_mode = 2
 size_flags_horizontal = 17
-text = "Creative Director, Project Coordinator, 2D Artist"
+text = "Creative Director & Project Coordinator (2D Art, Narrative Design)"
 autowrap_mode = 3
 
-[node name="Label3" type="Label" parent="VBoxContainer/HBoxContainer/roles" unique_id=2122659045]
+[node name="rye" type="Label" parent="VBoxContainer/HBoxContainer/roles" unique_id=1296297500]
 layout_mode = 2
-text = "Lead Narrative Designer, Screenwriter, Logo Designer"
+text = "Creative Director & Level Designer (3D Art, Narrative Design)"
 autowrap_mode = 3
 
-[node name="Label4" type="Label" parent="VBoxContainer/HBoxContainer/roles" unique_id=1130598193]
-layout_mode = 2
-text = "Game UI/UX Designer, Animator, UI Developer"
-autowrap_mode = 3
-
-[node name="Label5" type="Label" parent="VBoxContainer/HBoxContainer/roles" unique_id=2036259917]
-layout_mode = 2
-text = "Lead Game Designer, Developer"
-autowrap_mode = 3
-
-[node name="Label6" type="Label" parent="VBoxContainer/HBoxContainer/roles" unique_id=1061601364]
+[node name="adel" type="Label" parent="VBoxContainer/HBoxContainer/roles" unique_id=1061601364]
 layout_mode = 2
 text = "2D Artist, Narrative Designer"
 autowrap_mode = 3
 
-[node name="Label7" type="Label" parent="VBoxContainer/HBoxContainer/roles" unique_id=1296297500]
+[node name="arnav" type="Label" parent="VBoxContainer/HBoxContainer/roles" unique_id=2122659045]
 layout_mode = 2
-text = "Creative Director, 3D Artist, Narrative Designer"
+text = "Lead Narrative Designer, Screenwriter, Logo Designer"
 autowrap_mode = 3
 
-[node name="Label9" type="Label" parent="VBoxContainer/HBoxContainer/roles" unique_id=1401152844]
+[node name="ro" type="Label" parent="VBoxContainer/HBoxContainer/roles" unique_id=1401152844]
 layout_mode = 2
 text = "Project Manager, Narrative Designer"
 autowrap_mode = 3
 
-[node name="Label8" type="Label" parent="VBoxContainer/HBoxContainer/roles" unique_id=88674022]
+[node name="auds" type="Label" parent="VBoxContainer/HBoxContainer/roles" unique_id=2036259917]
+layout_mode = 2
+text = "Lead Game Designer, Developer"
+autowrap_mode = 3
+
+[node name="che" type="Label" parent="VBoxContainer/HBoxContainer/roles" unique_id=88674022]
 layout_mode = 2
 text = "Game Design Developer, Game UI/UX Designer"
+autowrap_mode = 3
+
+[node name="jenae" type="Label" parent="VBoxContainer/HBoxContainer/roles" unique_id=1130598193]
+layout_mode = 2
+text = "Game UI/UX Designer, Animator, UI Developer"
 autowrap_mode = 3
 
 [node name="Label2" type="Label" parent="VBoxContainer" unique_id=1367230432]
 layout_mode = 2
 theme_override_fonts/font = ExtResource("5_8gwij")
 theme_override_font_sizes/font_size = 64
-text = "Thanks for Playing!"
+text = "Thanks for Playing"
 horizontal_alignment = 1
 autowrap_mode = 3
 

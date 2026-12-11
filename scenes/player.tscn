@@ -2,12 +2,12 @@
 
 [ext_resource type="Script" uid="uid://brh3byy7ww3ep" path="res://scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://dkgn04rt6w7l3" path="res://scenes/pickable.gd" id="2_g2els"]
-[ext_resource type="PackedScene" path="res://scenes/recipe_card_view.tscn" id="3_recipe_card"]
-[ext_resource type="Script" path="res://scripts/decoration_interaction.gd" id="4_deco"]
+[ext_resource type="PackedScene" uid="uid://b4d2pod7sw6ro" path="res://scenes/recipe_card_view.tscn" id="3_recipe_card"]
+[ext_resource type="Script" uid="uid://bhwp6dgqa0i48" path="res://scripts/decoration_interaction.gd" id="4_deco"]
 [ext_resource type="PackedScene" path="res://scenes/interaction_reticle.tscn" id="5_reticle"]
-[ext_resource type="Script" path="res://scripts/table_setting_interaction.gd" id="6_table_setting"]
-[ext_resource type="Script" path="res://scripts/name_card_view.gd" id="7_name_card"]
-[ext_resource type="Script" path="res://scripts/kitchen_guidance.gd" id="8_kitchen_guidance"]
+[ext_resource type="Script" uid="uid://cyxsbjql6popk" path="res://scripts/table_setting_interaction.gd" id="6_table_setting"]
+[ext_resource type="Script" uid="uid://dui5ms5ndq6qf" path="res://scripts/name_card_view.gd" id="7_name_card"]
+[ext_resource type="Script" uid="uid://dfkpijwe7lgk5" path="res://scripts/kitchen_guidance.gd" id="8_kitchen_guidance"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_ymk7a"]
 
@@ -17,8 +17,8 @@
 script = ExtResource("1_3vyb7")
 
 [node name="Pivot" type="MeshInstance3D" parent="." unique_id=605268361]
-layers = 2
 transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+layers = 2
 mesh = SubResource("CapsuleMesh_ymk7a")
 
 [node name="CHaracter" type="Node3D" parent="Pivot" unique_id=741086720]
@@ -50,18 +50,18 @@ script = ExtResource("2_g2els")
 
 [node name="RecipeCardView" parent="." unique_id=10433263 instance=ExtResource("3_recipe_card")]
 
-[node name="InteractionReticle" parent="." instance=ExtResource("5_reticle")]
+[node name="InteractionReticle" parent="." unique_id=1252819931 instance=ExtResource("5_reticle")]
 
-[node name="DecorationInteraction" type="Node" parent="."]
+[node name="DecorationInteraction" type="Node" parent="." unique_id=1743270249]
 script = ExtResource("4_deco")
 
-[node name="TableSettingInteraction" type="Node" parent="."]
+[node name="TableSettingInteraction" type="Node" parent="." unique_id=447132075]
 script = ExtResource("6_table_setting")
 
-[node name="NameCardView" type="CanvasLayer" parent="."]
+[node name="NameCardView" type="CanvasLayer" parent="." unique_id=542864767]
 script = ExtResource("7_name_card")
 
-[node name="KitchenGuidance" type="Node3D" parent="."]
+[node name="KitchenGuidance" type="Node3D" parent="." unique_id=62068895]
 script = ExtResource("8_kitchen_guidance")
 
 [node name="Control" type="Control" parent="." unique_id=1844139223]

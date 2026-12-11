@@ -347,6 +347,8 @@ func on_dialogic_event(arg: String):
 		get_tree().change_scene_to_file("res://scenes/credits.tscn")
 	if arg == "flip_page":
 		$photobook.next_page()
+	if arg == "close_book":
+		$photobook.hide()
 	
 func play_audio(section):
 	$game_audio.volume_db = 0.0
